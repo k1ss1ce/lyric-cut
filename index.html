@@ -98,9 +98,10 @@
       padding: 4px 8px;
       text-align: right;
       font-family: var(--font-ui);
-      width: 220px;
-      max-width: 52%;
+      width: 240px;
+      max-width: 55%;
       transition: border-color 0.15s, color 0.15s;
+      user-select: text;
     }
 
     .project-badge:hover, .project-badge:focus {
@@ -177,7 +178,7 @@
     .control-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -187,16 +188,16 @@
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
       border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 6px 9px;
+      font-size: 11.5px;
       font-weight: 500;
       font-family: var(--font-ui);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: background 0.15s, border-color 0.15s;
+      gap: 4px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
     .btn-ghost:hover {
@@ -206,6 +207,12 @@
 
     .btn-ghost:active {
       transform: scale(0.97);
+    }
+
+    .btn-ghost.confirm-armed {
+      background: #2E1818;
+      border-color: #7A2E2E;
+      color: #FF8080;
     }
 
     .btn-danger-ghost {
@@ -362,15 +369,15 @@
       color: var(--bg-pure);
       border: none;
       border-radius: 20px;
-      padding: 7px 14px;
-      font-size: 12.5px;
+      padding: 7px 13px;
+      font-size: 12px;
       font-weight: 600;
       font-family: var(--font-ui);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 2px 10px rgba(255, 255, 255, 0.08);
       transition: transform 0.1s, opacity 0.15s;
     }
@@ -415,7 +422,7 @@
     }
 
     .lyric-item.next-target {
-      border-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     .lyric-ts {
@@ -445,12 +452,6 @@
     .lyric-item.active .lyric-text {
       color: var(--text-primary);
       font-weight: 600;
-    }
-
-    .lyric-text.is-pause {
-      font-style: italic;
-      font-size: 12px;
-      opacity: 0.7;
     }
 
     .row-actions {
@@ -1247,7 +1248,7 @@
 
       .mobile-dock-btn {
         height: 42px;
-        padding: 0 12px;
+        padding: 0 11px;
         border-radius: 10px;
         background: var(--bg-card);
         border: 1px solid var(--border-strong);
@@ -1299,8 +1300,8 @@
           type="text"
           id="projectSubtitle"
           class="project-badge"
-          value="b4: otg · 4ever: off the grid"
-          title="Projekt-Untertitel bearbeiten"
+          value="Audio Name"
+          title="Aktueller Audio-/Videotitel (wird beim Laden automatisch aktualisiert)"
         />
       </header>
 
@@ -1341,7 +1342,7 @@
 
           <div class="time-meta-row">
             <span id="rangeDisplay">0:00—0:18</span>
-            <span class="source-tag" id="sourceFileLabel">Demo Beat (18s)</span>
+            <span class="source-tag" id="sourceFileLabel">Audio Name (Demo)</span>
             <div class="range-inputs">
               <span>Start</span>
               <input type="number" id="snippetStartInput" class="mini-num-input" step="0.05" min="0" value="0.00" />
@@ -1366,18 +1367,24 @@
               <button type="button" class="btn-ghost" id="exportLrcBtn" title="Als .lrc Datei speichern">
                 .lrc ↑
               </button>
+              <button type="button" class="btn-ghost" id="undoSyncBtn" title="Letzten Sync-Schritt rückgängig machen (ArrowUp)">
+                ↺ Undo
+              </button>
+              <button type="button" class="btn-ghost" id="resetSyncsBtn" title="Alle gesetzten Timestamps löschen (Text bleibt erhalten)">
+                Reset
+              </button>
               <input type="file" id="lrcFileInput" accept=".lrc,.txt" hidden />
-              <button type="button" class="btn-next-line" id="nextLineBtn" title="Nächste Zeile auf aktuelle Zeit syncen (Pfeil runter)">
-                ↓ Next Line (Arrow Down)
+              <button type="button" class="btn-next-line" id="nextLineBtn" title="Nächste Zeile auf aktuelle Zeit syncen (ArrowDown)">
+                ↓ Next Line
               </button>
             </div>
           </div>
 
           <!-- Raw Text Editor Mode -->
           <div class="lyrics-editor-box" id="lyricsEditorBox">
-            <textarea id="lyricsRawInput" class="lyrics-textarea" placeholder="Füge hier deine Lyrics ein (1 Zeile = 1 Step, leere Zeile = Pause). Tipp: Wörter in *Sternchen* oder (Klammern) werden bei Script/Dual-Layer hervorgehoben!"></textarea>
+            <textarea id="lyricsRawInput" class="lyrics-textarea" placeholder="Füge hier deine Lyrics ein (1 Zeile = 1 Step). Leere Zeilen werden automatisch entfernt!"></textarea>
             <div class="editor-hint">
-              <span>Leerzeile = Pause · *Wort* / (Wort) = Script/Keyword Akzent</span>
+              <span>Leere Zeilen werden automatisch entfernt · *Wort* = Script Akzent</span>
               <button type="button" class="btn-next-line" style="padding: 6px 14px; font-size: 12px;" id="applyLyricsBtn">
                 Lyrics übernehmen
               </button>
@@ -1600,7 +1607,7 @@
   <!-- MOBILE STICKY TOUCH SYNC DOCK (iPhone / Samsung / Android) -->
   <div class="mobile-sync-dock" id="mobileSyncDock">
     <button type="button" class="mobile-dock-btn" id="mobPlayBtn" title="Play / Pause">▶/❚❚</button>
-    <button type="button" class="mobile-dock-btn" id="mobPrevBtn" title="Vorherige Zeile">↑ Prev</button>
+    <button type="button" class="mobile-dock-btn" id="mobUndoBtn" title="Letzten Sync rückgängig machen">↺ Undo</button>
     <button type="button" class="mobile-dock-btn" id="mobNudgeMinusBtn" title="Aktuelle Zeile -0.05s">-0.05s</button>
     <button type="button" class="mobile-dock-btn" id="mobNudgePlusBtn" title="Aktuelle Zeile +0.05s">+0.05s</button>
     <button type="button" class="mobile-dock-next" id="mobNextLineBtn">↓ Next Line</button>
@@ -1648,7 +1655,6 @@
         ANIMATION_MODES[id] = { id, ...definition };
       }
 
-      // Helper to extract keywords wrapped in *asterisks* or (parentheses)
       function parseKeywordSegments(rawText) {
         const segments = [];
         const regex = /(\*[^*]+\*|\([^)]+\))/g;
@@ -1871,7 +1877,6 @@
           const punchScale = 0.86 + 0.14 * (1 - Math.pow(1 - t, 3));
           const alpha = Math.min(1, age / 0.05);
 
-          // Split into Main Flash Word + Optional Small Subline if "|" or "(...)" is present
           let flashWord = raw;
           let subLine = '';
           if (raw.includes('|')) {
@@ -2040,7 +2045,6 @@
           targetCtx.save();
           targetCtx.globalAlpha = alpha;
 
-          // Layer A (Upper Focal Zone): Radiant Script/Bold Keyword Pop
           if (keyword) {
             const keySize = Math.round(settings.fontSize * 1.48 * scale);
             const keyY = H * Math.max(0.26, settings.yPos - 0.30);
@@ -2059,7 +2063,6 @@
             targetCtx.restore();
           }
 
-          // Layer B (Bottom Caption Bar): Full Line inside Dark Pill Box
           const capSize = Math.round(settings.fontSize * 0.86 * scale);
           const capLH = capSize * 1.32;
           targetCtx.font = `700 ${capSize}px "Helvetica Neue", "Inter", sans-serif`;
@@ -2120,7 +2123,6 @@
           };
         },
         getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor, now }) {
-          // Deterministic subtle VHS luma flicker (works identically in preview & offline export)
           const flicker = 0.91 + 0.09 * Math.sin(now * 29.0) * Math.cos(now * 11.3);
           const baseDim = isPast ? 0.16 : 0.28;
           const alpha = (baseDim + (1 - baseDim) * focus) * flicker;
@@ -2259,20 +2261,42 @@
       });
 
       // =========================================================================
-      // MODULE 2: SYNC DATA STORE & .LRC SERIALIZER
+      // MODULE 2: SYNC DATA STORE, EMPTY-LINE SANITIZER, UNDO STACK & .LRC
       // =========================================================================
       const IS_MOBILE_DEVICE = /iPhone|iPad|iPod|Android|SamsungBrowser|Mobile/i.test(navigator.userAgent) ||
         (window.innerWidth <= 960 && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
 
+      function cleanNonEmptyLines(rawText) {
+        return rawText
+          .split(/\r?\n/)
+          .map(line => line.trim())
+          .filter(line => line.length > 0);
+      }
+
+      function formatCleanMediaTitle(filename) {
+        if (!filename) return 'Audio Name';
+        const base = filename.replace(/\.[^/.]+$/, '').trim();
+        return base || 'Audio Name';
+      }
+
       const SyncStore = {
         lyrics: [
           { time: 1.20, text: "(Don't- don't- dont' want your stupid roses anyways), huh," },
-          { time: 4.40, text: "Got a new cup, in my hand & my *other 10*" },
+          { time: 4.40, text: "Got a new cup, in my hand & my other 10" },
           { time: 7.60, text: "Off the grid, yeah they never see the *vision* yet" },
-          { time: 10.80, text: "4EVER | locked in, count it up, no regrets" },
-          { time: 14.00, text: "" }
+          { time: 10.80, text: "4EVER | locked in, count it up, no regrets" }
         ],
-        syncCursor: 0,
+        syncCursor: 3,
+        undoStack: [], // Stores { type: 'step', index, prevTime, prevCursor } or { type: 'bulk', snapshotTimes, prevCursor }
+
+        sanitizeLyrics() {
+          this.lyrics = this.lyrics
+            .map(item => ({ time: item.time, text: (item.text || '').trim() }))
+            .filter(item => item.text.length > 0);
+          if (this.syncCursor >= this.lyrics.length) {
+            this.syncCursor = this.lyrics.length - 1;
+          }
+        },
 
         getActiveIndex(time) {
           let idx = -1;
@@ -2285,20 +2309,116 @@
         },
 
         stampNextLine(currentTime) {
+          this.sanitizeLyrics();
           if (this.lyrics.length === 0) return -1;
+
+          const prevCursor = this.syncCursor;
           if (this.syncCursor < 0) {
             this.syncCursor = 0;
           } else if (this.syncCursor < this.lyrics.length - 1) {
             this.syncCursor += 1;
           }
-          this.lyrics[this.syncCursor].time = +currentTime.toFixed(2);
-          return this.syncCursor;
+
+          const targetIdx = this.syncCursor;
+          const prevTime = this.lyrics[targetIdx].time;
+          this.undoStack.push({
+            type: 'step',
+            index: targetIdx,
+            prevTime,
+            prevCursor
+          });
+
+          this.lyrics[targetIdx].time = +currentTime.toFixed(2);
+          return targetIdx;
         },
 
-        stepCursor(delta) {
-          if (this.lyrics.length === 0) return null;
-          this.syncCursor = Math.max(0, Math.min(this.lyrics.length - 1, this.syncCursor + delta));
-          return this.lyrics[this.syncCursor];
+        stampSpecificLine(index, currentTime) {
+          this.sanitizeLyrics();
+          if (!this.lyrics[index]) return -1;
+          this.undoStack.push({
+            type: 'step',
+            index,
+            prevTime: this.lyrics[index].time,
+            prevCursor: this.syncCursor
+          });
+          this.lyrics[index].time = +currentTime.toFixed(2);
+          this.syncCursor = index;
+          return index;
+        },
+
+        undoLastSync() {
+          this.sanitizeLyrics();
+          if (this.lyrics.length === 0) return { restoredCursor: -1 };
+
+          if (this.undoStack.length > 0) {
+            const entry = this.undoStack.pop();
+            if (entry.type === 'bulk') {
+              this.lyrics.forEach((line, i) => {
+                line.time = entry.snapshotTimes[i] !== undefined ? entry.snapshotTimes[i] : null;
+              });
+              this.syncCursor = Math.min(this.lyrics.length - 1, entry.prevCursor);
+              return { restoredCursor: this.syncCursor };
+            }
+
+            if (entry.type === 'step' && this.lyrics[entry.index]) {
+              this.lyrics[entry.index].time = entry.prevTime;
+              this.syncCursor = Math.min(this.lyrics.length - 1, entry.prevCursor);
+              return { restoredCursor: this.syncCursor };
+            }
+          }
+
+          // Fallback when undoStack is empty (e.g. imported .lrc or preloaded timestamps):
+          // Clear timestamp of current/last synced row and step cursor back to previous row
+          let targetIdx = this.syncCursor;
+          if (targetIdx < 0 || targetIdx >= this.lyrics.length || this.lyrics[targetIdx].time === null) {
+            targetIdx = -1;
+            for (let i = this.lyrics.length - 1; i >= 0; i--) {
+              if (this.lyrics[i].time !== null) {
+                targetIdx = i;
+                break;
+              }
+            }
+          }
+
+          if (targetIdx >= 0) {
+            this.lyrics[targetIdx].time = null;
+            this.syncCursor = targetIdx - 1;
+            return { restoredCursor: this.syncCursor };
+          }
+
+          this.syncCursor = -1;
+          return { restoredCursor: -1 };
+        },
+
+        clearSingleLineSync(index) {
+          this.sanitizeLyrics();
+          if (!this.lyrics[index]) return;
+          if (this.lyrics[index].time !== null) {
+            this.undoStack.push({
+              type: 'step',
+              index,
+              prevTime: this.lyrics[index].time,
+              prevCursor: this.syncCursor
+            });
+            this.lyrics[index].time = null;
+          }
+          this.syncCursor = index - 1;
+        },
+
+        resetAllSyncs() {
+          this.sanitizeLyrics();
+          const hasAnyTimestamp = this.lyrics.some(l => l.time !== null);
+          if (hasAnyTimestamp) {
+            this.undoStack.push({
+              type: 'bulk',
+              snapshotTimes: this.lyrics.map(l => l.time),
+              prevCursor: this.syncCursor
+            });
+          }
+          this.lyrics.forEach(line => {
+            line.time = null;
+          });
+          this.syncCursor = -1;
         },
 
         nudgeLine(index, deltaSec, maxDuration) {
@@ -2309,16 +2429,18 @@
         },
 
         setRawLines(rawText) {
-          const lines = rawText.split(/\r?\n/);
+          const cleanedLines = cleanNonEmptyLines(rawText);
           const old = this.lyrics;
-          this.lyrics = lines.map((txt, idx) => ({
+          this.lyrics = cleanedLines.map((txt, idx) => ({
             time: old[idx] ? old[idx].time : null,
             text: txt
           }));
           this.syncCursor = -1;
+          this.undoStack = [];
         },
 
         toLrcString() {
+          this.sanitizeLyrics();
           return this.lyrics
             .map(line => {
               const t = line.time !== null ? line.time : 0;
@@ -2337,17 +2459,24 @@
             if (match) {
               const mins = parseInt(match[1], 10);
               const secs = parseFloat(match[2]);
-              parsed.push({
-                time: +(mins * 60 + secs).toFixed(2),
-                text: match[3].trimStart()
-              });
-            } else if (rawLine.trim() !== '') {
-              parsed.push({ time: null, text: rawLine });
+              const cleanText = match[3].trim();
+              if (cleanText.length > 0) {
+                parsed.push({
+                  time: +(mins * 60 + secs).toFixed(2),
+                  text: cleanText
+                });
+              }
+            } else {
+              const cleanText = rawLine.trim();
+              if (cleanText.length > 0) {
+                parsed.push({ time: null, text: cleanText });
+              }
             }
           });
           if (parsed.length > 0) {
             this.lyrics = parsed;
-            this.syncCursor = 0;
+            this.syncCursor = parsed.length - 1;
+            this.undoStack = [];
             return true;
           }
           return false;
@@ -2467,7 +2596,7 @@
           }
         },
 
-        async loadMediaBlob(blob, label = 'Audio Track') {
+        async loadMediaBlob(blob, filename = 'Audio Name', isDemo = false) {
           if (this.currentObjectUrl) {
             URL.revokeObjectURL(this.currentObjectUrl);
           }
@@ -2498,8 +2627,17 @@
           this.snippetEnd = Math.min(this.duration, Math.max(5, Math.min(30, this.duration)));
           mediaEl.currentTime = this.snippetStart;
 
+          const headerTitleEl = document.getElementById('projectSubtitle');
           const sourceLabelEl = document.getElementById('sourceFileLabel');
-          if (sourceLabelEl) sourceLabelEl.textContent = label;
+
+          if (isDemo) {
+            if (headerTitleEl) headerTitleEl.value = 'Audio Name';
+            if (sourceLabelEl) sourceLabelEl.textContent = 'Audio Name (Demo)';
+          } else {
+            const cleanTitle = formatCleanMediaTitle(filename);
+            if (headerTitleEl) headerTitleEl.value = cleanTitle;
+            if (sourceLabelEl) sourceLabelEl.textContent = filename;
+          }
         }
       };
 
@@ -2519,7 +2657,7 @@
       document.body.appendChild(bgVideoEl);
 
       const BackgroundEngine = {
-        type: 'none', // 'none' | 'image' | 'video'
+        type: 'none',
         imageEl: null,
         objectUrl: null,
         fileName: '',
@@ -2650,7 +2788,6 @@
         },
 
         renderBackground(targetCtx, W, H, scale) {
-          // 1. Base solid color fill (acts as backdrop or screen-overlay base)
           targetCtx.save();
           targetCtx.filter = 'none';
           targetCtx.globalAlpha = 1;
@@ -2667,7 +2804,6 @@
             const srcW = this.type === 'image' ? this.imageEl.naturalWidth : bgVideoEl.videoWidth;
             const srcH = this.type === 'image' ? this.imageEl.naturalHeight : bgVideoEl.videoHeight;
 
-            // Overscan slightly when blurring so edges never reveal transparent/black borders
             const scaledBlur = AppSettings.bgBlur * scale;
             const overscan = scaledBlur > 0.5 ? scaledBlur * 2.4 : 0;
 
@@ -2683,7 +2819,6 @@
             this.drawCoverSource(targetCtx, source, srcW, srcH, W + overscan * 2, H + overscan * 2);
             targetCtx.restore();
 
-            // Optional Background Bloom / Halation Glow (separate from Lyric Glow)
             if (AppSettings.bgGlow > 0.01) {
               targetCtx.save();
               const bloomBlur = (26 + AppSettings.bgGlow * 42) * scale;
@@ -2694,7 +2829,6 @@
               targetCtx.restore();
             }
 
-            // Optional Darkening / Dim Overlay for Lyric Readability
             if (AppSettings.bgDim > 0.005) {
               targetCtx.save();
               targetCtx.filter = 'none';
@@ -2704,7 +2838,6 @@
               targetCtx.restore();
             }
           } else if (AppSettings.bgGlow > 0.01) {
-            // Subtle radial ambient glow even on solid background if BG Glow > 0
             targetCtx.save();
             const grad = targetCtx.createRadialGradient(W * 0.5, H * 0.48, W * 0.05, W * 0.5, H * 0.48, Math.max(W, H) * 0.65);
             grad.addColorStop(0, `rgba(255, 255, 255, ${(AppSettings.bgGlow * 0.16).toFixed(3)})`);
@@ -2835,7 +2968,6 @@
           const scriptSize = Math.round(typo.fontSize * (typo.scriptScale || 1.22));
           const scriptFont = `italic 700 ${scriptSize}px ${typo.scriptFontFamily || '"Playfair Display", Georgia, serif'}`;
 
-          // Measure total width so left/center alignment is exact
           let totalWidth = 0;
           const measured = segments.map(seg => {
             context.font = seg.isAccent ? scriptFont : baseFont;
@@ -2869,7 +3001,7 @@
           const bgHex = AppSettings.bgColor || '#000000';
           const resolvedTextColor = resolveEffectiveTextColor(bgHex);
 
-          // 1. Render Background (Solid Color or Photo/Video Backdrop with Blur/Dim/Bright/Glow)
+          // 1. Render Background
           BackgroundEngine.renderBackground(targetCtx, W, H, scale);
 
           const activeIdx = SyncStore.getActiveIndex(now);
@@ -2886,7 +3018,7 @@
 
           const lyricsMasterFade = 1 - this.physicsState.outroAlpha;
 
-          // 3. Custom Full-Scene Style Hook (e.g. Center Title / Flash Word or Dual-Layer Caption)
+          // 3. Custom Full-Scene Style Hook
           if (typeof styleMod.customRender === 'function') {
             if (lyricsMasterFade > 0.01) {
               targetCtx.save();
@@ -2985,7 +3117,6 @@
                 targetCtx.translate(drawX, screenY);
                 targetCtx.scale(scaleX * lay.scale, scaleY * lay.scale);
 
-                // Optional Subtitle Box Backdrop per wrapped line
                 if (vis.boxStyle && focus > 0.15) {
                   targetCtx.save();
                   targetCtx.shadowBlur = 0;
@@ -3004,7 +3135,6 @@
                   targetCtx.restore();
                 }
 
-                // Optional VHS Chromatic Ghost Trail
                 if (vis.ghostTrail) {
                   targetCtx.save();
                   targetCtx.shadowBlur = 0;
@@ -3452,7 +3582,6 @@
               format: fmt
             });
 
-            // 1. Encode AAC Audio Track from primary Audio/Video Source
             if (typeof AudioEncoder !== 'undefined' && typeof AudioData !== 'undefined') {
               const renderedAudio = await this.renderSnippetAudio(MediaEngine.snippetStart, durationSec, audioSampleRate);
               if (renderedAudio) {
@@ -3513,7 +3642,6 @@
               return;
             }
 
-            // 2. Encode Video Track Frame-by-Frame (syncing Background Video if present)
             let encoderError = null;
             const videoEncoder = new VideoEncoder({
               output: (chunk, meta) => {
@@ -3639,6 +3767,8 @@
 
       const StudioUI = {
         lastRenderedActiveIdx: -99,
+        resetConfirmTimer: null,
+        resetArmed: false,
 
         initSelectors() {
           const styleSel = document.getElementById('stylePresetSelector');
@@ -3667,7 +3797,6 @@
           const d = preset.defaults;
 
           AppSettings.styleId = styleId;
-          // Only override bgColor if user has no active photo/video backdrop
           if (d.bgColor && BackgroundEngine.type === 'none') {
             this.setBackgroundColor(d.bgColor);
           }
@@ -3850,13 +3979,14 @@
         },
 
         renderLyricsList() {
+          SyncStore.sanitizeLyrics();
           const listEl = document.getElementById('lyricsList');
           const curActive = SyncStore.getActiveIndex(mediaEl.currentTime);
           listEl.innerHTML = '';
 
           SyncStore.lyrics.forEach((item, index) => {
             const row = document.createElement('div');
-            const isCurrent = index === curActive || (curActive === -1 && index === SyncStore.syncCursor);
+            const isCurrent = index === curActive || (curActive === -1 && SyncStore.syncCursor >= 0 && index === SyncStore.syncCursor);
             const isNextTarget = index === SyncStore.syncCursor + 1;
             row.className = `lyric-item${isCurrent ? ' active' : ''}${isNextTarget ? ' next-target' : ''}`;
             row.dataset.index = index;
@@ -3866,9 +3996,8 @@
             tsSpan.textContent = item.time !== null ? `[${this.formatLrcTime(item.time)}]` : '[--:--.--]';
 
             const textSpan = document.createElement('span');
-            const isEmpty = item.text.trim() === '';
-            textSpan.className = `lyric-text${isEmpty ? ' is-pause' : ''}`;
-            textSpan.textContent = isEmpty ? '••• (Pause / Atemzug)' : item.text;
+            textSpan.className = 'lyric-text';
+            textSpan.textContent = item.text;
 
             const actions = document.createElement('div');
             actions.className = 'row-actions';
@@ -3901,10 +4030,11 @@
             upBtn.type = 'button';
             upBtn.className = 'mini-act-btn';
             upBtn.textContent = '↑';
-            upBtn.title = 'Sync-Cursor eine Zeile hoch';
+            upBtn.title = 'Sync dieser Zeile zurücksetzen & eine Zeile zurückspringen';
             upBtn.addEventListener('click', (e) => {
               e.stopPropagation();
-              this.handleStepCursor(-1);
+              SyncStore.clearSingleLineSync(index);
+              this.renderLyricsList();
             });
 
             const downBtn = document.createElement('button');
@@ -3914,8 +4044,7 @@
             downBtn.title = 'Aktuelle Zeit auf diese Zeile setzen';
             downBtn.addEventListener('click', (e) => {
               e.stopPropagation();
-              item.time = +mediaEl.currentTime.toFixed(2);
-              SyncStore.syncCursor = index;
+              SyncStore.stampSpecificLine(index, mediaEl.currentTime);
               this.renderLyricsList();
             });
 
@@ -3943,13 +4072,38 @@
           if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         },
 
-        handleStepCursor(delta) {
-          const target = SyncStore.stepCursor(delta);
-          if (target && target.time !== null) {
-            mediaEl.currentTime = target.time;
-            this.drawWaveform();
-          }
+        handleUndoLastSync() {
+          const { restoredCursor } = SyncStore.undoLastSync();
           this.renderLyricsList();
+          const focusIdx = Math.max(0, restoredCursor);
+          const targetEl = document.querySelector(`#lyricsList .lyric-item[data-index="${focusIdx}"]`);
+          if (targetEl) targetEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        },
+
+        handleResetSyncsClick() {
+          const resetBtn = document.getElementById('resetSyncsBtn');
+          if (!this.resetArmed) {
+            this.resetArmed = true;
+            resetBtn.textContent = 'Confirm?';
+            resetBtn.classList.add('confirm-armed');
+            clearTimeout(this.resetConfirmTimer);
+            this.resetConfirmTimer = setTimeout(() => {
+              this.resetArmed = false;
+              resetBtn.textContent = 'Reset';
+              resetBtn.classList.remove('confirm-armed');
+            }, 3000);
+            return;
+          }
+
+          clearTimeout(this.resetConfirmTimer);
+          this.resetArmed = false;
+          resetBtn.textContent = 'Reset';
+          resetBtn.classList.remove('confirm-armed');
+
+          SyncStore.resetAllSyncs();
+          this.renderLyricsList();
+          const firstEl = document.querySelector('#lyricsList .lyric-item[data-index="0"]');
+          if (firstEl) firstEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         },
 
         async togglePlay() {
@@ -4003,7 +4157,7 @@
               MediaEngine.isPlaying = false;
               this.updatePlayButton();
             }
-            await MediaEngine.loadMediaBlob(file, file.name);
+            await MediaEngine.loadMediaBlob(file, file.name, false);
             this.syncRangeInputs();
             this.drawWaveform();
             e.target.value = '';
@@ -4117,14 +4271,27 @@
             this.drawWaveform();
           });
 
-          // Tap-Sync Buttons
+          // Tap-Sync, Undo & Reset Buttons
           const nextLineBtn = document.getElementById('nextLineBtn');
           nextLineBtn.addEventListener('click', () => {
             this.handleNextLineSync();
             nextLineBtn.blur();
           });
+
+          const undoSyncBtn = document.getElementById('undoSyncBtn');
+          undoSyncBtn.addEventListener('click', () => {
+            this.handleUndoLastSync();
+            undoSyncBtn.blur();
+          });
+
+          const resetSyncsBtn = document.getElementById('resetSyncsBtn');
+          resetSyncsBtn.addEventListener('click', () => {
+            this.handleResetSyncsClick();
+            resetSyncsBtn.blur();
+          });
+
           document.getElementById('mobNextLineBtn').addEventListener('click', () => this.handleNextLineSync());
-          document.getElementById('mobPrevBtn').addEventListener('click', () => this.handleStepCursor(-1));
+          document.getElementById('mobUndoBtn').addEventListener('click', () => this.handleUndoLastSync());
 
           document.getElementById('mobNudgeMinusBtn').addEventListener('click', () => {
             const targetIdx = Math.max(0, SyncStore.syncCursor);
@@ -4149,14 +4316,14 @@
               this.handleNextLineSync();
             } else if (e.code === 'ArrowUp') {
               e.preventDefault();
-              this.handleStepCursor(-1);
+              this.handleUndoLastSync();
             } else if (e.code === 'Space') {
               e.preventDefault();
               this.togglePlay();
             }
           });
 
-          // Raw Lyrics Editor
+          // Raw Lyrics Editor (Automatically strips empty lines on paste & apply)
           const editorBox = document.getElementById('lyricsEditorBox');
           const rawInput = document.getElementById('lyricsRawInput');
 
@@ -4168,7 +4335,22 @@
             }
           });
 
+          rawInput.addEventListener('paste', (e) => {
+            const pasted = e.clipboardData?.getData('text');
+            if (!pasted) return;
+            e.preventDefault();
+            const cleanedPaste = cleanNonEmptyLines(pasted).join('\n');
+            const start = rawInput.selectionStart;
+            const end = rawInput.selectionEnd;
+            const before = rawInput.value.slice(0, start);
+            const after = rawInput.value.slice(end);
+            const combined = cleanNonEmptyLines(`${before}\n${cleanedPaste}\n${after}`).join('\n');
+            rawInput.value = combined;
+          });
+
           document.getElementById('applyLyricsBtn').addEventListener('click', () => {
+            const cleaned = cleanNonEmptyLines(rawInput.value);
+            rawInput.value = cleaned.join('\n');
             SyncStore.setRawLines(rawInput.value);
             editorBox.classList.remove('open');
             this.renderLyricsList();
@@ -4179,7 +4361,11 @@
             const blob = new Blob([SyncStore.toLrcString()], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'lyrics_sync.lrc';
+            const titleSlug = (document.getElementById('projectSubtitle').value || 'lyrics_sync')
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '_')
+              .replace(/^_|_$/g, '');
+            a.download = `${titleSlug || 'lyrics_sync'}.lrc`;
             a.click();
           });
 
@@ -4286,7 +4472,6 @@
             slider.addEventListener('pointerup', () => slider.blur());
           };
 
-          // Background Sliders (Independent from Lyric Blur & Glow)
           bindSlider('bgBlurSlider', 'bgBlurVal', 'bgBlur', v => `${v.toFixed(v % 1 === 0 ? 0 : 1)}px`);
           bindSlider('bgDimSlider', 'bgDimVal', 'bgDim', v => `${Math.round(v * 100)}%`, () => {
             BackgroundEngine.userAdjustedDim = true;
@@ -4294,7 +4479,6 @@
           bindSlider('bgBrightSlider', 'bgBrightVal', 'bgBrightness', v => `${Math.round(v * 100)}%`);
           bindSlider('bgGlowSlider', 'bgGlowVal', 'bgGlow', v => v.toFixed(1));
 
-          // Text Sliders
           bindSlider('fontSizeSlider', 'fontSizeVal', 'fontSize', v => Math.round(v));
           bindSlider('lineHeightSlider', 'lineHeightVal', 'lineHeight', v => v.toFixed(2));
           bindSlider('blurSlider', 'blurVal', 'blur', v => v.toFixed(1));
@@ -4447,7 +4631,7 @@
         StudioUI.renderLyricsList();
 
         const demoBlob = MediaEngine.createDemoAudioBlob(18);
-        await MediaEngine.loadMediaBlob(demoBlob, 'Demo Beat (18s)');
+        await MediaEngine.loadMediaBlob(demoBlob, 'Audio Name', true);
         StudioUI.syncRangeInputs();
         StudioUI.drawWaveform();
         StudioUI.applyCanvasResolution();
