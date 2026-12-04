@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -9,15 +9,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-pure: #000000;
-      --bg-studio: #111113;
-      --bg-card: #1C1C1E;
-      --bg-card-hover: #252528;
-      --border-subtle: #2C2C2E;
-      --border-strong: #3A3A3C;
-      --text-primary: #FFFFFF;
-      --text-secondary: #8E8E93;
-      --text-dim: #5E5E63;
+      --bg-mesh:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 82% 18%, rgba(212, 217, 227, 0.85) 0%, rgba(212, 217, 227, 0) 52%),
+        radial-gradient(circle at 75% 82%, rgba(196, 202, 214, 0.78) 0%, rgba(196, 202, 214, 0) 55%),
+        radial-gradient(circle at 22% 84%, rgba(235, 238, 244, 0.95) 0%, rgba(235, 238, 244, 0) 50%),
+        linear-gradient(145deg, #d8dce3 0%, #e8ebf0 50%, #cfd4de 100%);
+      --panel-bg: rgba(255, 255, 255, 0.74);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-elevated: #FFFFFF;
+      --control-bg: #F1F2F6;
+      --control-hover: #E5E7EE;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #14151A;
+      --text-secondary: #5C606E;
+      --text-dim: #8D92A0;
+      --dark-pill: #1C1D21;
+      --dark-pill-hover: #2C2E35;
+      --shadow-panel: 0 18px 48px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.04);
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --studio-split: 50%;
@@ -34,29 +45,149 @@
 
     html, body {
       width: 100%;
-      height: 100dvh;
+      min-height: 100dvh;
       max-width: 100vw;
-      background-color: var(--bg-pure);
+      background: var(--bg-mesh);
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--font-ui);
-      overflow: hidden;
       overflow-x: hidden;
       user-select: none;
     }
 
-    button, select, input {
+    body.layout-split {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    body.layout-stacked {
+      height: auto;
+      overflow-y: auto;
+    }
+
+    button, select, input, textarea {
       touch-action: manipulation;
     }
 
-    /* Welcome / Landing Screen */
+    /* =========================================================================
+       GLOBAL TOP BAR
+       ========================================================================= */
+    .global-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 220;
+      pointer-events: none;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .brand-wordmark {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .brand-wordmark:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .brand-wordmark strong {
+      font-weight: 700;
+    }
+
+    .topbar-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 3px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar-layout-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .topbar-layout-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .topbar-layout-btn.active {
+      background: var(--dark-pill);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .topbar-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .topbar-icon-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       WELCOME / LANDING OVERLAY (LIGHT APPLE GRADIENT)
+       ========================================================================= */
     .welcome-screen {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(72, 72, 78, 0.34) 0%, rgba(22, 22, 25, 0.88) 52%, #000000 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: var(--bg-mesh);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -73,124 +204,158 @@
     }
 
     .welcome-card {
-      max-width: 440px;
+      max-width: 560px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 10px;
     }
 
-    .welcome-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-strong);
-      background: rgba(28, 28, 30, 0.72);
-      padding: 5px 12px;
-      border-radius: 99px;
-    }
-
-    .welcome-logo {
-      font-size: 46px;
-      font-weight: 800;
+    .welcome-hello {
+      font-size: clamp(54px, 7vw, 76px);
+      font-weight: 600;
       letter-spacing: -0.04em;
-      color: var(--text-primary);
+      color: #16171B;
       line-height: 1.02;
     }
 
-    .welcome-desc {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      max-width: 360px;
+    .welcome-subtitle {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      color: #262830;
+      line-height: 1.18;
+      margin-bottom: 14px;
     }
 
     .btn-enter-studio {
-      margin-top: 6px;
-      height: 48px;
-      padding: 0 30px;
+      height: 50px;
+      padding: 0 34px;
       border-radius: 99px;
-      border: none;
-      background: #FFFFFF;
-      color: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, #2B2D33 0%, #151619 100%);
+      color: #FFFFFF;
       font-family: var(--font-ui);
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 500;
       letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.14);
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.22),
+        0 2px 6px rgba(15, 23, 42, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .btn-enter-studio:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
+      background: linear-gradient(180deg, #34373E 0%, #1B1C20 100%);
+      box-shadow:
+        0 18px 36px rgba(15, 23, 42, 0.26),
+        0 3px 8px rgba(15, 23, 42, 0.16);
     }
 
     .btn-enter-studio:active {
       transform: scale(0.97);
     }
 
+    /* =========================================================================
+       SHARED CREDITS FOOTER BAR
+       ========================================================================= */
+    .credits-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
     .welcome-credits {
-      position: absolute;
-      bottom: calc(20px + env(safe-area-inset-bottom));
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
       left: 16px;
       right: 16px;
-      font-size: 12px;
-      font-family: var(--font-mono);
-      color: var(--text-dim);
-      letter-spacing: 0.01em;
+      z-index: 205;
     }
 
-    .credit-static {
-      color: var(--text-secondary);
+    .credits-text strong,
+    .credits-text span {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .paypal-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 12px;
       font-weight: 600;
       text-decoration: none;
-      cursor: default;
-      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
     }
 
-    /* Main Split Layout (50/50 Desktop Default + Resizable) */
+    .paypal-pill-link:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+    }
+
+    /* =========================================================================
+       APP SHELL: SIDE-BY-SIDE LAYOUT (DEFAULT)
+       ========================================================================= */
     .app-shell {
       display: flex;
       width: 100%;
-      height: 100dvh;
-      max-width: 100vw;
-      background: var(--bg-pure);
-      overflow: hidden;
+      padding: 58px 22px 18px;
+      gap: 0;
       position: relative;
     }
 
-    /* Left Column: Studio Controls (~50% default) */
+    body.layout-split .app-shell {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Left Panel: Studio Controls */
     .studio-panel {
       width: var(--studio-split);
-      min-width: 360px;
+      min-width: 400px;
       max-width: 72%;
       flex-shrink: 0;
-      height: 100dvh;
-      background: var(--bg-studio);
+      height: 100%;
+      background: var(--panel-bg);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      box-shadow: var(--shadow-panel);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
 
-    /* Interactive Split Resizer Handle */
+    /* Split Resizer Handle */
     .split-resizer {
-      width: 6px;
-      height: 100dvh;
-      background: var(--border-subtle);
+      width: 16px;
+      height: 100%;
       cursor: col-resize;
       flex-shrink: 0;
       position: relative;
       z-index: 20;
-      transition: background 0.15s;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -198,70 +363,179 @@
 
     .split-resizer::after {
       content: "";
-      width: 2px;
-      height: 36px;
+      width: 4px;
+      height: 44px;
       border-radius: 99px;
-      background: #48484D;
+      background: rgba(17, 24, 39, 0.16);
       transition: background 0.15s, height 0.15s;
-    }
-
-    .split-resizer:hover,
-    .split-resizer.dragging {
-      background: #3A3A3E;
     }
 
     .split-resizer:hover::after,
     .split-resizer.dragging::after {
-      background: #FFFFFF;
-      height: 52px;
+      background: var(--dark-pill);
+      height: 64px;
     }
 
+    /* Right Panel: Video Preview */
+    .preview-panel {
+      flex: 1;
+      min-width: 340px;
+      height: 100%;
+      background: var(--panel-bg);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      box-shadow: var(--shadow-panel);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       APP SHELL: STACKED PC SCROLL LAYOUT
+       ========================================================================= */
+    body.layout-stacked .app-shell {
+      flex-direction: column;
+      align-items: center;
+      height: auto;
+      min-height: 100dvh;
+      padding: 64px 28px 42px;
+      gap: 20px;
+    }
+
+    body.layout-stacked .split-resizer {
+      display: none;
+    }
+
+    body.layout-stacked .preview-panel {
+      order: 1;
+      width: 100%;
+      max-width: 1120px;
+      height: auto;
+      min-height: 540px;
+      flex: none;
+      padding: 20px 26px 22px;
+    }
+
+    body.layout-stacked .phone-stage {
+      height: 470px;
+      flex: none;
+      padding: 10px 0;
+    }
+
+    body.layout-stacked .studio-panel {
+      order: 2;
+      width: 100% !important;
+      min-width: 0;
+      max-width: 1120px;
+      height: auto;
+      flex: none;
+      overflow: visible;
+    }
+
+    body.layout-stacked .studio-scroll {
+      overflow: visible;
+      padding: 18px 24px 22px;
+      gap: 16px;
+    }
+
+    body.layout-stacked .studio-footer {
+      border-radius: 0 0 24px 24px;
+    }
+
+    /* =========================================================================
+       STUDIO HEADER & SECTION TABS
+       ========================================================================= */
     .studio-header {
-      padding: 14px 20px;
+      padding: 16px 22px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .studio-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .studio-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--text-primary);
       white-space: nowrap;
     }
 
+    .section-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--control-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .section-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .section-tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .section-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
     .project-badge {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
-      background: transparent;
+      background: var(--control-bg);
       border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 4px 8px;
+      border-radius: 99px;
+      padding: 5px 13px;
       text-align: right;
       font-family: var(--font-ui);
-      width: 230px;
-      max-width: 55%;
-      transition: border-color 0.15s, color 0.15s;
+      width: 210px;
+      max-width: 48%;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
       user-select: text;
     }
 
     .project-badge:hover, .project-badge:focus {
       outline: none;
-      border-color: var(--border-subtle);
+      border-color: var(--border-strong);
       color: var(--text-primary);
-      background: var(--bg-card);
+      background: #FFFFFF;
     }
 
     .studio-scroll {
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 14px 20px;
+      padding: 16px 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -270,7 +544,7 @@
     .studio-scroll::-webkit-scrollbar,
     .lyrics-list::-webkit-scrollbar,
     .lyrics-textarea::-webkit-scrollbar {
-      width: 5px;
+      width: 6px;
     }
 
     .studio-scroll::-webkit-scrollbar-track,
@@ -282,36 +556,53 @@
     .studio-scroll::-webkit-scrollbar-thumb,
     .lyrics-list::-webkit-scrollbar-thumb,
     .lyrics-textarea::-webkit-scrollbar-thumb {
-      background: #323236;
+      background: rgba(15, 23, 42, 0.16);
       border-radius: 99px;
     }
 
-    .section-block {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
+    /* =========================================================================
+       COLLAPSIBLE APPLE CARDS
+       ========================================================================= */
+    .studio-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .section-block:last-child {
-      border-bottom: none;
-      padding-bottom: 4px;
+    .studio-card.tab-hidden {
+      display: none;
     }
 
-    .section-top {
+    .card-header {
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s;
+    }
+
+    .card-header:hover {
+      background: rgba(241, 242, 246, 0.55);
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .section-label {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .section-subhint {
@@ -320,32 +611,70 @@
       font-family: var(--font-mono);
     }
 
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .collapse-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--control-bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .studio-card.collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .card-body {
+      padding: 2px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .studio-card.collapsed .card-body {
+      display: none;
+    }
+
+    /* =========================================================================
+       BUTTONS, PILLS & CONTROLS (LIGHT APPLE)
+       ========================================================================= */
     .control-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .btn-ghost {
-      background: var(--bg-card);
+      background: var(--control-bg);
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      padding: 6px 9px;
+      border-radius: 99px;
+      padding: 6px 11px;
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       font-family: var(--font-ui);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
     }
 
     .btn-ghost:hover {
-      background: var(--bg-card-hover);
+      background: var(--control-hover);
       border-color: var(--border-strong);
     }
 
@@ -354,17 +683,17 @@
     }
 
     .btn-ghost.confirm-armed {
-      background: #2E1818;
-      border-color: #7A2E2E;
-      color: #FF8080;
+      background: #FEE2E2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
     }
 
     .btn-danger-ghost {
-      background: var(--bg-card);
-      color: #FF6B6B;
-      border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      padding: 6px 9px;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      border-radius: 99px;
+      padding: 6px 11px;
       font-size: 11.5px;
       font-weight: 600;
       font-family: var(--font-ui);
@@ -373,7 +702,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s;
     }
 
     .btn-danger-ghost.visible {
@@ -381,16 +710,15 @@
     }
 
     .btn-danger-ghost:hover {
-      background: #2A1919;
-      border-color: #5C2828;
+      background: #FEE2E2;
     }
 
     .speed-pills, .aspect-pills, .format-pills {
       display: inline-flex;
-      background: var(--bg-card);
+      background: var(--control-bg);
       border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      padding: 2px;
+      border-radius: 99px;
+      padding: 2.5px;
       flex-wrap: wrap;
     }
 
@@ -398,32 +726,44 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       font-family: var(--font-mono);
-      padding: 4px 6px;
-      border-radius: 5px;
+      padding: 4px 8px;
+      border-radius: 99px;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .speed-btn.active, .aspect-btn.active, .format-btn.active {
-      background: var(--text-primary);
-      color: var(--bg-pure);
+      background: var(--dark-pill);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .speed-fine-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding-left: 52px;
+      gap: 10px;
     }
 
     .speed-tag {
-      font-size: 10.5px;
+      font-size: 11px;
       font-family: var(--font-mono);
       color: var(--text-secondary);
       white-space: nowrap;
+    }
+
+    /* Dark Apple Waveform Module (as in reference screenshots) */
+    .waveform-module {
+      background: linear-gradient(180deg, #272B35 0%, #1C1F27 100%);
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      border-radius: 16px;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .waveform-row {
@@ -433,12 +773,12 @@
     }
 
     .play-trigger {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -448,8 +788,7 @@
     }
 
     .play-trigger:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .play-trigger:active {
@@ -459,9 +798,9 @@
     .waveform-box {
       position: relative;
       flex: 1;
-      height: 56px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      height: 54px;
+      background: rgba(14, 16, 22, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       overflow: hidden;
       cursor: crosshair;
@@ -474,60 +813,85 @@
       display: block;
     }
 
+    .wf-upload-tile {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .wf-upload-tile:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
     .time-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-left: 52px;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-secondary);
-      gap: 6px;
+      color: rgba(255, 255, 255, 0.72);
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .range-inputs {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 11px;
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .mini-num-input {
-      width: 54px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      color: var(--text-primary);
+      width: 56px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      color: #FFFFFF;
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 3px 4px;
+      padding: 3px 5px;
       text-align: center;
       user-select: text;
     }
 
     .mini-num-input:focus {
       outline: none;
-      border-color: var(--text-primary);
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .source-tag {
       font-size: 11px;
-      color: var(--text-dim);
+      color: rgba(255, 255, 255, 0.65);
       font-family: var(--font-mono);
-      max-width: 150px;
+      max-width: 170px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    /* =========================================================================
+       LYRICS SYNC LIST
+       ========================================================================= */
     .btn-next-line {
-      background: var(--text-primary);
-      color: var(--bg-pure);
+      background: var(--dark-pill);
+      color: #FFFFFF;
       border: none;
-      border-radius: 20px;
-      padding: 7px 13px;
+      border-radius: 99px;
+      padding: 7px 14px;
       font-size: 12px;
       font-weight: 600;
       font-family: var(--font-ui);
@@ -536,12 +900,12 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.08);
-      transition: transform 0.1s, opacity 0.15s;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      transition: transform 0.1s, background 0.15s;
     }
 
     .btn-next-line:hover {
-      opacity: 0.92;
+      background: var(--dark-pill-hover);
     }
 
     .btn-next-line:active {
@@ -552,34 +916,39 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 185px;
+      max-height: 205px;
       overflow-y: auto;
       padding-right: 2px;
+    }
+
+    body.layout-stacked .lyrics-list {
+      max-height: 280px;
     }
 
     .lyric-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: transparent;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--control-bg);
       border: 1px solid transparent;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
 
     .lyric-item:hover {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--control-hover);
     }
 
     .lyric-item.active {
-      background: var(--bg-card);
-      border-color: var(--border-subtle);
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
     .lyric-item.next-target {
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(17, 24, 39, 0.22);
     }
 
     .lyric-ts {
@@ -592,27 +961,27 @@
 
     .lyric-item.active .lyric-ts {
       color: var(--text-primary);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .lyric-text {
       flex: 1;
       font-size: 13px;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 500;
       min-width: 0;
-      padding: 2px 5px;
-      border-radius: 5px;
+      padding: 2px 6px;
+      border-radius: 6px;
       cursor: text;
       transition: background 0.12s, color 0.12s;
     }
 
     .lyric-text:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--text-primary);
     }
 
     .lyric-item.active .lyric-text {
@@ -623,15 +992,15 @@
     .inline-lyric-input {
       flex: 1;
       min-width: 0;
-      height: 26px;
-      background: #141416;
-      border: 1px solid #FFFFFF;
-      border-radius: 5px;
-      color: #FFFFFF;
+      height: 28px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--dark-pill);
+      border-radius: 6px;
+      color: var(--text-primary);
       font-family: var(--font-ui);
       font-size: 13px;
       font-weight: 500;
-      padding: 0 7px;
+      padding: 0 8px;
       user-select: text;
     }
 
@@ -648,14 +1017,15 @@
 
     .mini-act-btn {
       height: 25px;
-      padding: 0 6px;
-      min-width: 25px;
-      border-radius: 5px;
-      background: #1A1A1C;
+      padding: 0 7px;
+      min-width: 26px;
+      border-radius: 6px;
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
-      color: var(--text-dim);
+      color: var(--text-secondary);
       font-family: var(--font-mono);
       font-size: 10.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -663,16 +1033,10 @@
       transition: all 0.12s;
     }
 
-    .lyric-item.active .mini-act-btn {
-      background: #262629;
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
     .mini-act-btn:hover {
-      background: var(--text-primary) !important;
-      color: var(--bg-pure) !important;
-      border-color: var(--text-primary) !important;
+      background: var(--dark-pill);
+      color: #FFFFFF;
+      border-color: var(--dark-pill);
     }
 
     .lyrics-editor-box {
@@ -687,10 +1051,10 @@
 
     .lyrics-textarea {
       width: 100%;
-      height: 140px;
-      background: var(--bg-card);
+      height: 135px;
+      background: #FFFFFF;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 12px;
       color: var(--text-primary);
       font-family: var(--font-ui);
       font-size: 13px;
@@ -702,7 +1066,7 @@
 
     .lyrics-textarea:focus {
       outline: none;
-      border-color: var(--text-primary);
+      border-color: var(--dark-pill);
     }
 
     .editor-hint {
@@ -712,35 +1076,75 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .bg-media-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 10px 12px;
+    /* =========================================================================
+       BACKGROUND MEDIA CARD (MATCHING REFERENCE IMAGE LAYOUT)
+       ========================================================================= */
+    .bg-media-layout {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .bg-sliders-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      transition: border-color 0.15s, background 0.15s;
+      gap: 7px;
     }
 
-    .bg-media-bar {
+    .bg-upload-dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--control-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+
+    .bg-upload-dropzone:hover {
+      background: var(--control-hover);
+      border-color: var(--dark-pill);
+    }
+
+    .bg-upload-dropzone-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .bg-upload-dropzone-sub {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .bg-status-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      background: var(--control-bg);
+      border-radius: 10px;
+      padding: 6px 10px;
     }
 
     .bg-status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 11.5px;
       font-family: var(--font-mono);
       color: var(--text-secondary);
-      max-width: 230px;
+      max-width: 340px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -755,53 +1159,53 @@
     }
 
     .bg-status-dot.active {
-      background: #30D158;
-      box-shadow: 0 0 8px rgba(48, 209, 88, 0.6);
+      background: #16A34A;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.5);
     }
 
-    .bg-sliders-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 14px;
-    }
-
+    /* =========================================================================
+       LYRIC STYLE, MOTION & TYPOGRAPHY CONTROLS
+       ========================================================================= */
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 16px;
+      gap: 10px 18px;
       align-items: start;
     }
 
     .settings-col {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .select-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
     }
 
     .field-caption {
-      font-size: 11px;
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
-      width: 58px;
+      width: 68px;
       flex-shrink: 0;
     }
 
     .studio-select, .studio-input {
       width: 100%;
-      height: 33px;
-      background: var(--bg-card);
+      height: 34px;
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
-      border-radius: 7px;
+      border-radius: 10px;
       color: var(--text-primary);
       font-family: var(--font-ui);
-      font-size: 12px;
-      padding: 0 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 0 10px;
       cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .studio-input {
@@ -811,18 +1215,18 @@
 
     .studio-select:focus, .studio-input:focus {
       outline: none;
-      border-color: var(--text-primary);
+      border-color: var(--dark-pill);
     }
 
     .upload-font-btn {
-      height: 33px;
-      padding: 0 9px;
-      background: var(--bg-card);
+      height: 34px;
+      padding: 0 11px;
+      background: var(--control-bg);
       border: 1px solid var(--border-subtle);
-      border-radius: 7px;
+      border-radius: 10px;
       color: var(--text-primary);
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
@@ -831,21 +1235,21 @@
     }
 
     .upload-font-btn:hover {
-      background: var(--bg-card-hover);
+      background: var(--control-hover);
       border-color: var(--border-strong);
     }
 
     .color-control-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      height: 33px;
+      gap: 6px;
+      height: 34px;
     }
 
     .swatch-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 23px;
+      height: 23px;
+      border-radius: 7px;
       border: 1.5px solid var(--border-strong);
       cursor: pointer;
       flex-shrink: 0;
@@ -853,8 +1257,8 @@
     }
 
     .swatch-btn.active {
-      border-color: #FFFFFF;
-      box-shadow: 0 0 0 1.5px #000000, 0 0 0 3px #FFFFFF;
+      border-color: var(--dark-pill);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--dark-pill);
     }
 
     .swatch-btn:hover {
@@ -863,9 +1267,9 @@
 
     .color-picker-wrap {
       position: relative;
-      width: 25px;
-      height: 25px;
-      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
       flex-shrink: 0;
@@ -882,34 +1286,36 @@
     }
 
     .hex-input {
-      width: 68px;
-      height: 27px;
-      background: var(--bg-card);
+      width: 72px;
+      height: 28px;
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
+      border-radius: 7px;
       color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 0 5px;
+      padding: 0 6px;
       text-transform: uppercase;
       user-select: text;
     }
 
     .hex-input:focus {
       outline: none;
-      border-color: var(--text-primary);
+      border-color: var(--dark-pill);
     }
 
+    /* Apple Minimal Sliders (white thumb with soft shadow on light track) */
     .slider-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      height: 25px;
+      gap: 10px;
+      height: 26px;
     }
 
     .slider-name {
-      font-size: 11.5px;
-      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
       width: 72px;
       flex-shrink: 0;
     }
@@ -918,86 +1324,104 @@
       -webkit-appearance: none;
       appearance: none;
       flex: 1;
-      height: 3px;
-      background: var(--border-strong);
+      height: 4px;
+      background: rgba(15, 23, 42, 0.14);
       border-radius: 99px;
       outline: none;
       cursor: pointer;
-      min-width: 55px;
+      min-width: 60px;
     }
 
     .studio-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 13px;
-      height: 13px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background: var(--text-primary);
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.16);
       cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
       transition: transform 0.1s;
     }
 
     .studio-range::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
 
     .studio-range::-moz-range-thumb {
-      width: 13px;
-      height: 13px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background: var(--text-primary);
-      border: none;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
       cursor: pointer;
     }
 
     .slider-val {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-secondary);
-      width: 40px;
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 42px;
       text-align: right;
       flex-shrink: 0;
     }
 
+    /* =========================================================================
+       STUDIO FOOTER (EXPORT BAR + CREDITS)
+       ========================================================================= */
     .studio-footer {
-      padding: 13px 20px;
+      padding: 14px 22px;
       border-top: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .studio-footer-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-studio);
-      flex-shrink: 0;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .btn-export-primary {
-      flex: 1;
-      min-width: 200px;
-      max-width: 260px;
-      height: 43px;
-      background: var(--text-primary);
-      color: var(--bg-pure);
-      border: none;
-      border-radius: 9px;
-      padding: 0 15px;
+    .footer-label-title {
       font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .btn-export-primary {
+      height: 40px;
+      background: linear-gradient(180deg, #2B2D33 0%, #151619 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      padding: 0 20px;
+      font-size: 13px;
       font-weight: 600;
       font-family: var(--font-ui);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      transition: opacity 0.15s, transform 0.1s;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+      transition: transform 0.12s, background 0.15s;
     }
 
     .btn-export-primary:hover {
-      opacity: 0.92;
+      background: linear-gradient(180deg, #353840 0%, #1C1D22 100%);
+      transform: translateY(-1px);
     }
 
     .btn-export-primary:active {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
 
     .btn-export-primary:disabled {
@@ -1013,40 +1437,25 @@
     }
 
     .profile-select {
-      background: var(--bg-card);
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
+      border-radius: 99px;
       color: var(--text-primary);
       font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
       cursor: pointer;
     }
 
     .profile-select:hover, .profile-select:focus {
       outline: none;
-      border-color: var(--border-strong);
+      border-color: var(--dark-pill);
     }
 
-    .profile-select option {
-      background: var(--bg-card);
-      color: var(--text-primary);
-    }
-
-    /* Right Column: Video Preview (~50% default) */
-    .preview-panel {
-      flex: 1;
-      min-width: 280px;
-      height: 100dvh;
-      background: var(--bg-pure);
-      display: flex;
-      flex-direction: column;
-      padding: 18px 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
+    /* =========================================================================
+       VIDEO PREVIEW PANEL & DEVICE STAGE
+       ========================================================================= */
     .preview-header {
       display: flex;
       align-items: center;
@@ -1057,7 +1466,7 @@
     }
 
     .preview-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -1067,14 +1476,17 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .preview-spec-tag {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-dim);
-      border: 1px solid #1F1F22;
-      padding: 4px 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--control-bg);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 11px;
       border-radius: 99px;
       white-space: nowrap;
     }
@@ -1084,17 +1496,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 0;
+      padding: 14px 0 8px;
       min-height: 0;
     }
 
     .preview-frame {
       position: relative;
-      background: #000000;
-      border: 2.5px solid #2E2E32;
+      background: #141518;
+      border: 3px solid #2A2C32;
       box-shadow:
-        0 0 0 1px #141416,
-        0 24px 64px rgba(0, 0, 0, 0.9);
+        0 0 0 1px rgba(15, 23, 42, 0.14),
+        0 24px 54px rgba(15, 23, 42, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1103,32 +1515,32 @@
 
     .preview-frame.mode-9-16 {
       height: 100%;
-      max-height: 820px;
+      max-height: 760px;
       aspect-ratio: 9 / 19.3;
-      border-radius: 46px;
-      padding: 11px;
+      border-radius: 44px;
+      padding: 10px;
     }
 
     .preview-frame.mode-9-16::before {
       content: "";
       position: absolute;
       left: -5px;
-      top: 125px;
+      top: 118px;
       width: 2.5px;
-      height: 36px;
-      background: #2E2E32;
+      height: 34px;
+      background: #2A2C32;
       border-radius: 2px 0 0 2px;
-      box-shadow: 0 52px 0 #2E2E32, 0 98px 0 #2E2E32;
+      box-shadow: 0 48px 0 #2A2C32, 0 92px 0 #2A2C32;
     }
 
     .preview-frame.mode-9-16::after {
       content: "";
       position: absolute;
       right: -5px;
-      top: 165px;
+      top: 155px;
       width: 2.5px;
-      height: 64px;
-      background: #2E2E32;
+      height: 60px;
+      background: #2A2C32;
       border-radius: 0 2px 2px 0;
     }
 
@@ -1137,7 +1549,7 @@
       max-width: 960px;
       max-height: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 10px;
     }
 
@@ -1153,22 +1565,22 @@
     }
 
     .preview-frame.mode-9-16 .preview-screen {
-      border-radius: 36px;
+      border-radius: 34px;
     }
 
     .preview-frame.mode-16-9 .preview-screen {
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
     .dynamic-island {
       position: absolute;
-      top: 12px;
+      top: 11px;
       left: 50%;
       transform: translateX(-50%);
       width: 27%;
-      height: 21px;
+      height: 20px;
       background: #0B0B0D;
-      border: 1px solid #18181B;
+      border: 1px solid #1C1C21;
       border-radius: 99px;
       z-index: 5;
       pointer-events: none;
@@ -1187,12 +1599,55 @@
       display: block;
     }
 
-    /* Drag & Drop Visual Overlay */
+    .preview-transport-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .transport-mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--control-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .transport-mini-btn:hover {
+      background: var(--control-hover);
+    }
+
+    .transport-mini-btn:active {
+      transform: scale(0.94);
+    }
+
+    .transport-time-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 92px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       DRAG & DROP OVERLAY, HELP MODAL & EXPORT MODAL (LIGHT APPLE)
+       ========================================================================= */
     .drop-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
-      backdrop-filter: blur(10px);
+      background: rgba(232, 235, 240, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       z-index: 250;
       display: none;
       align-items: center;
@@ -1207,44 +1662,44 @@
     .drop-overlay-box {
       width: 100%;
       max-width: 640px;
-      border: 2px dashed #FFFFFF;
-      border-radius: 20px;
-      background: rgba(28, 28, 30, 0.92);
-      padding: 28px 24px;
+      border: 2px dashed var(--dark-pill);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 30px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 14px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
     }
 
     .drop-overlay-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      color: var(--text-primary);
     }
 
     .drop-overlay-sub {
       font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .drop-targets-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
       margin-top: 6px;
     }
 
     .drop-slot-zone {
       border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 18px 14px;
-      background: #141416;
+      border-radius: 16px;
+      padding: 20px 14px;
+      background: var(--control-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1253,15 +1708,16 @@
     }
 
     .drop-slot-zone.hover-active {
-      border-color: #FFFFFF;
-      background: #252529;
+      border-color: var(--dark-pill);
+      background: #FFFFFF;
       transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
     .drop-slot-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text-primary);
     }
 
     .drop-slot-desc {
@@ -1270,55 +1726,81 @@
       color: var(--text-secondary);
     }
 
-    .mobile-sync-dock {
-      display: none;
-    }
-
-    .export-overlay {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       z-index: 260;
     }
 
-    .export-overlay.visible {
+    .modal-backdrop.visible {
       display: flex;
     }
 
-    .export-card {
+    .apple-modal-card {
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-studio);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 22px;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
     }
 
-    .export-card-title {
-      font-size: 16px;
+    .modal-title {
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-primary);
     }
 
-    .export-card-sub {
-      font-size: 12.5px;
+    .modal-sub {
+      font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--control-bg);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kbd-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 2px 8px;
+      color: var(--text-primary);
     }
 
     .progress-track {
       width: 100%;
-      height: 6px;
-      background: var(--bg-card);
+      height: 7px;
+      background: var(--control-bg);
       border-radius: 99px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
@@ -1327,7 +1809,7 @@
     .progress-fill {
       width: 0%;
       height: 100%;
-      background: var(--text-primary);
+      background: var(--dark-pill);
       transition: width 0.08s linear;
     }
 
@@ -1350,44 +1832,51 @@
 
     .btn-download-ready {
       display: none;
-      background: var(--text-primary);
-      color: var(--bg-pure);
+      background: var(--dark-pill);
+      color: #FFFFFF;
       border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
+      border-radius: 99px;
+      padding: 8px 15px;
       font-size: 12.5px;
       font-weight: 600;
       font-family: var(--font-ui);
       cursor: pointer;
       align-items: center;
       gap: 6px;
-      transition: opacity 0.15s, transform 0.1s;
     }
 
     .btn-download-ready.visible {
       display: inline-flex;
     }
 
-    .btn-download-ready:hover {
-      opacity: 0.92;
+    .mobile-sync-dock {
+      display: none;
     }
 
-    .btn-download-ready:active {
-      transform: scale(0.97);
-    }
-
+    /* =========================================================================
+       RESPONSIVE / MOBILE ADAPTATION
+       ========================================================================= */
     @media (max-width: 960px) {
-      html, body {
+      html, body, body.layout-split {
         height: auto;
         min-height: 100dvh;
         overflow-y: auto;
         overflow-x: hidden;
       }
 
+      .global-topbar {
+        padding: 0 14px;
+      }
+
+      .topbar-pill-group {
+        display: none;
+      }
+
       .app-shell {
         flex-direction: column;
-        height: auto;
-        min-height: 100dvh;
+        height: auto !important;
+        padding: 58px 12px calc(76px + env(safe-area-inset-bottom));
+        gap: 14px;
       }
 
       .split-resizer {
@@ -1399,14 +1888,9 @@
         width: 100%;
         min-width: 0;
         height: 46dvh;
-        min-height: 310px;
+        min-height: 320px;
         max-height: 440px;
-        padding: 12px 16px;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-
-      .preview-title {
-        font-size: 17px;
+        padding: 12px 14px;
       }
 
       .preview-frame.mode-9-16 {
@@ -1436,61 +1920,16 @@
         min-width: 0;
         max-width: none;
         height: auto;
-        border-right: none;
-        padding-bottom: calc(68px + env(safe-area-inset-bottom));
-      }
-
-      .studio-header {
-        padding: 12px 16px;
-      }
-
-      .studio-title {
-        font-size: 18px;
       }
 
       .studio-scroll {
         overflow-y: visible;
-        padding: 14px 16px;
-        gap: 14px;
+        padding: 14px;
       }
 
-      .time-meta-row,
-      .speed-fine-bar {
-        padding-left: 0;
-        flex-wrap: wrap;
-      }
-
-      .settings-grid,
-      .bg-sliders-grid {
+      .bg-media-layout,
+      .settings-grid {
         grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .btn-ghost, .upload-font-btn, .studio-select, .studio-input {
-        min-height: 36px;
-      }
-
-      .mini-act-btn {
-        height: 30px;
-        min-width: 30px;
-        padding: 0 7px;
-        font-size: 11px;
-      }
-
-      .studio-footer {
-        padding: 14px 16px;
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn-export-primary {
-        max-width: none;
-        width: 100%;
-        height: 46px;
-      }
-
-      .footer-right-controls {
-        justify-content: space-between;
       }
 
       .mobile-sync-dock {
@@ -1500,9 +1939,10 @@
         right: 0;
         bottom: 0;
         z-index: 60;
-        background: rgba(17, 17, 19, 0.94);
-        backdrop-filter: blur(14px);
-        border-top: 1px solid var(--border-strong);
+        background: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border-subtle);
         padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
         align-items: center;
         justify-content: space-between;
@@ -1510,11 +1950,11 @@
       }
 
       .mobile-dock-btn {
-        height: 42px;
+        height: 40px;
         padding: 0 11px;
-        border-radius: 10px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-strong);
+        border-radius: 99px;
+        background: var(--control-bg);
+        border: 1px solid var(--border-subtle);
         color: var(--text-primary);
         font-family: var(--font-mono);
         font-size: 12px;
@@ -1525,79 +1965,101 @@
         cursor: pointer;
       }
 
-      .mobile-dock-btn:active {
-        transform: scale(0.95);
-        background: var(--bg-card-hover);
-      }
-
       .mobile-dock-next {
         flex: 1;
-        height: 42px;
-        border-radius: 21px;
-        background: var(--text-primary);
-        color: var(--bg-pure);
+        height: 40px;
+        border-radius: 99px;
+        background: var(--dark-pill);
+        color: #FFFFFF;
         border: none;
         font-family: var(--font-ui);
         font-size: 13.5px;
-        font-weight: 700;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
         cursor: pointer;
       }
-
-      .mobile-dock-next:active {
-        transform: scale(0.97);
-      }
     }
   </style>
 </head>
-<body>
-  <!-- WELCOME / LANDING OVERLAY -->
-  <div class="welcome-screen" id="welcomeScreen">
-    <div class="welcome-card">
-      <span class="welcome-pill">Lyric Video &amp; Snippet Engine</span>
-      <h1 class="welcome-logo">lyric-cut</h1>
-      <p class="welcome-desc">
-        Synchronisiere Lyrics per Tap, style mit Apple-, Brat- oder Custom-Visual-Backdrops und exportiere direkt in 2K / 1080p.
-      </p>
-      <button type="button" class="btn-enter-studio" id="enterStudioBtn">
-        <span>Enter Studio</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+<body class="layout-split">
+  <!-- GLOBAL APPLE TOPBAR -->
+  <div class="global-topbar">
+    <div class="topbar-left">
+      <button type="button" class="brand-wordmark" id="returnWelcomeBtn" title="Return to Welcome Screen">
+        k1ss1ce / <strong>lyric-cut</strong>
       </button>
     </div>
-    <div class="welcome-credits">
-      Built by <span class="credit-static">k1</span> · Inspired by <span class="credit-static">Mike Stokes</span>
+
+    <div class="topbar-right">
+      <div class="topbar-pill-group" id="layoutSwitcherGroup" title="Switch Desktop Workspace Layout">
+        <button type="button" class="topbar-layout-btn active" data-layout="split" id="layoutSplitBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+          Side-by-Side
+        </button>
+        <button type="button" class="topbar-layout-btn" data-layout="stacked" id="layoutStackedBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+          Stacked Scroll
+        </button>
+      </div>
+
+      <button type="button" class="topbar-icon-btn" id="openHelpBtn" title="Shortcuts &amp; Studio Guide">?</button>
     </div>
   </div>
 
+  <!-- WELCOME / LANDING OVERLAY -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+      <h1 class="welcome-hello">Hello</h1>
+      <p class="welcome-subtitle">Welcome to lyric-cut</p>
+      <button type="button" class="btn-enter-studio" id="enterStudioBtn">
+        <span>Enter Studio</span>
+      </button>
+    </div>
+
+    <div class="credits-bar welcome-credits">
+      <span class="credits-text">Made by <span>k1</span> &middot; Inspiration from <span>Mike Stokes</span></span>
+      <a href="https://www.paypal.me/k1ss1ce" target="_blank" rel="noopener noreferrer" class="paypal-pill-link">
+        Donate / PayPal
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
   <div class="app-shell" id="appShell">
-    <!-- LEFT COLUMN: STUDIO CONTROLS (~50% default) -->
+    <!-- STUDIO CONTROLS PANEL -->
     <aside class="studio-panel" id="studioPanel">
       <header class="studio-header">
-        <h2 class="studio-title">Studio Controls</h2>
+        <div class="studio-header-left">
+          <h2 class="studio-title">Studio Controls</h2>
+          <div class="section-tabs" id="sectionTabs">
+            <button type="button" class="section-tab-btn active" data-tab="all">All</button>
+            <button type="button" class="section-tab-btn" data-tab="audio-sync">Audio &amp; Sync</button>
+            <button type="button" class="section-tab-btn" data-tab="backdrop">Background</button>
+            <button type="button" class="section-tab-btn" data-tab="style">Style &amp; Type</button>
+          </div>
+        </div>
         <input
           type="text"
           id="projectSubtitle"
           class="project-badge"
           value="Audio Name"
-          title="Aktueller Audio-/Videotitel (wird beim Laden automatisch aktualisiert)"
+          title="Current track title (auto-updated on file load)"
         />
       </header>
 
       <div class="studio-scroll">
-        <!-- 1. AUDIO / VIDEO WAVEFORM PLAYER -->
-        <section class="section-block" id="audioSourceSection">
-          <div class="section-top">
-            <span class="section-label">Audio / Video Source</span>
-            <div class="control-group">
-              <button type="button" class="btn-ghost" id="uploadMediaBtn" title="Audio (.mp3, .wav, .m4a, .ogg) oder Video (.mp4, .mov, .webm) als Tonspur laden">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Audio / Video
-              </button>
-              <input type="file" id="mediaFileInput" accept=".mp3,.wav,.m4a,.ogg,.mp4,.mov,.webm,audio/*,video/*" hidden />
-              <div class="speed-pills" title="Playback-Geschwindigkeit inkl. Pitch-Änderung (kein Pitch-Lock)">
+        <!-- CARD 1: AUDIO / VIDEO SOURCE & WAVEFORM -->
+        <section class="studio-card" data-group="audio-sync" id="audioSourceCard">
+          <div class="card-header" data-collapse-target="audioSourceCard">
+            <div class="card-header-left">
+              <span class="section-label">Audio / Video Source</span>
+              <span class="section-subhint" id="rangeDisplay">0:00—0:18</span>
+            </div>
+            <div class="card-header-right">
+              <div class="speed-pills" title="Playback speed with pitch shift (no pitch lock)">
                 <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
                 <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
                 <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
@@ -1605,288 +2067,337 @@
                 <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
                 <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
               </div>
+              <span class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
             </div>
           </div>
 
-          <div class="speed-fine-bar">
-            <span class="speed-tag">Speed + Pitch</span>
-            <input type="range" id="speedSlider" class="studio-range" min="0.50" max="2.00" step="0.01" value="1.00" title="Geschwindigkeit & Tonhöhe stufenlos anpassen" />
-            <span class="slider-val" id="speedSliderVal">1.00x</span>
-          </div>
+          <div class="card-body">
+            <div class="waveform-module">
+              <div class="waveform-row">
+                <button type="button" class="play-trigger" id="playPauseBtn" title="Play / Pause (Space)">
+                  <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 4.5v15l12.5-7.5L7 4.5z" />
+                  </svg>
+                  <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                    <rect x="6" y="4.5" width="4.2" height="15" rx="1" />
+                    <rect x="13.8" y="4.5" width="4.2" height="15" rx="1" />
+                  </svg>
+                </button>
 
-          <div class="waveform-row">
-            <button type="button" class="play-trigger" id="playPauseBtn" title="Play / Pause (Leertaste)">
-              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7 4.5v15l12.5-7.5L7 4.5z" />
-              </svg>
-              <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-                <rect x="6" y="4.5" width="4.2" height="15" rx="1" />
-                <rect x="13.8" y="4.5" width="4.2" height="15" rx="1" />
-              </svg>
-            </button>
+                <div class="waveform-box" id="waveformContainer" title="Drag white handles to trim snippet or click to scrub">
+                  <canvas id="waveformCanvas"></canvas>
+                </div>
 
-            <div class="waveform-box" id="waveformContainer" title="Ziehe die weißen Handles für den Snippet-Bereich oder tippe zum Springen">
-              <canvas id="waveformCanvas"></canvas>
+                <button type="button" class="wf-upload-tile" id="uploadMediaBtn" title="Upload Audio (.mp3, .wav, .m4a, .ogg) or Video (.mp4, .mov, .webm)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span style="font-size:9.5px;font-weight:600;">Upload</span>
+                </button>
+                <input type="file" id="mediaFileInput" accept=".mp3,.wav,.m4a,.ogg,.mp4,.mov,.webm,audio/*,video/*" hidden />
+              </div>
+
+              <div class="time-meta-row">
+                <span class="source-tag" id="sourceFileLabel">Audio Name (Demo)</span>
+                <div class="range-inputs">
+                  <span>Start</span>
+                  <input type="number" id="snippetStartInput" class="mini-num-input" step="0.05" min="0" value="0.00" />
+                  <span>End</span>
+                  <input type="number" id="snippetEndInput" class="mini-num-input" step="0.05" min="0.5" value="18.00" />
+                </div>
+                <span id="totalDurationDisplay">0:18</span>
+              </div>
             </div>
-          </div>
 
-          <div class="time-meta-row">
-            <span id="rangeDisplay">0:00—0:18</span>
-            <span class="source-tag" id="sourceFileLabel">Audio Name (Demo)</span>
-            <div class="range-inputs">
-              <span>Start</span>
-              <input type="number" id="snippetStartInput" class="mini-num-input" step="0.05" min="0" value="0.00" />
-              <span>End</span>
-              <input type="number" id="snippetEndInput" class="mini-num-input" step="0.05" min="0.5" value="18.00" />
+            <div class="speed-fine-bar">
+              <span class="speed-tag">Speed + Pitch</span>
+              <input type="range" id="speedSlider" class="studio-range" min="0.50" max="2.00" step="0.01" value="1.00" title="Fine-tune playback speed & pitch" />
+              <span class="slider-val" id="speedSliderVal">1.00x</span>
             </div>
-            <span id="totalDurationDisplay">0:18</span>
           </div>
         </section>
 
-        <!-- 2. LYRICS SYNC LIST -->
-        <section class="section-block" id="lyricsSyncSection">
-          <div class="section-top">
-            <span class="section-label">Lyrics Sync List</span>
-            <div class="control-group">
-              <button type="button" class="btn-ghost" id="toggleEditLyricsBtn" title="Kompletten Lyrics-Text bearbeiten">
-                Text
-              </button>
-              <button type="button" class="btn-ghost" id="importLrcBtn" title=".lrc Datei importieren">
-                .lrc ↓
-              </button>
-              <button type="button" class="btn-ghost" id="exportLrcBtn" title="Als .lrc Datei speichern">
-                .lrc ↑
-              </button>
-              <button type="button" class="btn-ghost" id="undoSyncBtn" title="Letzten Sync-Schritt rückgängig machen (ArrowUp)">
-                ↺ Undo
-              </button>
-              <button type="button" class="btn-ghost" id="resetSyncsBtn" title="Alle gesetzten Timestamps löschen (Text bleibt erhalten)">
-                Reset
-              </button>
-              <input type="file" id="lrcFileInput" accept=".lrc,.txt" hidden />
-              <button type="button" class="btn-next-line" id="nextLineBtn" title="Nächste Zeile auf aktuelle Zeit syncen (ArrowDown)">
-                ↓ Next Line
-              </button>
+        <!-- CARD 2: LYRICS SYNC LIST -->
+        <section class="studio-card" data-group="audio-sync" id="lyricsSyncCard">
+          <div class="card-header" data-collapse-target="lyricsSyncCard">
+            <div class="card-header-left">
+              <span class="section-label">Lyrics Sync List</span>
+            </div>
+            <div class="card-header-right">
+              <div class="control-group">
+                <button type="button" class="btn-ghost" id="toggleEditLyricsBtn" title="Edit raw lyrics text">
+                  Edit Text
+                </button>
+                <button type="button" class="btn-ghost" id="importLrcBtn" title="Import .lrc file">
+                  .lrc ↓
+                </button>
+                <button type="button" class="btn-ghost" id="exportLrcBtn" title="Export as .lrc file">
+                  .lrc ↑
+                </button>
+                <button type="button" class="btn-ghost" id="undoSyncBtn" title="Undo last sync step (ArrowUp)">
+                  ↺ Undo
+                </button>
+                <button type="button" class="btn-ghost" id="resetSyncsBtn" title="Clear all timestamps (keeps lyric lines)">
+                  Reset
+                </button>
+                <input type="file" id="lrcFileInput" accept=".lrc,.txt" hidden />
+                <button type="button" class="btn-next-line" id="nextLineBtn" title="Sync next line to current time (ArrowDown)">
+                  ↓ Next Line
+                </button>
+              </div>
+              <span class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
             </div>
           </div>
 
-          <div class="lyrics-editor-box" id="lyricsEditorBox">
-            <textarea id="lyricsRawInput" class="lyrics-textarea" placeholder="Füge hier deine Lyrics ein (1 Zeile = 1 Step). Leere Zeilen werden automatisch entfernt!"></textarea>
-            <div class="editor-hint">
-              <span>Leere Zeilen werden automatisch entfernt · / = Multi-Line Step · *Wort* = Script</span>
-              <button type="button" class="btn-next-line" style="padding: 6px 14px; font-size: 12px;" id="applyLyricsBtn">
-                Lyrics übernehmen
-              </button>
+          <div class="card-body">
+            <div class="lyrics-editor-box" id="lyricsEditorBox">
+              <textarea id="lyricsRawInput" class="lyrics-textarea" placeholder="Paste your lyrics here (1 line = 1 step). Empty lines are automatically removed!"></textarea>
+              <div class="editor-hint">
+                <span>Empty lines are stripped automatically &middot; / = Multi-line step &middot; *word* = Script accent</span>
+                <button type="button" class="btn-next-line" style="padding: 6px 14px; font-size: 12px;" id="applyLyricsBtn">
+                  Apply Lyrics
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="lyrics-list" id="lyricsList"></div>
+            <div class="lyrics-list" id="lyricsList"></div>
+          </div>
         </section>
 
-        <!-- 3. BACKGROUND MEDIA SLOT (PHOTO / VIDEO) & BACKDROP CONTROLS -->
-        <section class="section-block">
-          <div class="section-top">
-            <span class="section-label">Background Media (Foto / Video Loop)</span>
-            <span class="section-subhint">Drag &amp; Drop · beim Export stumm</span>
+        <!-- CARD 3: BACKGROUND MEDIA -->
+        <section class="studio-card" data-group="backdrop" id="bgMediaCard">
+          <div class="card-header" data-collapse-target="bgMediaCard">
+            <div class="card-header-left">
+              <span class="section-label">Background Media</span>
+              <span class="section-subhint">Photo / Muted Video Loop</span>
+            </div>
+            <div class="card-header-right">
+              <button type="button" class="btn-danger-ghost" id="clearBgMediaBtn" title="Remove background media">
+                ✕ Remove
+              </button>
+              <span class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
           </div>
 
-          <div class="bg-media-card" id="bgMediaCard">
-            <div class="bg-media-bar">
+          <div class="card-body">
+            <div class="bg-status-bar">
               <div class="bg-status-pill" id="bgStatusPill">
                 <span class="bg-status-dot" id="bgStatusDot"></span>
-                <span id="bgStatusText">Kein Hintergrund (Solid Color / Overlay)</span>
-              </div>
-
-              <div class="control-group">
-                <button type="button" class="btn-ghost" id="uploadBgMediaBtn" title="Eigenes Hintergrund-Foto oder -Video (stummer Loop) laden">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  + BG Foto / Video
-                </button>
-                <button type="button" class="btn-danger-ghost" id="clearBgMediaBtn" title="Hintergrund-Media entfernen (zurück auf reines Overlay)">
-                  ✕ Entfernen
-                </button>
-                <input type="file" id="bgMediaFileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.webm,image/*,video/*" hidden />
+                <span id="bgStatusText">No Background (Solid Color / Overlay)</span>
               </div>
             </div>
 
-            <div class="bg-sliders-grid">
-              <div class="slider-row">
-                <span class="slider-name">Stretch Y</span>
-                <input type="range" id="bgStretchYSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" title="Hintergrund-Video/-Bild vertikal strecken" />
-                <span class="slider-val" id="bgStretchYVal">1.00x</span>
-              </div>
+            <div class="bg-media-layout">
+              <div class="bg-sliders-stack">
+                <div class="slider-row">
+                  <span class="slider-name">Blur</span>
+                  <input type="range" id="bgBlurSlider" class="studio-range" min="0" max="24" step="0.5" value="0" />
+                  <span class="slider-val" id="bgBlurVal">0px</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">BG Scale</span>
-                <input type="range" id="bgScaleSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" title="Hintergrund-Video/-Bild skalieren/zoomen" />
-                <span class="slider-val" id="bgScaleVal">1.00x</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">Dim</span>
+                  <input type="range" id="bgDimSlider" class="studio-range" min="0" max="0.90" step="0.02" value="0.30" />
+                  <span class="slider-val" id="bgDimVal">30%</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">BG Blur</span>
-                <input type="range" id="bgBlurSlider" class="studio-range" min="0" max="24" step="0.5" value="0" />
-                <span class="slider-val" id="bgBlurVal">0px</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">Bright</span>
+                  <input type="range" id="bgBrightSlider" class="studio-range" min="0.30" max="1.60" step="0.05" value="1.00" />
+                  <span class="slider-val" id="bgBrightVal">100%</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">BG Dim</span>
-                <input type="range" id="bgDimSlider" class="studio-range" min="0" max="0.90" step="0.02" value="0.30" />
-                <span class="slider-val" id="bgDimVal">30%</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">BG Glow</span>
+                  <input type="range" id="bgGlowSlider" class="studio-range" min="0" max="1" step="0.05" value="0" />
+                  <span class="slider-val" id="bgGlowVal">0.0</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">BG Bright</span>
-                <input type="range" id="bgBrightSlider" class="studio-range" min="0.30" max="1.60" step="0.05" value="1.00" />
-                <span class="slider-val" id="bgBrightVal">100%</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">BG Scale</span>
+                  <input type="range" id="bgScaleSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" />
+                  <span class="slider-val" id="bgScaleVal">1.00x</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">BG Glow</span>
-                <input type="range" id="bgGlowSlider" class="studio-range" min="0" max="1" step="0.05" value="0" />
-                <span class="slider-val" id="bgGlowVal">0.0</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4. LYRIC STYLES, ANIMATION & TEXT APPEARANCE -->
-        <section class="section-block">
-          <div class="section-top">
-            <span class="section-label">Lyric Style, Motion &amp; Typography</span>
-          </div>
-
-          <div class="settings-grid">
-            <div class="settings-col">
-              <div class="select-row">
-                <span class="field-caption">Style</span>
-                <select id="stylePresetSelector" class="studio-select" title="Lyric-Style Preset wählen"></select>
-              </div>
-
-              <div class="select-row">
-                <span class="field-caption">Motion</span>
-                <select id="animationModeSelector" class="studio-select" title="Animations-Modus wählen"></select>
-              </div>
-
-              <div class="select-row">
-                <span class="field-caption">Font</span>
-                <select id="fontSelector" class="studio-select" title="Schriftart wählen">
-                  <option value='-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif'>SF Pro Display (Apple)</option>
-                  <option value='"Arial Narrow", "Helvetica Neue", Arial, sans-serif'>Arial Narrow (Brat)</option>
-                  <option value='"Oswald", "Arial Narrow", Impact, sans-serif'>Oswald Condensed</option>
-                  <option value='"Playfair Display", "Cormorant Garamond", Georgia, serif'>Playfair Script / Serif</option>
-                  <option value='"Inter", -apple-system, sans-serif'>Inter Bold</option>
-                  <option value='"Helvetica Neue", Helvetica, Arial, sans-serif'>Helvetica Neue</option>
-                  <option value='"Montserrat", sans-serif'>Montserrat</option>
-                </select>
-                <button type="button" class="upload-font-btn" id="uploadFontBtn" title="Eigene .ttf, .otf oder .woff2 Schriftart laden">
-                  + Font
-                </button>
-                <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" hidden />
-              </div>
-
-              <div class="select-row">
-                <span class="field-caption">BG Color</span>
-                <div class="color-control-row">
-                  <button type="button" class="swatch-btn active" data-bg="#000000" style="background:#000000;" title="Tiefschwarz #000000"></button>
-                  <button type="button" class="swatch-btn" data-bg="#FFFFFF" style="background:#FFFFFF;" title="Reinweiß #FFFFFF (Brat Look)"></button>
-                  <button type="button" class="swatch-btn" data-bg="#1C1C1E" style="background:#1C1C1E;" title="Dark Studio #1C1C1E"></button>
-                  <div class="color-picker-wrap" title="Beliebige Hintergrundfarbe wählen">
-                    <input type="color" id="bgColorPicker" value="#000000" />
-                  </div>
-                  <input type="text" id="bgHexInput" class="hex-input" value="#000000" maxlength="7" title="Hex-Farbcode eingeben" />
+                <div class="slider-row">
+                  <span class="slider-name">Stretch Y</span>
+                  <input type="range" id="bgStretchYSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" />
+                  <span class="slider-val" id="bgStretchYVal">1.00x</span>
                 </div>
               </div>
 
-              <div class="select-row">
-                <span class="field-caption">Align/Tag</span>
-                <select id="alignSelector" class="studio-select" title="Textausrichtung">
-                  <option value="left">Align: Left</option>
-                  <option value="center">Align: Center</option>
-                </select>
-                <input type="text" id="outroTagInput" class="studio-input" placeholder="Outro (#4ever)" maxlength="28" title="Wird in den letzten 1.5s eingeblendet" />
+              <div class="bg-upload-dropzone" id="uploadBgMediaBtn" title="Upload background photo or muted looping video">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="bg-upload-dropzone-title">Media Upload</span>
+                <span class="bg-upload-dropzone-sub">Photo or Video Loop</span>
               </div>
+              <input type="file" id="bgMediaFileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.webm,image/*,video/*" hidden />
             </div>
+          </div>
+        </section>
 
-            <div class="settings-col">
-              <div class="select-row">
-                <span class="field-caption">Text Color</span>
-                <select id="textColorSelector" class="studio-select" title="Textfarbe">
-                  <option value="auto">Auto (Kontrast-Match)</option>
-                  <option value="#FFFFFF">Reinweiß (#FFFFFF)</option>
-                  <option value="#000000">Tiefschwarz (#000000)</option>
-                </select>
+        <!-- CARD 4: LYRIC STYLE, MOTION & TYPOGRAPHY -->
+        <section class="studio-card" data-group="style" id="styleTypographyCard">
+          <div class="card-header" data-collapse-target="styleTypographyCard">
+            <div class="card-header-left">
+              <span class="section-label">Lyric Style, Motion &amp; Typography</span>
+            </div>
+            <div class="card-header-right">
+              <span class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="settings-grid">
+              <div class="settings-col">
+                <div class="select-row">
+                  <span class="field-caption">Style</span>
+                  <select id="stylePresetSelector" class="studio-select" title="Choose lyric visual preset"></select>
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">Motion</span>
+                  <select id="animationModeSelector" class="studio-select" title="Choose lyric animation mode"></select>
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">Font</span>
+                  <select id="fontSelector" class="studio-select" title="Choose font family">
+                    <option value='-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif'>San Francisco Pro (Apple)</option>
+                    <option value='"Arial Narrow", "Helvetica Neue", Arial, sans-serif'>Arial Narrow (Brat)</option>
+                    <option value='"Oswald", "Arial Narrow", Impact, sans-serif'>Oswald Condensed</option>
+                    <option value='"Playfair Display", "Cormorant Garamond", Georgia, serif'>Playfair Script / Serif</option>
+                    <option value='"Inter", -apple-system, sans-serif'>Inter Bold</option>
+                    <option value='"Helvetica Neue", Helvetica, Arial, sans-serif'>Helvetica Neue</option>
+                    <option value='"Montserrat", sans-serif'>Montserrat</option>
+                  </select>
+                  <button type="button" class="upload-font-btn" id="uploadFontBtn" title="Upload custom .ttf, .otf, or .woff2 font">
+                    + Font
+                  </button>
+                  <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" hidden />
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">BG Color</span>
+                  <div class="color-control-row">
+                    <button type="button" class="swatch-btn active" data-bg="#000000" style="background:#000000;" title="Pure Black #000000"></button>
+                    <button type="button" class="swatch-btn" data-bg="#FFFFFF" style="background:#FFFFFF;" title="Pure White #FFFFFF (Brat)"></button>
+                    <button type="button" class="swatch-btn" data-bg="#1C1C1E" style="background:#1C1C1E;" title="Dark Slate #1C1C1E"></button>
+                    <div class="color-picker-wrap" title="Pick custom background color">
+                      <input type="color" id="bgColorPicker" value="#000000" />
+                    </div>
+                    <input type="text" id="bgHexInput" class="hex-input" value="#000000" maxlength="7" title="Enter hex color code" />
+                  </div>
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">Align / Tag</span>
+                  <select id="alignSelector" class="studio-select" title="Text alignment">
+                    <option value="left">Align: Left</option>
+                    <option value="center">Align: Center</option>
+                  </select>
+                  <input type="text" id="outroTagInput" class="studio-input" placeholder="Outro (#4ever)" maxlength="28" title="Displayed in the final 1.5s of the export" />
+                </div>
               </div>
 
-              <div class="slider-row">
-                <span class="slider-name">Size</span>
-                <input type="range" id="fontSizeSlider" class="studio-range" min="48" max="115" step="1" value="76" />
-                <span class="slider-val" id="fontSizeVal">76</span>
-              </div>
+              <div class="settings-col">
+                <div class="select-row">
+                  <span class="field-caption">Text Color</span>
+                  <select id="textColorSelector" class="studio-select" title="Text color mode">
+                    <option value="auto">Auto (Contrast Match)</option>
+                    <option value="#FFFFFF">Pure White (#FFFFFF)</option>
+                    <option value="#000000">Pure Black (#000000)</option>
+                  </select>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">Spacing</span>
-                <input type="range" id="lineHeightSlider" class="studio-range" min="0.95" max="1.60" step="0.05" value="1.20" />
-                <span class="slider-val" id="lineHeightVal">1.20</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">Size</span>
+                  <input type="range" id="fontSizeSlider" class="studio-range" min="48" max="115" step="1" value="76" />
+                  <span class="slider-val" id="fontSizeVal">76</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">Text Blur</span>
-                <input type="range" id="blurSlider" class="studio-range" min="0" max="8" step="0.1" value="3.5" />
-                <span class="slider-val" id="blurVal">3.5</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">Spacing</span>
+                  <input type="range" id="lineHeightSlider" class="studio-range" min="0.95" max="1.60" step="0.05" value="1.20" />
+                  <span class="slider-val" id="lineHeightVal">1.20</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">Text Glow</span>
-                <input type="range" id="glowSlider" class="studio-range" min="0" max="1" step="0.05" value="0.5" />
-                <span class="slider-val" id="glowVal">0.5</span>
-              </div>
+                <div class="slider-row">
+                  <span class="slider-name">Text Blur</span>
+                  <input type="range" id="blurSlider" class="studio-range" min="0" max="8" step="0.1" value="3.5" />
+                  <span class="slider-val" id="blurVal">3.5</span>
+                </div>
 
-              <div class="slider-row">
-                <span class="slider-name">Y-Position</span>
-                <input type="range" id="yPosSlider" class="studio-range" min="0.22" max="0.78" step="0.01" value="0.46" />
-                <span class="slider-val" id="yPosVal">46%</span>
+                <div class="slider-row">
+                  <span class="slider-name">Text Glow</span>
+                  <input type="range" id="glowSlider" class="studio-range" min="0" max="1" step="0.05" value="0.5" />
+                  <span class="slider-val" id="glowVal">0.5</span>
+                </div>
+
+                <div class="slider-row">
+                  <span class="slider-name">Y-Position</span>
+                  <input type="range" id="yPosSlider" class="studio-range" min="0.22" max="0.78" step="0.01" value="0.46" />
+                  <span class="slider-val" id="yPosVal">46%</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- FOOTER EXPORT BAR -->
+      <!-- FOOTER EXPORT & CREDITS -->
       <footer class="studio-footer">
-        <button type="button" class="btn-export-primary" id="exportVideoBtn">
-          <span id="exportBtnLabel">Export 2K 60FPS MP4</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-        </button>
+        <div class="studio-footer-main">
+          <span class="footer-label-title">Export &amp; Output</span>
 
-        <div class="footer-right-controls">
-          <div class="format-pills" title="Video-Container Format wählen (.mp4 oder .mov)">
-            <button type="button" class="format-btn active" data-format="mp4">.MP4</button>
-            <button type="button" class="format-btn" data-format="mov">.MOV</button>
+          <div class="footer-right-controls">
+            <div class="format-pills" title="Video container format (.mp4 or .mov)">
+              <button type="button" class="format-btn active" data-format="mp4">.MP4</button>
+              <button type="button" class="format-btn" data-format="mov">.MOV</button>
+            </div>
+
+            <select id="outputProfileSelect" class="profile-select" title="Resolution &amp; Frame Rate">
+              <option value="2k60">2K 60FPS</option>
+              <option value="2k30">2K 30FPS</option>
+              <option value="1080p60">1080p 60FPS</option>
+              <option value="1080p30">1080p 30FPS</option>
+            </select>
+
+            <button type="button" class="btn-export-primary" id="exportVideoBtn">
+              <span id="exportBtnLabel">Export 2K 60FPS MP4</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </button>
           </div>
+        </div>
 
-          <select id="outputProfileSelect" class="profile-select" title="Auflösung & Framerate">
-            <option value="2k60">2K 60FPS</option>
-            <option value="2k30">2K 30FPS</option>
-            <option value="1080p60">1080p 60FPS</option>
-            <option value="1080p30">1080p 30FPS</option>
-          </select>
+        <div class="credits-bar">
+          <span class="credits-text">Made by <span>k1</span> &middot; Inspiration from <span>Mike Stokes</span></span>
+          <a href="https://www.paypal.me/k1ss1ce" target="_blank" rel="noopener noreferrer" class="paypal-pill-link">
+            Donate / PayPal
+          </a>
         </div>
       </footer>
     </aside>
 
-    <!-- DRAGGABLE DESKTOP SPLIT RESIZER -->
-    <div class="split-resizer" id="splitResizer" title="Ziehen zum Anpassen der Breite (Doppelklick = 50/50)"></div>
+    <!-- DRAGGABLE SPLIT RESIZER -->
+    <div class="split-resizer" id="splitResizer" title="Drag to resize split (Double-click = 50/50)"></div>
 
-    <!-- RIGHT COLUMN: VIDEO PREVIEW (~50% default) -->
+    <!-- VIDEO PREVIEW PANEL -->
     <main class="preview-panel" id="previewPanel">
       <div class="preview-header">
         <h2 class="preview-title">Video Preview</h2>
         <div class="preview-controls-right">
-          <div class="aspect-pills" title="Seitenverhältnis umschalten (9:16 Vertical / 16:9 Widescreen)">
+          <div class="aspect-pills" title="Toggle aspect ratio (9:16 Vertical / 16:9 Widescreen)">
             <button type="button" class="aspect-btn active" data-aspect="9:16">9:16</button>
             <button type="button" class="aspect-btn" data-aspect="16:9">16:9</button>
           </div>
@@ -1902,26 +2413,72 @@
           </div>
         </div>
       </div>
+
+      <div class="preview-transport-bar">
+        <button type="button" class="transport-mini-btn" id="previewRestartBtn" title="Jump to Snippet Start">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        </button>
+        <button type="button" class="transport-mini-btn" id="previewPlayBtn" title="Play / Pause Preview">
+          <svg id="prevPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5L7 4.5z" /></svg>
+          <svg id="prevPauseIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4.5" width="4.2" height="15" rx="1" /><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" /></svg>
+        </button>
+        <span class="transport-time-pill" id="previewClockLabel">0:00 / 0:18</span>
+      </div>
     </main>
   </div>
 
   <!-- DRAG & DROP VISUAL OVERLAY -->
   <div class="drop-overlay" id="dropOverlay">
     <div class="drop-overlay-box">
-      <div class="drop-overlay-title">Datei hier ablegen</div>
+      <div class="drop-overlay-title">Drop File to Import</div>
       <div class="drop-overlay-sub">
-        Erkennt automatisch Audio (.mp3/.wav/.m4a/.ogg), Fotos (.jpg/.png/.webp), .lrc Lyrics &amp; Custom Fonts (.ttf/.otf/.woff2).<br />
-        Bei Videos (.mp4/.mov/.webm) wähle links <strong>Audio-Track</strong> oder rechts <strong>Background-Video</strong>:
+        Automatically detects Audio (.mp3/.wav/.m4a/.ogg), Photos (.jpg/.png/.webp), .lrc Lyrics &amp; Custom Fonts (.ttf/.otf/.woff2).<br />
+        For Videos (.mp4/.mov/.webm), drop on the left for <strong>Audio Track</strong> or on the right for <strong>Background Video</strong>:
       </div>
       <div class="drop-targets-row">
         <div class="drop-slot-zone" id="dropZoneAudio">
-          <div class="drop-slot-title">Audio / Tonspur</div>
-          <div class="drop-slot-desc">.mp3 · .wav · .m4a · .ogg · .mp4/.mov</div>
+          <div class="drop-slot-title">Audio / Soundtrack</div>
+          <div class="drop-slot-desc">.mp3 &middot; .wav &middot; .m4a &middot; .ogg &middot; .mp4/.mov</div>
         </div>
         <div class="drop-slot-zone" id="dropZoneBg">
           <div class="drop-slot-title">Background Media</div>
-          <div class="drop-slot-desc">Foto / Stummer Video-Loop</div>
+          <div class="drop-slot-desc">Photo / Muted Looping Video</div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP & SHORTCUTS MODAL -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="apple-modal-card">
+      <div class="modal-title">lyric-cut Studio Guide</div>
+      <div class="modal-sub">
+        Sync lyrics in real time, customize Apple Music, Brat, or custom backdrop styles, and export hardware-accelerated MP4/MOV videos directly in your browser.
+      </div>
+      <div class="shortcut-list">
+        <div class="shortcut-row">
+          <span>Play / Pause Playback</span>
+          <span class="kbd-badge">Space</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Sync Next Lyric Line</span>
+          <span class="kbd-badge">↓ Arrow Down</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Undo Last Sync Stamp</span>
+          <span class="kbd-badge">↑ Arrow Up</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Inline Script Accent</span>
+          <span class="kbd-badge">*word*</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Multi-Line Step Split</span>
+          <span class="kbd-badge">line 1 / line 2</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-next-line" id="closeHelpBtn">Done</button>
       </div>
     </div>
   </div>
@@ -1929,30 +2486,30 @@
   <!-- MOBILE STICKY TOUCH SYNC DOCK -->
   <div class="mobile-sync-dock" id="mobileSyncDock">
     <button type="button" class="mobile-dock-btn" id="mobPlayBtn" title="Play / Pause">▶/❚❚</button>
-    <button type="button" class="mobile-dock-btn" id="mobUndoBtn" title="Letzten Sync rückgängig machen">↺ Undo</button>
-    <button type="button" class="mobile-dock-btn" id="mobNudgeMinusBtn" title="Aktuelle Zeile -0.05s">-0.05s</button>
-    <button type="button" class="mobile-dock-btn" id="mobNudgePlusBtn" title="Aktuelle Zeile +0.05s">+0.05s</button>
+    <button type="button" class="mobile-dock-btn" id="mobUndoBtn" title="Undo last sync">↺ Undo</button>
+    <button type="button" class="mobile-dock-btn" id="mobNudgeMinusBtn" title="Nudge active line -0.05s">-0.05s</button>
+    <button type="button" class="mobile-dock-btn" id="mobNudgePlusBtn" title="Nudge active line +0.05s">+0.05s</button>
     <button type="button" class="mobile-dock-next" id="mobNextLineBtn">↓ Next Line</button>
   </div>
 
   <!-- EXPORT RENDERING OVERLAY -->
-  <div class="export-overlay" id="exportOverlay">
-    <div class="export-card">
-      <div class="export-card-title" id="exportOverlayTitle">Rendering Video...</div>
-      <div class="export-card-sub" id="exportOverlaySub">
-        Frame-genaues Encoding läuft. Bitte Tab geöffnet lassen.
+  <div class="modal-backdrop" id="exportOverlay">
+    <div class="apple-modal-card">
+      <div class="modal-title" id="exportOverlayTitle">Rendering Video...</div>
+      <div class="modal-sub" id="exportOverlaySub">
+        Frame-accurate encoding in progress. Please keep this tab open.
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="exportProgressFill"></div>
       </div>
       <div class="export-card-bottom">
-        <span id="exportProgressText">0% · Frame 0 / 0</span>
+        <span id="exportProgressText">0% &middot; Frame 0 / 0</span>
         <div class="export-modal-actions">
           <button type="button" class="btn-download-ready" id="downloadReadyBtn">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="downloadReadyLabel">Video herunterladen</span>
+            <span id="downloadReadyLabel">Download Video</span>
           </button>
-          <button type="button" class="btn-ghost" id="cancelExportBtn">Abbrechen</button>
+          <button type="button" class="btn-ghost" id="cancelExportBtn">Cancel</button>
         </div>
       </div>
     </div>
@@ -2087,9 +2644,9 @@
         }
       });
 
-      // --- Style 3: Multi-Line Brat Block Style (Album Cover / Progressive Multi-Line Block) ---
+      // --- Style 3: Multi-Line Brat Block Style ---
       registerStylePreset('brat-multiblock', {
-        label: 'Brat Multi-Line Block (Cover / Progressive)',
+        label: 'Brat Multi-Line Block (Progressive)',
         defaults: {
           bgColor: '#FFFFFF',
           textColorMode: 'auto',
@@ -2237,7 +2794,7 @@
         }
       });
 
-      // --- Style 5: Subtitle Box (Classic Tight Black Box + Crisp White Text) ---
+      // --- Style 5: Subtitle Box (Classic Caption) ---
       registerStylePreset('subtitle-box', {
         label: 'Subtitle Box (Classic Caption)',
         defaults: {
@@ -2360,7 +2917,7 @@
         }
       });
 
-      // --- Style 7: Tall Raw Lowercase (Studio / Snippet Look) ---
+      // --- Style 7: Tall Raw Lowercase ---
       registerStylePreset('tall-raw-lowercase', {
         label: 'Tall Raw Lowercase (Studio)',
         defaults: {
@@ -2693,7 +3250,7 @@
 
       // --- Animation 4: None / Static Cut ---
       registerAnimationMode('none-static', {
-        label: 'None / Static Cut (Kein Übergang)',
+        label: 'None / Static Cut (Hard Cut)',
         instantSnap: true,
         computeLayout({ blocks, activeIdx }) {
           return blocks.map((block) => {
@@ -3199,11 +3756,11 @@
           const clearBtn = document.getElementById('clearBgMediaBtn');
           if (this.type === 'none') {
             dot.classList.remove('active');
-            txt.textContent = 'Kein Hintergrund (Solid Color / Overlay)';
+            txt.textContent = 'No Background (Solid Color / Overlay)';
             clearBtn.classList.remove('visible');
           } else {
             dot.classList.add('active');
-            const badge = this.type === 'video' ? 'VIDEO LOOP' : 'FOTO';
+            const badge = this.type === 'video' ? 'VIDEO LOOP' : 'PHOTO';
             txt.textContent = `${badge}: ${this.fileName}`;
             clearBtn.classList.add('visible');
           }
@@ -4031,7 +4588,7 @@
           try {
             const encSetup = await this.resolveEncoderConfig(dims.width, dims.height, dims.fps, dims.bitrate);
             if (!encSetup) {
-              throw new Error('Dieser Browser unterstützt kein H.264 WebCodecs Encoding. Bitte Chrome, Edge oder Safari 16.4+ verwenden.');
+              throw new Error('This browser does not support H.264 WebCodecs encoding. Please use Chrome, Edge, or Safari 16.4+.');
             }
 
             const renderW = encSetup.width;
@@ -4189,7 +4746,7 @@
             this.cleanupCanvas(offscreenCanvas);
 
             if (muxer.videoChunks.length === 0) {
-              throw new Error('Keine Video-Frames erzeugt.');
+              throw new Error('No video frames were generated.');
             }
 
             const outputBlob = muxer.finalize();
@@ -4250,9 +4807,6 @@
           const welcomeEl = document.getElementById('welcomeScreen');
           if (welcomeEl) {
             welcomeEl.classList.add('hidden');
-            setTimeout(() => {
-              welcomeEl.style.display = 'none';
-            }, 300);
           }
           requestAnimationFrame(() => {
             this.drawWaveform();
@@ -4262,6 +4816,45 @@
               resetPhysics: true
             });
           });
+        },
+
+        returnToWelcome() {
+          const welcomeEl = document.getElementById('welcomeScreen');
+          if (welcomeEl) {
+            welcomeEl.classList.remove('hidden');
+          }
+        },
+
+        setLayoutMode(mode) {
+          const isStacked = mode === 'stacked';
+          document.body.classList.toggle('layout-stacked', isStacked);
+          document.body.classList.toggle('layout-split', !isStacked);
+
+          document.getElementById('layoutSplitBtn').classList.toggle('active', !isStacked);
+          document.getElementById('layoutStackedBtn').classList.toggle('active', isStacked);
+
+          requestAnimationFrame(() => {
+            this.drawWaveform();
+          });
+        },
+
+        setActiveSectionTab(tabId) {
+          document.querySelectorAll('.section-tab-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === tabId);
+          });
+
+          document.querySelectorAll('.studio-card[data-group]').forEach(card => {
+            if (tabId === 'all' || card.dataset.group === tabId) {
+              card.classList.remove('tab-hidden');
+              if (tabId !== 'all') {
+                card.classList.remove('collapsed');
+              }
+            } else {
+              card.classList.add('tab-hidden');
+            }
+          });
+
+          requestAnimationFrame(() => this.drawWaveform());
         },
 
         initSelectors() {
@@ -4388,7 +4981,7 @@
             try {
               await this.installCustomFontFile(file);
             } catch (_) {
-              alert('Schriftart konnte nicht geladen werden. Bitte .ttf, .otf oder .woff2 verwenden.');
+              alert('Could not load font file. Please use .ttf, .otf, or .woff2.');
             }
             return;
           }
@@ -4405,7 +4998,7 @@
             try {
               await BackgroundEngine.loadFile(file);
             } catch (_) {
-              alert('Hintergrund-Foto konnte nicht geladen werden.');
+              alert('Could not load background photo.');
             }
             return;
           }
@@ -4415,7 +5008,7 @@
               try {
                 await BackgroundEngine.loadFile(file);
               } catch (_) {
-                alert('Hintergrund-Video konnte nicht geladen werden.');
+                alert('Could not load background video.');
               }
             } else {
               if (!mediaEl.paused) {
@@ -4451,8 +5044,11 @@
         },
 
         updatePlayButton() {
-          document.getElementById('playIcon').style.display = MediaEngine.isPlaying ? 'none' : 'block';
-          document.getElementById('pauseIcon').style.display = MediaEngine.isPlaying ? 'block' : 'none';
+          const playing = MediaEngine.isPlaying;
+          document.getElementById('playIcon').style.display = playing ? 'none' : 'block';
+          document.getElementById('pauseIcon').style.display = playing ? 'block' : 'none';
+          document.getElementById('prevPlayIcon').style.display = playing ? 'none' : 'block';
+          document.getElementById('prevPauseIcon').style.display = playing ? 'block' : 'none';
         },
 
         formatShortTime(sec) {
@@ -4481,6 +5077,14 @@
             `${this.formatShortTime(MediaEngine.snippetStart)}—${this.formatShortTime(MediaEngine.snippetEnd)}`;
           document.getElementById('totalDurationDisplay').textContent =
             this.formatShortTime(MediaEngine.duration);
+          this.updatePreviewClock();
+        },
+
+        updatePreviewClock() {
+          const clockEl = document.getElementById('previewClockLabel');
+          if (clockEl) {
+            clockEl.textContent = `${this.formatShortTime(mediaEl.currentTime)} / ${this.formatShortTime(MediaEngine.snippetEnd)}`;
+          }
         },
 
         applyCanvasResolution() {
@@ -4515,7 +5119,7 @@
 
           wfCtx.clearRect(0, 0, W, H);
 
-          wfCtx.strokeStyle = '#2C2C2E';
+          wfCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
           wfCtx.lineWidth = 1;
           wfCtx.beginPath();
           wfCtx.moveTo(padX, midY);
@@ -4534,7 +5138,7 @@
             const x = padX + i * step;
             const amp = MediaEngine.peaks[i] * (H * 0.38);
             const inRange = x >= selX1 && x <= selX2;
-            wfCtx.fillStyle = inRange ? '#D1D1D6' : '#48484A';
+            wfCtx.fillStyle = inRange ? '#E2E8F0' : 'rgba(148, 163, 184, 0.34)';
             wfCtx.fillRect(x, midY - amp, barW, Math.max(2, amp * 2));
           }
 
@@ -4567,7 +5171,7 @@
           wfCtx.roundRect(selX2 - handleW / 2, handleY, handleW, handleH, 4);
           wfCtx.fill();
 
-          wfCtx.fillStyle = '#1C1C1E';
+          wfCtx.fillStyle = '#1C1F27';
           wfCtx.fillRect(selX1 - 0.75, midY - 6, 1.5, 12);
           wfCtx.fillRect(selX2 - 0.75, midY - 6, 1.5, 12);
 
@@ -4635,7 +5239,7 @@
             const textSpan = document.createElement('span');
             textSpan.className = 'lyric-text';
             textSpan.textContent = item.text;
-            textSpan.title = 'Klicken zum direkten Bearbeiten dieser Zeile';
+            textSpan.title = 'Click to edit this line inline';
             textSpan.addEventListener('click', (e) => {
               e.stopPropagation();
               this.startInlineEditRow(row, textSpan, index);
@@ -4648,7 +5252,7 @@
             minusBtn.type = 'button';
             minusBtn.className = 'mini-act-btn';
             minusBtn.textContent = '-0.05';
-            minusBtn.title = 'Timestamp um 0.05s vorziehen';
+            minusBtn.title = 'Nudge timestamp -0.05s';
             minusBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               if (item.time === null) item.time = mediaEl.currentTime;
@@ -4660,7 +5264,7 @@
             plusBtn.type = 'button';
             plusBtn.className = 'mini-act-btn';
             plusBtn.textContent = '+0.05';
-            plusBtn.title = 'Timestamp um 0.05s verzögern';
+            plusBtn.title = 'Nudge timestamp +0.05s';
             plusBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               if (item.time === null) item.time = mediaEl.currentTime;
@@ -4672,7 +5276,7 @@
             upBtn.type = 'button';
             upBtn.className = 'mini-act-btn';
             upBtn.textContent = '↑';
-            upBtn.title = 'Sync dieser Zeile zurücksetzen';
+            upBtn.title = 'Clear timestamp on this line';
             upBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               SyncStore.clearSingleLineSync(index);
@@ -4683,7 +5287,7 @@
             downBtn.type = 'button';
             downBtn.className = 'mini-act-btn';
             downBtn.textContent = '↓';
-            downBtn.title = 'Aktuelle Zeit auf diese Zeile setzen';
+            downBtn.title = 'Stamp current time onto this line';
             downBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               SyncStore.stampSpecificLine(index, mediaEl.currentTime);
@@ -4698,6 +5302,7 @@
               if (item.time !== null) {
                 mediaEl.currentTime = item.time;
                 this.drawWaveform();
+                this.updatePreviewClock();
               }
               this.renderLyricsList();
             });
@@ -4766,19 +5371,49 @@
         },
 
         bindEvents() {
-          // Enter Studio Button
-          const enterBtn = document.getElementById('enterStudioBtn');
-          if (enterBtn) {
-            enterBtn.addEventListener('click', () => this.enterStudio());
-          }
+          // Welcome Screen Navigation
+          document.getElementById('enterStudioBtn').addEventListener('click', () => this.enterStudio());
+          document.getElementById('returnWelcomeBtn').addEventListener('click', () => this.returnToWelcome());
 
-          // Desktop Resizable Split Divider (50/50 default)
+          // Layout Switcher (Side-by-Side vs. Stacked Scroll)
+          document.getElementById('layoutSplitBtn').addEventListener('click', () => this.setLayoutMode('split'));
+          document.getElementById('layoutStackedBtn').addEventListener('click', () => this.setLayoutMode('stacked'));
+
+          // Section Filter Tabs
+          document.querySelectorAll('.section-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.setActiveSectionTab(btn.dataset.tab));
+          });
+
+          // Collapsible Cards
+          document.querySelectorAll('.card-header[data-collapse-target]').forEach(header => {
+            header.addEventListener('click', (e) => {
+              if (e.target.closest('button, input, select')) return;
+              const targetId = header.getAttribute('data-collapse-target');
+              const card = document.getElementById(targetId);
+              if (card) {
+                card.classList.toggle('collapsed');
+                if (!card.classList.contains('collapsed')) {
+                  requestAnimationFrame(() => this.drawWaveform());
+                }
+              }
+            });
+          });
+
+          // Help Modal
+          const helpModal = document.getElementById('helpModal');
+          document.getElementById('openHelpBtn').addEventListener('click', () => helpModal.classList.add('visible'));
+          document.getElementById('closeHelpBtn').addEventListener('click', () => helpModal.classList.remove('visible'));
+          helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) helpModal.classList.remove('visible');
+          });
+
+          // Desktop Resizable Split Divider
           const splitResizer = document.getElementById('splitResizer');
           const studioPanel = document.getElementById('studioPanel');
           let isResizingSplit = false;
 
           splitResizer.addEventListener('pointerdown', (e) => {
-            if (window.innerWidth <= 960) return;
+            if (window.innerWidth <= 960 || document.body.classList.contains('layout-stacked')) return;
             isResizingSplit = true;
             splitResizer.classList.add('dragging');
             splitResizer.setPointerCapture(e.pointerId);
@@ -4787,7 +5422,7 @@
           window.addEventListener('pointermove', (e) => {
             if (!isResizingSplit) return;
             const totalW = window.innerWidth;
-            const pct = Math.max(30, Math.min(70, (e.clientX / totalW) * 100));
+            const pct = Math.max(32, Math.min(68, (e.clientX / totalW) * 100));
             studioPanel.style.width = `${pct.toFixed(2)}%`;
             this.drawWaveform();
           });
@@ -4862,18 +5497,26 @@
             }
           });
 
-          // Playback
+          // Playback Triggers
           document.getElementById('playPauseBtn').addEventListener('click', () => this.togglePlay());
+          document.getElementById('previewPlayBtn').addEventListener('click', () => this.togglePlay());
           document.getElementById('mobPlayBtn').addEventListener('click', () => this.togglePlay());
+
+          document.getElementById('previewRestartBtn').addEventListener('click', () => {
+            mediaEl.currentTime = MediaEngine.snippetStart;
+            this.drawWaveform();
+            this.updatePreviewClock();
+          });
 
           mediaEl.addEventListener('ended', () => {
             MediaEngine.isPlaying = false;
             this.updatePlayButton();
           });
 
-          // Speed Pills & Fine Speed Slider (With Pitch Shift)
+          // Speed Pills & Fine Speed Slider
           document.querySelectorAll('.speed-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
               this.setPlaybackSpeed(parseFloat(btn.dataset.speed));
               btn.blur();
             });
@@ -4915,12 +5558,13 @@
             try {
               await BackgroundEngine.loadFile(file);
             } catch (_) {
-              alert('Hintergrund-Datei konnte nicht geladen werden. Bitte Foto (.jpg, .png, .webp) oder Video (.mp4, .mov, .webm) wählen.');
+              alert('Could not load background media. Please choose a photo (.jpg, .png, .webp) or video (.mp4, .mov, .webm).');
             }
             e.target.value = '';
           });
 
-          document.getElementById('clearBgMediaBtn').addEventListener('click', () => {
+          document.getElementById('clearBgMediaBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
             BackgroundEngine.clear(true);
           });
 
@@ -4961,6 +5605,7 @@
               dragMode = 'seek';
               mediaEl.currentTime = xToTime(e.clientX);
               this.drawWaveform();
+              this.updatePreviewClock();
             }
             waveformContainer.setPointerCapture(e.pointerId);
           });
@@ -5014,19 +5659,22 @@
 
           // Tap-Sync, Undo & Reset Buttons
           const nextLineBtn = document.getElementById('nextLineBtn');
-          nextLineBtn.addEventListener('click', () => {
+          nextLineBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             this.handleNextLineSync();
             nextLineBtn.blur();
           });
 
           const undoSyncBtn = document.getElementById('undoSyncBtn');
-          undoSyncBtn.addEventListener('click', () => {
+          undoSyncBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             this.handleUndoLastSync();
             undoSyncBtn.blur();
           });
 
           const resetSyncsBtn = document.getElementById('resetSyncsBtn');
-          resetSyncsBtn.addEventListener('click', () => {
+          resetSyncsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             this.handleResetSyncsClick();
             resetSyncsBtn.blur();
           });
@@ -5057,6 +5705,11 @@
               return;
             }
 
+            if (helpModal.classList.contains('visible')) {
+              if (e.code === 'Escape') helpModal.classList.remove('visible');
+              return;
+            }
+
             const tag = document.activeElement?.tagName;
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
             if (VideoExportEngine.isExporting) return;
@@ -5077,7 +5730,10 @@
           const editorBox = document.getElementById('lyricsEditorBox');
           const rawInput = document.getElementById('lyricsRawInput');
 
-          document.getElementById('toggleEditLyricsBtn').addEventListener('click', () => {
+          document.getElementById('toggleEditLyricsBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const card = document.getElementById('lyricsSyncCard');
+            if (card) card.classList.remove('collapsed');
             const isOpen = editorBox.classList.toggle('open');
             if (isOpen) {
               rawInput.value = SyncStore.lyrics.map(l => l.text).join('\n');
@@ -5106,7 +5762,8 @@
           });
 
           // .LRC Import / Export
-          document.getElementById('exportLrcBtn').addEventListener('click', () => {
+          document.getElementById('exportLrcBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
             const blob = new Blob([SyncStore.toLrcString()], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
@@ -5118,7 +5775,8 @@
             a.click();
           });
 
-          document.getElementById('importLrcBtn').addEventListener('click', () => {
+          document.getElementById('importLrcBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
             document.getElementById('lrcFileInput').click();
           });
 
@@ -5132,7 +5790,7 @@
             e.target.value = '';
           });
 
-          // Modular Style & Animation Selectors
+          // Style & Animation Selectors
           const styleSel = document.getElementById('stylePresetSelector');
           styleSel.addEventListener('change', () => {
             this.applyStylePresetDefaults(styleSel.value);
@@ -5192,7 +5850,7 @@
             try {
               await this.installCustomFontFile(file);
             } catch (_) {
-              alert('Schriftart konnte nicht geladen werden. Bitte .ttf, .otf oder .woff2 verwenden.');
+              alert('Could not load font file. Please use .ttf, .otf, or .woff2.');
             }
             e.target.value = '';
           });
@@ -5272,15 +5930,15 @@
             const dims = getCurrentDimensions();
             const fmtUpper = AppSettings.containerFormat.toUpperCase();
             const bgLabel = BackgroundEngine.type !== 'none'
-              ? `inkl. ${BackgroundEngine.type === 'video' ? 'Hintergrund-Video' : 'Hintergrund-Foto'}`
-              : `auf ${AppSettings.bgColor}`;
+              ? `with background ${BackgroundEngine.type}`
+              : `on ${AppSettings.bgColor}`;
 
             titleEl.textContent = `Rendering ${dims.label} ${fmtUpper}...`;
-            subEl.textContent = `Frame-genaues H.264 + AAC Encoding (${bgLabel}). Bitte Tab geöffnet lassen.`;
+            subEl.textContent = `Frame-accurate H.264 + AAC encoding (${bgLabel}). Please keep this tab open.`;
             fillEl.style.width = '0%';
-            textEl.textContent = 'Vorbereitung...';
+            textEl.textContent = 'Preparing...';
             dlBtn.classList.remove('visible');
-            cancelBtn.textContent = 'Abbrechen';
+            cancelBtn.textContent = 'Cancel';
             overlay.classList.add('visible');
 
             VideoExportEngine.exportVideo({
@@ -5290,94 +5948,89 @@
               },
               onComplete: ({ blob, width, height, fps, format }) => {
                 const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
-                titleEl.textContent = `Export abgeschlossen (${sizeMb} MB)`;
-                subEl.textContent = `Gültige ${format.toUpperCase()}-Datei (${width}×${height}, ${fps} FPS) erstellt. Falls kein Auto-Download erschien, tippe auf „Video herunterladen“.`;
-                dlLabel.textContent = `Video herunterladen (.${format})`;
+                titleEl.textContent = `Export Complete (${sizeMb} MB)`;
+                subEl.textContent = `Created ${format.toUpperCase()} (${width}×${height}, ${fps} FPS). If your download did not start automatically, click Download Video below.`;
+                dlLabel.textContent = `Download Video (.${format})`;
                 dlBtn.classList.add('visible');
-                cancelBtn.textContent = 'Schließen';
-                if (BackgroundEngine.type === 'video' && MediaEngine.isPlaying) {
-                  bgVideoEl.play().catch(() => {});
-                }
+                cancelBtn.textContent = 'Close';
               },
               onError: (err) => {
-                titleEl.textContent = 'Export fehlgeschlagen';
-                subEl.textContent = `${err?.message || err}`;
-                cancelBtn.textContent = 'Schließen';
+                overlay.classList.remove('visible');
+                alert(`Export error: ${err.message}`);
               }
             });
           });
 
           dlBtn.addEventListener('click', () => {
-            VideoExportEngine.triggerDownload(
-              VideoExportEngine.lastExportUrl,
-              VideoExportEngine.lastExportFilename
-            );
+            VideoExportEngine.triggerDownload(VideoExportEngine.lastExportUrl, VideoExportEngine.lastExportFilename);
           });
 
           cancelBtn.addEventListener('click', () => {
             if (VideoExportEngine.isExporting) {
               VideoExportEngine.cancelled = true;
-            } else {
-              overlay.classList.remove('visible');
             }
+            overlay.classList.remove('visible');
           });
+
+          window.addEventListener('resize', () => this.drawWaveform());
         }
       };
 
       // =========================================================================
-      // MAIN 60FPS PREVIEW RENDER LOOP
+      // MODULE 8: REALTIME PREVIEW LOOP & INITIALIZATION
       // =========================================================================
-      let lastFrameTime = performance.now();
+      let lastFrameTs = performance.now();
 
-      function mainLoop(now) {
-        const dt = Math.min(0.033, Math.max(0.001, (now - lastFrameTime) / 1000));
-        lastFrameTime = now;
+      function previewLoop(ts) {
+        const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
+        lastFrameTs = ts;
 
         if (!VideoExportEngine.isExporting) {
           if (MediaEngine.isPlaying) {
+            BackgroundEngine.syncPreviewPlayback(true);
             if (mediaEl.currentTime >= MediaEngine.snippetEnd) {
-              mediaEl.pause();
-              MediaEngine.isPlaying = false;
-              StudioUI.updatePlayButton();
               mediaEl.currentTime = MediaEngine.snippetStart;
             }
             StudioUI.drawWaveform();
+            StudioUI.updatePreviewClock();
           }
 
-          const activeIdx = SyncStore.getActiveIndex(mediaEl.currentTime);
-          if (activeIdx !== StudioUI.lastRenderedActiveIdx && !StudioUI.isInlineEditing) {
+          const now = mediaEl.currentTime;
+          const activeIdx = SyncStore.getActiveIndex(now);
+          if (activeIdx !== StudioUI.lastRenderedActiveIdx) {
             StudioUI.lastRenderedActiveIdx = activeIdx;
             StudioUI.renderLyricsList();
+            const activeRow = document.querySelector(`#lyricsList .lyric-item[data-index="${activeIdx}"]`);
+            if (activeRow && MediaEngine.isPlaying && !StudioUI.isInlineEditing) {
+              activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
           }
 
           LyricRenderer.renderFrame(lyricCanvas, ctx, {
             dt,
-            now: mediaEl.currentTime,
+            now,
             resetPhysics: false
           });
         }
 
-        requestAnimationFrame(mainLoop);
+        requestAnimationFrame(previewLoop);
       }
 
-      // =========================================================================
-      // BOOTSTRAP
-      // =========================================================================
-      window.addEventListener('resize', () => StudioUI.drawWaveform());
-
-      (async function bootstrap() {
+      async function bootStudio() {
         StudioUI.initSelectors();
         StudioUI.bindEvents();
+        StudioUI.applyCanvasResolution();
         StudioUI.renderLyricsList();
 
         const demoBlob = MediaEngine.createDemoAudioBlob(18);
         await MediaEngine.loadMediaBlob(demoBlob, 'Audio Name', true);
         StudioUI.syncRangeInputs();
         StudioUI.drawWaveform();
-        StudioUI.applyCanvasResolution();
 
-        requestAnimationFrame(mainLoop);
-      })();
+        requestAnimationFrame(previewLoop);
+      }
+
+      bootStudio();
     })();
   </script>
 </body>
