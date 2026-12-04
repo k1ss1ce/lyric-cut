@@ -20,6 +20,7 @@
       --text-dim: #5E5E63;
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --studio-split: 50%;
     }
 
     * {
@@ -47,7 +48,7 @@
       touch-action: manipulation;
     }
 
-    /* Main Split Layout */
+    /* Main Split Layout (50/50 Desktop Default + Resizable) */
     .app-shell {
       display: flex;
       width: 100%;
@@ -55,23 +56,59 @@
       max-width: 100vw;
       background: var(--bg-pure);
       overflow: hidden;
+      position: relative;
     }
 
-    /* Left Column: Studio Controls */
+    /* Left Column: Studio Controls (~50% default) */
     .studio-panel {
-      width: 54%;
-      min-width: 520px;
-      max-width: 820px;
+      width: var(--studio-split);
+      min-width: 360px;
+      max-width: 72%;
+      flex-shrink: 0;
       height: 100dvh;
       background: var(--bg-studio);
-      border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    /* Interactive Split Resizer Handle */
+    .split-resizer {
+      width: 6px;
+      height: 100dvh;
+      background: var(--border-subtle);
+      cursor: col-resize;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-resizer::after {
+      content: "";
+      width: 2px;
+      height: 36px;
+      border-radius: 99px;
+      background: #48484D;
+      transition: background 0.15s, height 0.15s;
+    }
+
+    .split-resizer:hover,
+    .split-resizer.dragging {
+      background: #3A3A3E;
+    }
+
+    .split-resizer:hover::after,
+    .split-resizer.dragging::after {
+      background: #FFFFFF;
+      height: 52px;
+    }
+
     .studio-header {
-      padding: 15px 24px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -81,7 +118,7 @@
     }
 
     .studio-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -98,7 +135,7 @@
       padding: 4px 8px;
       text-align: right;
       font-family: var(--font-ui);
-      width: 240px;
+      width: 230px;
       max-width: 55%;
       transition: border-color 0.15s, color 0.15s;
       user-select: text;
@@ -115,7 +152,7 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 14px 24px;
+      padding: 14px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -247,16 +284,17 @@
       border: 1px solid var(--border-subtle);
       border-radius: 7px;
       padding: 2px;
+      flex-wrap: wrap;
     }
 
     .speed-btn, .aspect-btn, .format-btn {
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       font-family: var(--font-mono);
-      padding: 4px 8px;
+      padding: 4px 6px;
       border-radius: 5px;
       cursor: pointer;
       transition: all 0.15s;
@@ -265,6 +303,21 @@
     .speed-btn.active, .aspect-btn.active, .format-btn.active {
       background: var(--text-primary);
       color: var(--bg-pure);
+    }
+
+    /* Speed Fine Slider Row */
+    .speed-fine-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 52px;
+    }
+
+    .speed-tag {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      white-space: nowrap;
     }
 
     /* Audio Waveform Player */
@@ -301,7 +354,7 @@
     .waveform-box {
       position: relative;
       flex: 1;
-      height: 58px;
+      height: 56px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
@@ -322,28 +375,29 @@
       justify-content: space-between;
       padding-left: 52px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .range-inputs {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 11px;
       color: var(--text-secondary);
     }
 
     .mini-num-input {
-      width: 56px;
+      width: 54px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 5px;
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 3px 5px;
+      font-size: 11px;
+      padding: 3px 4px;
       text-align: center;
       user-select: text;
     }
@@ -357,7 +411,7 @@
       font-size: 11px;
       color: var(--text-dim);
       font-family: var(--font-mono);
-      max-width: 175px;
+      max-width: 150px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -395,7 +449,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 175px;
+      max-height: 185px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -404,7 +458,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       background: transparent;
       border: 1px solid transparent;
@@ -447,11 +501,39 @@
       text-overflow: ellipsis;
       font-weight: 500;
       min-width: 0;
+      padding: 2px 5px;
+      border-radius: 5px;
+      cursor: text;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .lyric-text:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
     }
 
     .lyric-item.active .lyric-text {
       color: var(--text-primary);
       font-weight: 600;
+    }
+
+    .inline-lyric-input {
+      flex: 1;
+      min-width: 0;
+      height: 26px;
+      background: #141416;
+      border: 1px solid #FFFFFF;
+      border-radius: 5px;
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 0 7px;
+      user-select: text;
+    }
+
+    .inline-lyric-input:focus {
+      outline: none;
     }
 
     .row-actions {
@@ -539,6 +621,12 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .bg-media-card.drag-highlight {
+      border-color: #FFFFFF;
+      background: #26262A;
     }
 
     .bg-media-bar {
@@ -556,7 +644,7 @@
       font-size: 11.5px;
       font-family: var(--font-mono);
       color: var(--text-secondary);
-      max-width: 240px;
+      max-width: 230px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -578,14 +666,14 @@
     .bg-sliders-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 16px;
+      gap: 6px 14px;
     }
 
     /* Video & Text Settings Grid */
     .settings-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 18px;
+      gap: 10px 16px;
       align-items: start;
     }
 
@@ -604,7 +692,7 @@
     .field-caption {
       font-size: 11px;
       color: var(--text-secondary);
-      width: 62px;
+      width: 58px;
       flex-shrink: 0;
     }
 
@@ -656,13 +744,13 @@
     .color-control-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       height: 33px;
     }
 
     .swatch-btn {
-      width: 23px;
-      height: 23px;
+      width: 22px;
+      height: 22px;
       border-radius: 6px;
       border: 1.5px solid var(--border-strong);
       cursor: pointer;
@@ -681,8 +769,8 @@
 
     .color-picker-wrap {
       position: relative;
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
@@ -700,7 +788,7 @@
     }
 
     .hex-input {
-      width: 74px;
+      width: 68px;
       height: 27px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -708,7 +796,7 @@
       color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 0 6px;
+      padding: 0 5px;
       text-transform: uppercase;
       user-select: text;
     }
@@ -727,9 +815,9 @@
     }
 
     .slider-name {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-primary);
-      width: 68px;
+      width: 72px;
       flex-shrink: 0;
     }
 
@@ -742,7 +830,7 @@
       border-radius: 99px;
       outline: none;
       cursor: pointer;
-      min-width: 60px;
+      min-width: 55px;
     }
 
     .studio-range::-webkit-slider-thumb {
@@ -774,14 +862,14 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-secondary);
-      width: 38px;
+      width: 40px;
       text-align: right;
       flex-shrink: 0;
     }
 
     /* Footer Export Bar */
     .studio-footer {
-      padding: 13px 24px;
+      padding: 13px 20px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -794,14 +882,14 @@
 
     .btn-export-primary {
       flex: 1;
-      min-width: 210px;
-      max-width: 265px;
+      min-width: 200px;
+      max-width: 260px;
       height: 43px;
       background: var(--text-primary);
       color: var(--bg-pure);
       border: none;
       border-radius: 9px;
-      padding: 0 16px;
+      padding: 0 15px;
       font-size: 13.5px;
       font-weight: 600;
       font-family: var(--font-ui);
@@ -854,14 +942,15 @@
       color: var(--text-primary);
     }
 
-    /* Right Column: Video Preview */
+    /* Right Column: Video Preview (~50% default) */
     .preview-panel {
       flex: 1;
+      min-width: 280px;
       height: 100dvh;
       background: var(--bg-pure);
       display: flex;
       flex-direction: column;
-      padding: 18px 24px;
+      padding: 18px 20px;
       position: relative;
       overflow: hidden;
     }
@@ -876,7 +965,7 @@
     }
 
     .preview-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -1008,6 +1097,89 @@
       display: block;
     }
 
+    /* Drag & Drop Visual Overlay */
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .drop-overlay.visible {
+      display: flex;
+    }
+
+    .drop-overlay-box {
+      width: 100%;
+      max-width: 640px;
+      border: 2px dashed #FFFFFF;
+      border-radius: 20px;
+      background: rgba(28, 28, 30, 0.92);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+    }
+
+    .drop-overlay-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .drop-overlay-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .drop-targets-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .drop-slot-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 14px;
+      background: #141416;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .drop-slot-zone.hover-active {
+      border-color: #FFFFFF;
+      background: #252529;
+      transform: scale(1.02);
+    }
+
+    .drop-slot-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .drop-slot-desc {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
     /* Mobile Quick Touch Sync Bar (Hidden on Desktop, Visible on Mobile) */
     .mobile-sync-dock {
       display: none;
@@ -1133,9 +1305,14 @@
         min-height: 100dvh;
       }
 
+      .split-resizer {
+        display: none;
+      }
+
       .preview-panel {
         order: 1;
         width: 100%;
+        min-width: 0;
         height: 46dvh;
         min-height: 310px;
         max-height: 440px;
@@ -1170,7 +1347,7 @@
 
       .studio-panel {
         order: 2;
-        width: 100%;
+        width: 100% !important;
         min-width: 0;
         max-width: none;
         height: auto;
@@ -1192,7 +1369,8 @@
         gap: 14px;
       }
 
-      .time-meta-row {
+      .time-meta-row,
+      .speed-fine-bar {
         padding-left: 0;
         flex-wrap: wrap;
       }
@@ -1291,9 +1469,9 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- LEFT COLUMN: STUDIO CONTROLS -->
-    <aside class="studio-panel">
+  <div class="app-shell" id="appShell">
+    <!-- LEFT COLUMN: STUDIO CONTROLS (~50% default) -->
+    <aside class="studio-panel" id="studioPanel">
       <header class="studio-header">
         <h1 class="studio-title">Studio Controls</h1>
         <input
@@ -1307,7 +1485,7 @@
 
       <div class="studio-scroll">
         <!-- 1. AUDIO / VIDEO WAVEFORM PLAYER -->
-        <section class="section-block">
+        <section class="section-block" id="audioSourceSection">
           <div class="section-top">
             <span class="section-label">Audio / Video Source</span>
             <div class="control-group">
@@ -1316,12 +1494,21 @@
                 Audio / Video
               </button>
               <input type="file" id="mediaFileInput" accept=".mp3,.wav,.m4a,.ogg,.mp4,.mov,.webm,audio/*,video/*" hidden />
-              <div class="speed-pills" title="Playback-Geschwindigkeit beim Syncen">
+              <div class="speed-pills" title="Playback-Geschwindigkeit inkl. Pitch-Änderung (kein Pitch-Lock)">
                 <button type="button" class="speed-btn" data-speed="0.5">0.5x</button>
                 <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
                 <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.15">1.15x</button>
+                <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
               </div>
             </div>
+          </div>
+
+          <div class="speed-fine-bar">
+            <span class="speed-tag">Speed + Pitch</span>
+            <input type="range" id="speedSlider" class="studio-range" min="0.50" max="2.00" step="0.01" value="1.00" title="Geschwindigkeit & Tonhöhe stufenlos anpassen" />
+            <span class="slider-val" id="speedSliderVal">1.00x</span>
           </div>
 
           <div class="waveform-row">
@@ -1354,11 +1541,11 @@
         </section>
 
         <!-- 2. LYRICS SYNC LIST -->
-        <section class="section-block">
+        <section class="section-block" id="lyricsSyncSection">
           <div class="section-top">
             <span class="section-label">Lyrics Sync List</span>
             <div class="control-group">
-              <button type="button" class="btn-ghost" id="toggleEditLyricsBtn" title="Lyrics-Text bearbeiten">
+              <button type="button" class="btn-ghost" id="toggleEditLyricsBtn" title="Kompletten Lyrics-Text bearbeiten">
                 Text
               </button>
               <button type="button" class="btn-ghost" id="importLrcBtn" title=".lrc Datei importieren">
@@ -1384,14 +1571,14 @@
           <div class="lyrics-editor-box" id="lyricsEditorBox">
             <textarea id="lyricsRawInput" class="lyrics-textarea" placeholder="Füge hier deine Lyrics ein (1 Zeile = 1 Step). Leere Zeilen werden automatisch entfernt!"></textarea>
             <div class="editor-hint">
-              <span>Leere Zeilen werden automatisch entfernt · *Wort* = Script Akzent</span>
+              <span>Leere Zeilen werden automatisch entfernt · / = Multi-Line Step · *Wort* = Script</span>
               <button type="button" class="btn-next-line" style="padding: 6px 14px; font-size: 12px;" id="applyLyricsBtn">
                 Lyrics übernehmen
               </button>
             </div>
           </div>
 
-          <!-- Interactive Timestamp Sync List -->
+          <!-- Interactive Timestamp Sync List (Inline-Editable Text) -->
           <div class="lyrics-list" id="lyricsList"></div>
         </section>
 
@@ -1399,10 +1586,10 @@
         <section class="section-block">
           <div class="section-top">
             <span class="section-label">Background Media (Foto / Video Loop)</span>
-            <span class="section-subhint">Optional · beim Export stumm</span>
+            <span class="section-subhint">Drag &amp; Drop · beim Export stumm</span>
           </div>
 
-          <div class="bg-media-card">
+          <div class="bg-media-card" id="bgMediaCard">
             <div class="bg-media-bar">
               <div class="bg-status-pill" id="bgStatusPill">
                 <span class="bg-status-dot" id="bgStatusDot"></span>
@@ -1422,6 +1609,18 @@
             </div>
 
             <div class="bg-sliders-grid">
+              <div class="slider-row">
+                <span class="slider-name">Stretch Y</span>
+                <input type="range" id="bgStretchYSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" title="Hintergrund-Video/-Bild vertikal strecken" />
+                <span class="slider-val" id="bgStretchYVal">1.00x</span>
+              </div>
+
+              <div class="slider-row">
+                <span class="slider-name">BG Scale</span>
+                <input type="range" id="bgScaleSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" title="Hintergrund-Video/-Bild skalieren/zoomen" />
+                <span class="slider-val" id="bgScaleVal">1.00x</span>
+              </div>
+
               <div class="slider-row">
                 <span class="slider-name">BG Blur</span>
                 <input type="range" id="bgBlurSlider" class="studio-range" min="0" max="24" step="0.5" value="0" />
@@ -1527,7 +1726,7 @@
 
               <div class="slider-row">
                 <span class="slider-name">Spacing</span>
-                <input type="range" id="lineHeightSlider" class="studio-range" min="1.00" max="1.60" step="0.05" value="1.20" />
+                <input type="range" id="lineHeightSlider" class="studio-range" min="0.95" max="1.60" step="0.05" value="1.20" />
                 <span class="slider-val" id="lineHeightVal">1.20</span>
               </div>
 
@@ -1580,8 +1779,11 @@
       </footer>
     </aside>
 
-    <!-- RIGHT COLUMN: VIDEO PREVIEW -->
-    <main class="preview-panel">
+    <!-- DRAGGABLE DESKTOP SPLIT RESIZER -->
+    <div class="split-resizer" id="splitResizer" title="Ziehen zum Anpassen der Breite (Doppelklick = 50/50)"></div>
+
+    <!-- RIGHT COLUMN: VIDEO PREVIEW (~50% default) -->
+    <main class="preview-panel" id="previewPanel">
       <div class="preview-header">
         <h2 class="preview-title">Video Preview</h2>
         <div class="preview-controls-right">
@@ -1602,6 +1804,27 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- DRAG & DROP VISUAL OVERLAY -->
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-overlay-box">
+      <div class="drop-overlay-title">Datei hier ablegen</div>
+      <div class="drop-overlay-sub">
+        Erkennt automatisch Audio (.mp3/.wav/.m4a/.ogg), Fotos (.jpg/.png/.webp), .lrc Lyrics &amp; Custom Fonts (.ttf/.otf/.woff2).<br />
+        Bei Videos (.mp4/.mov/.webm) wähle links <strong>Audio-Track</strong> oder rechts <strong>Background-Video</strong>:
+      </div>
+      <div class="drop-targets-row">
+        <div class="drop-slot-zone" id="dropZoneAudio">
+          <div class="drop-slot-title">Audio / Tonspur</div>
+          <div class="drop-slot-desc">.mp3 · .wav · .m4a · .ogg · .mp4/.mov</div>
+        </div>
+        <div class="drop-slot-zone" id="dropZoneBg">
+          <div class="drop-slot-title">Background Media</div>
+          <div class="drop-slot-desc">Foto / Stummer Video-Loop</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- MOBILE STICKY TOUCH SYNC DOCK (iPhone / Samsung / Android) -->
@@ -1640,9 +1863,6 @@
     (() => {
       // =========================================================================
       // MODULE 1: EXTENSIBLE REGISTRIES (STYLE_PRESETS & ANIMATION_MODES)
-      // Future prompts can add new styles or animations simply by calling
-      // registerStylePreset(...) or registerAnimationMode(...) with either
-      // standard pipeline hooks OR a customRender(...) hook.
       // =========================================================================
       const STYLE_PRESETS = {};
       const ANIMATION_MODES = {};
@@ -1724,7 +1944,7 @@
         }
       });
 
-      // --- Style 2: Brat Style ---
+      // --- Style 2: Brat Style (Single Line) ---
       registerStylePreset('brat-minimal', {
         label: 'Brat Style (Lowercase & Soft)',
         defaults: {
@@ -1768,7 +1988,121 @@
         }
       });
 
-      // --- Style 3: Single Bar / Minimal Clean ---
+      // --- Style 3: Multi-Line Brat Block Style (Album Cover / Progressive Multi-Line Block) ---
+      registerStylePreset('brat-multiblock', {
+        label: 'Brat Multi-Line Block (Cover / Progressive)',
+        defaults: {
+          bgColor: '#FFFFFF',
+          textColorMode: 'auto',
+          align: 'left',
+          blur: 1.8,
+          glow: 0.0,
+          lineHeight: 1.04,
+          fontSize: 78,
+          yPos: 0.48,
+          animationMode: 'none-static'
+        },
+        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings, resolvedTextColor }) {
+          if (activeIdx < 0 || !lyrics[activeIdx]) return;
+          const raw = lyrics[activeIdx].text.trim();
+          if (!raw) return;
+
+          const lineStart = lyrics[activeIdx].time ?? now;
+          let nextStart = MediaEngine.snippetEnd;
+          for (let i = activeIdx + 1; i < lyrics.length; i++) {
+            if (lyrics[i].time !== null && lyrics[i].time > lineStart) {
+              nextStart = lyrics[i].time;
+              break;
+            }
+          }
+          const lineDuration = Math.max(0.35, nextStart - lineStart);
+          const progress = Math.min(1, Math.max(0, (now - lineStart) / lineDuration));
+
+          const bratFont = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+          const useCustom = settings.fontFamily.includes('(Custom)');
+          const fontFamily = useCustom ? settings.fontFamily : bratFont;
+          const fontSize = Math.round(settings.fontSize * scale);
+          const scaleX = 0.80;
+          const isLandscape = W > H;
+          // Compact square-like album cover text column width
+          const blockTargetWidth = isLandscape ? W * 0.44 : W * 0.68;
+          const effectiveWrapWidth = blockTargetWidth / scaleX;
+
+          targetCtx.save();
+          targetCtx.font = `500 ${fontSize}px ${fontFamily}`;
+
+          // Check if user separated stacked sub-lines with '/' or '|' inside the synced line
+          const cleanLower = raw.replace(/\*/g, '').toLowerCase();
+          const explicitParts = cleanLower
+            .split(/\s*[\/|]\s*/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          let allDisplayLines = [];
+          if (explicitParts.length > 1) {
+            explicitParts.forEach(part => {
+              const wrappedPart = LyricRenderer.wrapLines(targetCtx, part, effectiveWrapWidth);
+              allDisplayLines.push(...wrappedPart);
+            });
+          } else {
+            allDisplayLines = LyricRenderer.wrapLines(targetCtx, cleanLower, effectiveWrapWidth);
+          }
+
+          if (allDisplayLines.length === 0) {
+            targetCtx.restore();
+            return;
+          }
+
+          // Progressive multi-line build-up within the single synced line
+          let visibleCount = allDisplayLines.length;
+          if (allDisplayLines.length > 1) {
+            const stepFraction = 0.72 / allDisplayLines.length;
+            visibleCount = Math.min(
+              allDisplayLines.length,
+              Math.max(1, Math.floor(progress / Math.max(0.06, stepFraction)) + 1)
+            );
+          }
+
+          const visibleLines = allDisplayLines.slice(0, visibleCount);
+          const lineHeightPx = fontSize * Math.min(1.16, settings.lineHeight);
+          const totalBlockH = visibleLines.length * lineHeightPx;
+          const centerY = H * settings.yPos;
+          const startY = centerY - totalBlockH * 0.5;
+
+          const softBlur = Math.max(0.75, settings.blur * 0.85) * scale;
+          targetCtx.filter = softBlur > 0.15 ? `blur(${softBlur.toFixed(1)}px)` : 'none';
+          targetCtx.fillStyle = resolvedTextColor;
+          targetCtx.textBaseline = 'top';
+
+          if (settings.glow > 0.05) {
+            const rgb = resolvedTextColor === '#000000' ? '0, 0, 0' : '255, 255, 255';
+            targetCtx.shadowColor = `rgba(${rgb}, ${(settings.glow * 0.75).toFixed(2)})`;
+            targetCtx.shadowBlur = settings.glow * 30 * scale;
+          }
+
+          if (settings.align === 'center') {
+            targetCtx.textAlign = 'center';
+            targetCtx.translate(W * 0.5, startY);
+            targetCtx.scale(scaleX, 1.0);
+            visibleLines.forEach((ln, idx) => {
+              LyricRenderer.drawTextLine(targetCtx, ln, 0, idx * lineHeightPx, -2.0 * scale);
+            });
+          } else {
+            // Left-aligned dense block centered horizontally like the Brat cover
+            targetCtx.textAlign = 'left';
+            const blockLeftX = (W - blockTargetWidth) * 0.5;
+            targetCtx.translate(blockLeftX, startY);
+            targetCtx.scale(scaleX, 1.0);
+            visibleLines.forEach((ln, idx) => {
+              LyricRenderer.drawTextLine(targetCtx, ln, 0, idx * lineHeightPx, -2.0 * scale);
+            });
+          }
+
+          targetCtx.restore();
+        }
+      });
+
+      // --- Style 4: Single Bar / Minimal Clean ---
       registerStylePreset('single-bar-clean', {
         label: 'Single Bar / Minimal Clean',
         defaults: {
@@ -1808,7 +2142,7 @@
         }
       });
 
-      // --- Style 4: Subtitle Box (Classic Tight Black Box + Crisp White Text) ---
+      // --- Style 5: Subtitle Box (Classic Tight Black Box + Crisp White Text) ---
       registerStylePreset('subtitle-box', {
         label: 'Subtitle Box (Classic Caption)',
         defaults: {
@@ -1852,7 +2186,7 @@
         }
       });
 
-      // --- Style 5: Center Title / Flash Word ---
+      // --- Style 6: Center Title / Flash Word ---
       registerStylePreset('center-title', {
         label: 'Center Title / Flash Word',
         defaults: {
@@ -1873,9 +2207,10 @@
 
           const lineStart = lyrics[activeIdx].time ?? now;
           const age = Math.max(0, now - lineStart);
-          const t = Math.min(1, age / 0.15);
-          const punchScale = 0.86 + 0.14 * (1 - Math.pow(1 - t, 3));
-          const alpha = Math.min(1, age / 0.05);
+          const isStatic = settings.animationId === 'none-static';
+          const t = isStatic ? 1 : Math.min(1, age / 0.15);
+          const punchScale = isStatic ? 1 : 0.86 + 0.14 * (1 - Math.pow(1 - t, 3));
+          const alpha = isStatic ? 1 : Math.min(1, age / 0.05);
 
           let flashWord = raw;
           let subLine = '';
@@ -1930,7 +2265,7 @@
         }
       });
 
-      // --- Style 6: Tall Raw Lowercase (Studio / Snippet Look) ---
+      // --- Style 7: Tall Raw Lowercase (Studio / Snippet Look) ---
       registerStylePreset('tall-raw-lowercase', {
         label: 'Tall Raw Lowercase (Studio)',
         defaults: {
@@ -1971,7 +2306,7 @@
         }
       });
 
-      // --- Style 7: Script / Cursive Accent Overlay ---
+      // --- Style 8: Script / Cursive Accent Overlay ---
       registerStylePreset('script-accent', {
         label: 'Script / Cursive Accent Overlay',
         defaults: {
@@ -2014,7 +2349,7 @@
         }
       });
 
-      // --- Style 8: Dual-Layer Caption + Keyword Pop ---
+      // --- Style 9: Dual-Layer Caption + Keyword Pop ---
       registerStylePreset('dual-layer-caption', {
         label: 'Dual-Layer Caption + Keyword Pop',
         defaults: {
@@ -2035,9 +2370,10 @@
 
           const lineStart = lyrics[activeIdx].time ?? now;
           const age = Math.max(0, now - lineStart);
-          const alpha = Math.min(1, age / 0.06);
-          const popT = Math.min(1, age / 0.16);
-          const keyScale = 0.82 + 0.18 * (1 - Math.pow(1 - popT, 3));
+          const isStatic = settings.animationId === 'none-static';
+          const alpha = isStatic ? 1 : Math.min(1, age / 0.06);
+          const popT = isStatic ? 1 : Math.min(1, age / 0.16);
+          const keyScale = isStatic ? 1 : 0.82 + 0.18 * (1 - Math.pow(1 - popT, 3));
 
           const cleanFullLine = raw.replace(/\*/g, '');
           const keyword = extractPrimaryKeyword(raw);
@@ -2097,7 +2433,7 @@
         }
       });
 
-      // --- Style 9: VHS / Lo-Fi Ghost Trail ---
+      // --- Style 10: VHS / Lo-Fi Ghost Trail ---
       registerStylePreset('vhs-ghost', {
         label: 'VHS / Lo-Fi Ghost Trail',
         defaults: {
@@ -2146,7 +2482,7 @@
         }
       });
 
-      // --- Style 10: Minimalist Stencil / Condensed Headline ---
+      // --- Style 11: Minimalist Stencil / Condensed Headline ---
       registerStylePreset('condensed-stencil', {
         label: 'Minimalist Stencil / Condensed',
         defaults: {
@@ -2260,6 +2596,23 @@
         }
       });
 
+      // --- Animation 4: None / Static Cut (Hard Cut, Zero Motion or Fade) ---
+      registerAnimationMode('none-static', {
+        label: 'None / Static Cut (Kein Übergang)',
+        instantSnap: true,
+        computeLayout({ blocks, activeIdx }) {
+          return blocks.map((block) => {
+            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
+            return {
+              visible: isActive,
+              offsetY: -block.height * 0.35,
+              scale: 1.0,
+              opacityMultiplier: isActive ? 1.0 : 0.0
+            };
+          });
+        }
+      });
+
       // =========================================================================
       // MODULE 2: SYNC DATA STORE, EMPTY-LINE SANITIZER, UNDO STACK & .LRC
       // =========================================================================
@@ -2287,7 +2640,7 @@
           { time: 10.80, text: "4EVER | locked in, count it up, no regrets" }
         ],
         syncCursor: 3,
-        undoStack: [], // Stores { type: 'step', index, prevTime, prevCursor } or { type: 'bulk', snapshotTimes, prevCursor }
+        undoStack: [],
 
         sanitizeLyrics() {
           this.lyrics = this.lyrics
@@ -2346,6 +2699,19 @@
           return index;
         },
 
+        updateSingleLineText(index, newRawText) {
+          if (!this.lyrics[index]) return;
+          const trimmed = (newRawText || '').trim();
+          if (trimmed.length === 0) {
+            this.lyrics.splice(index, 1);
+            if (this.syncCursor >= this.lyrics.length) {
+              this.syncCursor = this.lyrics.length - 1;
+            }
+          } else {
+            this.lyrics[index].text = trimmed;
+          }
+        },
+
         undoLastSync() {
           this.sanitizeLyrics();
           if (this.lyrics.length === 0) return { restoredCursor: -1 };
@@ -2367,8 +2733,6 @@
             }
           }
 
-          // Fallback when undoStack is empty (e.g. imported .lrc or preloaded timestamps):
-          // Clear timestamp of current/last synced row and step cursor back to previous row
           let targetIdx = this.syncCursor;
           if (targetIdx < 0 || targetIdx >= this.lyrics.length || this.lyrics[targetIdx].time === null) {
             targetIdx = -1;
@@ -2484,7 +2848,7 @@
       };
 
       // =========================================================================
-      // MODULE 3: AUDIO / VIDEO TRACK ENGINE
+      // MODULE 3: AUDIO / VIDEO TRACK ENGINE (WITH PITCH-SHIFTED SPEED CONTROL)
       // =========================================================================
       const mediaEl = document.createElement('video');
       mediaEl.playsInline = true;
@@ -2493,6 +2857,17 @@
       mediaEl.preload = 'auto';
       mediaEl.style.display = 'none';
       document.body.appendChild(mediaEl);
+
+      function applyPlaybackSpeedWithPitch(rate) {
+        const clamped = Math.max(0.25, Math.min(4.0, rate));
+        MediaEngine.playbackRate = clamped;
+        mediaEl.defaultPlaybackRate = clamped;
+        mediaEl.playbackRate = clamped;
+        // Disable pitch preservation so speed-ups and slow-downs shift pitch naturally
+        mediaEl.preservesPitch = false;
+        if ('mozPreservesPitch' in mediaEl) mediaEl.mozPreservesPitch = false;
+        if ('webkitPreservesPitch' in mediaEl) mediaEl.webkitPreservesPitch = false;
+      }
 
       const MediaEngine = {
         duration: 18.0,
@@ -2602,8 +2977,7 @@
           }
           this.currentObjectUrl = URL.createObjectURL(blob);
           mediaEl.src = this.currentObjectUrl;
-          mediaEl.playbackRate = this.playbackRate;
-          mediaEl.preservesPitch = true;
+          applyPlaybackSpeedWithPitch(this.playbackRate);
 
           await new Promise(resolve => {
             if (mediaEl.readyState >= 1) return resolve();
@@ -2614,6 +2988,8 @@
             mediaEl.addEventListener('loadedmetadata', onMeta);
             setTimeout(resolve, 600);
           });
+
+          applyPlaybackSpeedWithPitch(this.playbackRate);
 
           if (isFinite(mediaEl.duration) && mediaEl.duration > 0) {
             this.duration = mediaEl.duration;
@@ -2642,7 +3018,7 @@
       };
 
       // =========================================================================
-      // MODULE 4: BACKGROUND MEDIA ENGINE (Photo & Muted Video Loop + Blur/Dim/Bright/Glow)
+      // MODULE 4: BACKGROUND MEDIA ENGINE (Photo / Video Loop + Stretch Y + Scale)
       // =========================================================================
       const bgVideoEl = document.createElement('video');
       bgVideoEl.muted = true;
@@ -2771,20 +3147,24 @@
           if (!srcW || !srcH) return;
           const srcAspect = srcW / srcH;
           const dstAspect = dstW / dstH;
-          let drawW, drawH, offsetX, offsetY;
+          let drawW, drawH;
 
           if (srcAspect > dstAspect) {
             drawH = dstH;
             drawW = dstH * srcAspect;
-            offsetX = (dstW - drawW) * 0.5;
-            offsetY = 0;
           } else {
             drawW = dstW;
             drawH = dstW / srcAspect;
-            offsetX = 0;
-            offsetY = (dstH - drawH) * 0.5;
           }
-          targetCtx.drawImage(source, offsetX, offsetY, drawW, drawH);
+
+          const sx = AppSettings.bgScale || 1.0;
+          const sy = (AppSettings.bgScale || 1.0) * (AppSettings.bgStretchY || 1.0);
+
+          targetCtx.save();
+          targetCtx.translate(dstW * 0.5, dstH * 0.5);
+          targetCtx.scale(sx, sy);
+          targetCtx.drawImage(source, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+          targetCtx.restore();
         },
 
         renderBackground(targetCtx, W, H, scale) {
@@ -2860,6 +3240,8 @@
         styleId: 'apple-music',
         animationId: 'apple-scroll',
         bgColor: '#000000',
+        bgStretchY: 1.00,
+        bgScale: 1.00,
         bgBlur: 0,
         bgDim: 0.30,
         bgBrightness: 1.00,
@@ -3001,7 +3383,7 @@
           const bgHex = AppSettings.bgColor || '#000000';
           const resolvedTextColor = resolveEffectiveTextColor(bgHex);
 
-          // 1. Render Background
+          // 1. Render Background (Solid Color + Photo/Video with Stretch Y, Scale, Blur, Dim, Bright, Glow)
           BackgroundEngine.renderBackground(targetCtx, W, H, scale);
 
           const activeIdx = SyncStore.getActiveIndex(now);
@@ -3010,7 +3392,7 @@
           const hasOutro = AppSettings.outroTag.trim().length > 0;
           const inOutroWindow = hasOutro && (MediaEngine.snippetEnd - now <= 1.5) && (now >= MediaEngine.snippetStart);
           const targetOutro = inOutroWindow ? 1 : 0;
-          if (resetPhysics) {
+          if (resetPhysics || animMod.instantSnap) {
             this.physicsState.outroAlpha = targetOutro;
           } else {
             this.physicsState.outroAlpha += (targetOutro - this.physicsState.outroAlpha) * Math.min(1, dt * 8);
@@ -3070,7 +3452,7 @@
             blocks.forEach((block) => {
               const isActive = block.idx === activeIdx && block.wrapped.length > 0;
               const targetFocus = isActive ? 1 : 0;
-              if (resetPhysics) {
+              if (resetPhysics || animMod.instantSnap) {
                 this.physicsState.focusStates[block.idx] = targetFocus;
               } else {
                 this.physicsState.focusStates[block.idx] += (targetFocus - this.physicsState.focusStates[block.idx]) * Math.min(1, dt * 11);
@@ -3755,7 +4137,7 @@
       };
 
       // =========================================================================
-      // MODULE 7: STUDIO UI CONTROLLER
+      // MODULE 7: STUDIO UI CONTROLLER (INLINE EDITING, DRAG & DROP, SPLIT RESIZE)
       // =========================================================================
       const waveformContainer = document.getElementById('waveformContainer');
       const waveformCanvas = document.getElementById('waveformCanvas');
@@ -3769,6 +4151,7 @@
         lastRenderedActiveIdx: -99,
         resetConfirmTimer: null,
         resetArmed: false,
+        isInlineEditing: false,
 
         initSelectors() {
           const styleSel = document.getElementById('stylePresetSelector');
@@ -3852,6 +4235,114 @@
           document.querySelectorAll('.swatch-btn').forEach(sw => {
             sw.classList.toggle('active', sw.dataset.bg.toUpperCase() === clean);
           });
+        },
+
+        setPlaybackSpeed(rate) {
+          const clamped = Math.max(0.5, Math.min(2.0, rate));
+          applyPlaybackSpeedWithPitch(clamped);
+
+          const slider = document.getElementById('speedSlider');
+          const valLabel = document.getElementById('speedSliderVal');
+          if (slider) slider.value = clamped.toFixed(2);
+          if (valLabel) valLabel.textContent = `${clamped.toFixed(2)}x`;
+
+          document.querySelectorAll('.speed-btn').forEach(b => {
+            const btnSpeed = parseFloat(b.dataset.speed);
+            b.classList.toggle('active', Math.abs(btnSpeed - clamped) < 0.005);
+          });
+        },
+
+        async installCustomFontFile(file) {
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
+          const buf = await file.arrayBuffer();
+          const fontFace = new FontFace(cleanName, buf);
+          await fontFace.load();
+          document.fonts.add(fontFace);
+
+          const fontSel = document.getElementById('fontSelector');
+          const opt = document.createElement('option');
+          opt.value = `"${cleanName}", sans-serif`;
+          opt.textContent = `${cleanName} (Custom)`;
+          fontSel.appendChild(opt);
+          fontSel.value = opt.value;
+          AppSettings.fontFamily = opt.value;
+        },
+
+        async handleDroppedFile(file, preferredVideoSlot = 'auto') {
+          if (!file) return;
+          const name = file.name || '';
+          const type = file.type || '';
+
+          // 1. Custom Font (.ttf, .otf, .woff, .woff2)
+          if (/\.(ttf|otf|woff|woff2)$/i.test(name) || type.includes('font')) {
+            try {
+              await this.installCustomFontFile(file);
+            } catch (_) {
+              alert('Schriftart konnte nicht geladen werden. Bitte .ttf, .otf oder .woff2 verwenden.');
+            }
+            return;
+          }
+
+          // 2. .LRC Lyrics File
+          if (/\.lrc$/i.test(name)) {
+            const text = await file.text();
+            if (SyncStore.loadFromLrcString(text)) {
+              this.renderLyricsList();
+            }
+            return;
+          }
+
+          // 3. Background Image (.jpg, .jpeg, .png, .webp, .gif)
+          if (type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/i.test(name)) {
+            try {
+              await BackgroundEngine.loadFile(file);
+            } catch (_) {
+              alert('Hintergrund-Foto konnte nicht geladen werden.');
+            }
+            return;
+          }
+
+          // 4. Video (.mp4, .mov, .webm) -> route to Background Video if dropped on BG slot, otherwise Audio Track
+          if (type.startsWith('video/') || /\.(mp4|mov|webm)$/i.test(name)) {
+            if (preferredVideoSlot === 'bg') {
+              try {
+                await BackgroundEngine.loadFile(file);
+              } catch (_) {
+                alert('Hintergrund-Video konnte nicht geladen werden.');
+              }
+            } else {
+              if (!mediaEl.paused) {
+                mediaEl.pause();
+                MediaEngine.isPlaying = false;
+                this.updatePlayButton();
+              }
+              await MediaEngine.loadMediaBlob(file, file.name, false);
+              this.syncRangeInputs();
+              this.drawWaveform();
+            }
+            return;
+          }
+
+          // 5. Audio File (.mp3, .wav, .m4a, .ogg, audio/*)
+          if (type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(name)) {
+            if (!mediaEl.paused) {
+              mediaEl.pause();
+              MediaEngine.isPlaying = false;
+              this.updatePlayButton();
+            }
+            await MediaEngine.loadMediaBlob(file, file.name, false);
+            this.syncRangeInputs();
+            this.drawWaveform();
+            return;
+          }
+
+          // 6. Plain .txt lyrics fallback
+          if (/\.txt$/i.test(name)) {
+            const text = await file.text();
+            if (SyncStore.loadFromLrcString(text)) {
+              this.renderLyricsList();
+            }
+          }
         },
 
         updatePlayButton() {
@@ -3978,7 +4469,48 @@
           wfCtx.restore();
         },
 
+        startInlineEditRow(row, textSpan, index) {
+          if (this.isInlineEditing) return;
+          const item = SyncStore.lyrics[index];
+          if (!item) return;
+
+          this.isInlineEditing = true;
+          const originalText = item.text;
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'inline-lyric-input';
+          input.value = originalText;
+
+          let committed = false;
+          const commitEdit = (save) => {
+            if (committed) return;
+            committed = true;
+            this.isInlineEditing = false;
+            if (save) {
+              SyncStore.updateSingleLineText(index, input.value);
+            }
+            this.renderLyricsList();
+          };
+
+          input.addEventListener('click', (e) => e.stopPropagation());
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitEdit(true);
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              commitEdit(false);
+            }
+          });
+          input.addEventListener('blur', () => commitEdit(true));
+
+          row.replaceChild(input, textSpan);
+          input.focus();
+          input.select();
+        },
+
         renderLyricsList() {
+          if (this.isInlineEditing) return;
           SyncStore.sanitizeLyrics();
           const listEl = document.getElementById('lyricsList');
           const curActive = SyncStore.getActiveIndex(mediaEl.currentTime);
@@ -3998,6 +4530,11 @@
             const textSpan = document.createElement('span');
             textSpan.className = 'lyric-text';
             textSpan.textContent = item.text;
+            textSpan.title = 'Klicken zum direkten Bearbeiten dieser Zeile';
+            textSpan.addEventListener('click', (e) => {
+              e.stopPropagation();
+              this.startInlineEditRow(row, textSpan, index);
+            });
 
             const actions = document.createElement('div');
             actions.className = 'row-actions';
@@ -4112,6 +4649,7 @@
             if (mediaEl.currentTime >= MediaEngine.snippetEnd - 0.03 || mediaEl.currentTime < MediaEngine.snippetStart) {
               mediaEl.currentTime = MediaEngine.snippetStart;
             }
+            applyPlaybackSpeedWithPitch(MediaEngine.playbackRate);
             await mediaEl.play();
             MediaEngine.isPlaying = true;
             BackgroundEngine.syncPreviewPlayback(true);
@@ -4123,6 +4661,93 @@
         },
 
         bindEvents() {
+          // Desktop Resizable Split Divider (50/50 default)
+          const splitResizer = document.getElementById('splitResizer');
+          const studioPanel = document.getElementById('studioPanel');
+          let isResizingSplit = false;
+
+          splitResizer.addEventListener('pointerdown', (e) => {
+            if (window.innerWidth <= 960) return;
+            isResizingSplit = true;
+            splitResizer.classList.add('dragging');
+            splitResizer.setPointerCapture(e.pointerId);
+          });
+
+          window.addEventListener('pointermove', (e) => {
+            if (!isResizingSplit) return;
+            const totalW = window.innerWidth;
+            const pct = Math.max(30, Math.min(70, (e.clientX / totalW) * 100));
+            studioPanel.style.width = `${pct.toFixed(2)}%`;
+            this.drawWaveform();
+          });
+
+          window.addEventListener('pointerup', (e) => {
+            if (!isResizingSplit) return;
+            isResizingSplit = false;
+            splitResizer.classList.remove('dragging');
+            try { splitResizer.releasePointerCapture(e.pointerId); } catch (_) {}
+          });
+
+          splitResizer.addEventListener('dblclick', () => {
+            studioPanel.style.width = '50%';
+            this.drawWaveform();
+          });
+
+          // Global Drag & Drop Overlay & Slot Routing
+          const dropOverlay = document.getElementById('dropOverlay');
+          const dropZoneAudio = document.getElementById('dropZoneAudio');
+          const dropZoneBg = document.getElementById('dropZoneBg');
+          const bgMediaCard = document.getElementById('bgMediaCard');
+          let dragCounter = 0;
+
+          window.addEventListener('dragenter', (e) => {
+            if (VideoExportEngine.isExporting) return;
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+              e.preventDefault();
+              dragCounter++;
+              dropOverlay.classList.add('visible');
+            }
+          });
+
+          window.addEventListener('dragover', (e) => {
+            if (VideoExportEngine.isExporting) return;
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = 'copy';
+              const isRightHalf = e.clientX > window.innerWidth * 0.5;
+              dropZoneAudio.classList.toggle('hover-active', !isRightHalf);
+              dropZoneBg.classList.toggle('hover-active', isRightHalf);
+            }
+          });
+
+          window.addEventListener('dragleave', (e) => {
+            if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+              dragCounter = Math.max(0, dragCounter - 1);
+              if (dragCounter === 0) {
+                dropOverlay.classList.remove('visible');
+                dropZoneAudio.classList.remove('hover-active');
+                dropZoneBg.classList.remove('hover-active');
+              }
+            }
+          });
+
+          window.addEventListener('drop', async (e) => {
+            if (!e.dataTransfer?.files?.length) return;
+            e.preventDefault();
+            dragCounter = 0;
+            dropOverlay.classList.remove('visible');
+            dropZoneAudio.classList.remove('hover-active');
+            dropZoneBg.classList.remove('hover-active');
+            bgMediaCard.classList.remove('drag-highlight');
+
+            const isRightHalf = e.clientX > window.innerWidth * 0.5;
+            const preferredVideoSlot = isRightHalf ? 'bg' : 'audio';
+
+            for (const file of Array.from(e.dataTransfer.files)) {
+              await this.handleDroppedFile(file, preferredVideoSlot);
+            }
+          });
+
           // Playback
           document.getElementById('playPauseBtn').addEventListener('click', () => this.togglePlay());
           document.getElementById('mobPlayBtn').addEventListener('click', () => this.togglePlay());
@@ -4132,17 +4757,19 @@
             this.updatePlayButton();
           });
 
-          // Speed Pills
+          // Speed Pills & Fine Speed Slider (With Pitch Shift)
           document.querySelectorAll('.speed-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-              document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
-              btn.classList.add('active');
-              MediaEngine.playbackRate = parseFloat(btn.dataset.speed);
-              mediaEl.playbackRate = MediaEngine.playbackRate;
-              mediaEl.preservesPitch = true;
+              this.setPlaybackSpeed(parseFloat(btn.dataset.speed));
               btn.blur();
             });
           });
+
+          const speedSlider = document.getElementById('speedSlider');
+          speedSlider.addEventListener('input', () => {
+            this.setPlaybackSpeed(parseFloat(speedSlider.value));
+          });
+          speedSlider.addEventListener('pointerup', () => speedSlider.blur());
 
           // Audio & Video Track Upload
           document.getElementById('uploadMediaBtn').addEventListener('click', () => {
@@ -4441,18 +5068,7 @@
             const file = e.target.files?.[0];
             if (!file) return;
             try {
-              const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
-              const buf = await file.arrayBuffer();
-              const fontFace = new FontFace(cleanName, buf);
-              await fontFace.load();
-              document.fonts.add(fontFace);
-
-              const opt = document.createElement('option');
-              opt.value = `"${cleanName}", sans-serif`;
-              opt.textContent = `${cleanName} (Custom)`;
-              fontSel.appendChild(opt);
-              fontSel.value = opt.value;
-              AppSettings.fontFamily = opt.value;
+              await this.installCustomFontFile(file);
             } catch (_) {
               alert('Schriftart konnte nicht geladen werden. Bitte .ttf, .otf oder .woff2 verwenden.');
             }
@@ -4472,6 +5088,8 @@
             slider.addEventListener('pointerup', () => slider.blur());
           };
 
+          bindSlider('bgStretchYSlider', 'bgStretchYVal', 'bgStretchY', v => `${v.toFixed(2)}x`);
+          bindSlider('bgScaleSlider', 'bgScaleVal', 'bgScale', v => `${v.toFixed(2)}x`);
           bindSlider('bgBlurSlider', 'bgBlurVal', 'bgBlur', v => `${v.toFixed(v % 1 === 0 ? 0 : 1)}px`);
           bindSlider('bgDimSlider', 'bgDimVal', 'bgDim', v => `${Math.round(v * 100)}%`, () => {
             BackgroundEngine.userAdjustedDim = true;
@@ -4605,7 +5223,7 @@
           }
 
           const activeIdx = SyncStore.getActiveIndex(mediaEl.currentTime);
-          if (activeIdx !== StudioUI.lastRenderedActiveIdx) {
+          if (activeIdx !== StudioUI.lastRenderedActiveIdx && !StudioUI.isInlineEditing) {
             StudioUI.lastRenderedActiveIdx = activeIdx;
             StudioUI.renderLyricsList();
           }
