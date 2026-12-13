@@ -32,7 +32,14 @@
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --studio-split: 50%;
+      --accent: #8FA6CB;
+      --accent-soft: rgba(143, 166, 203, 0.16);
+      --accent-border: rgba(143, 166, 203, 0.36);
     }
+
+    /* ======================================================================
+       SECTION 2: DESIGN & LAYOUT — THEME TOKENS AND VISUAL SYSTEM
+       ====================================================================== */
 
     * {
       box-sizing: border-box;
@@ -1849,6 +1856,309 @@
       display: inline-flex;
     }
 
+    /* ----------------------------------------------------------------------
+       Top-bar theme and accent controls
+       ---------------------------------------------------------------------- */
+    .topbar-theme-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .topbar-select {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--text-primary);
+      font: 600 11px var(--font-ui);
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      outline: none;
+    }
+
+    .topbar-select:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ----------------------------------------------------------------------
+       Additional feature cards and quick presets
+       ---------------------------------------------------------------------- */
+    .quick-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .quick-preset-btn {
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--control-bg);
+      color: var(--text-secondary);
+      font: 600 11.5px var(--font-ui);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .quick-preset-btn:hover {
+      background: var(--control-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .quick-preset-btn:active {
+      transform: scale(0.985);
+    }
+
+    .quick-preset-btn.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .quick-preset-status,
+    .extra-feature-note {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .extra-field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .extra-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .extra-field label {
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .extra-field input[type="text"] {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      background: var(--card-elevated);
+      color: var(--text-primary);
+      font: 500 12px var(--font-ui);
+      user-select: text;
+    }
+
+    .extra-field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .extra-feature-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .lrc-modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: min(86dvh, 780px);
+      overflow: hidden;
+      background: var(--card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+    }
+
+    .lrc-preview-text {
+      width: 100%;
+      min-height: 220px;
+      max-height: 48dvh;
+      resize: vertical;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--control-bg);
+      color: var(--text-primary);
+      font: 12px/1.6 var(--font-mono);
+      white-space: pre;
+      overflow: auto;
+      user-select: text;
+    }
+
+    .lrc-preview-text:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .lrc-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lrc-modal-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-accent {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font: 600 12px var(--font-ui);
+      cursor: pointer;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-border);
+    }
+
+    /* ----------------------------------------------------------------------
+       Dark appearance and subtle accent variants
+       ---------------------------------------------------------------------- */
+    body[data-theme="dark"] {
+      --bg-mesh:
+        radial-gradient(circle at 18% 22%, rgba(52, 58, 76, 0.28) 0%, rgba(52, 58, 76, 0) 48%),
+        radial-gradient(circle at 82% 18%, rgba(40, 48, 65, 0.34) 0%, rgba(40, 48, 65, 0) 52%),
+        linear-gradient(145deg, #101218 0%, #171A22 52%, #11141B 100%);
+      --panel-bg: rgba(29, 32, 41, 0.84);
+      --card-bg: rgba(36, 39, 49, 0.94);
+      --card-elevated: #252934;
+      --control-bg: #303541;
+      --control-hover: #3A4150;
+      --border-subtle: rgba(235, 239, 248, 0.09);
+      --border-strong: rgba(235, 239, 248, 0.19);
+      --text-primary: #F1F3F8;
+      --text-secondary: #B5BBC9;
+      --text-dim: #858D9C;
+      --dark-pill: #E8EBF2;
+      --dark-pill-hover: #FFFFFF;
+      --shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.20);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    body[data-theme="dark"] .global-topbar,
+    body[data-theme="dark"] .brand-wordmark,
+    body[data-theme="dark"] .topbar-pill-group,
+    body[data-theme="dark"] .topbar-icon-btn,
+    body[data-theme="dark"] .topbar-select,
+    body[data-theme="dark"] .project-badge,
+    body[data-theme="dark"] .studio-select,
+    body[data-theme="dark"] .studio-input,
+    body[data-theme="dark"] .hex-input,
+    body[data-theme="dark"] .profile-select,
+    body[data-theme="dark"] .mini-act-btn,
+    body[data-theme="dark"] .inline-lyric-input,
+    body[data-theme="dark"] .lyrics-textarea,
+    body[data-theme="dark"] .apple-modal-card,
+    body[data-theme="dark"] .lrc-modal-card {
+      background: var(--card-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    body[data-theme="dark"] .topbar-layout-btn.active,
+    body[data-theme="dark"] .speed-btn.active,
+    body[data-theme="dark"] .aspect-btn.active,
+    body[data-theme="dark"] .format-btn.active,
+    body[data-theme="dark"] .btn-next-line,
+    body[data-theme="dark"] .btn-export-primary,
+    body[data-theme="dark"] .mobile-dock-next,
+    body[data-theme="dark"] .progress-fill,
+    body[data-theme="dark"] .btn-download-ready {
+      background: var(--dark-pill);
+      color: #17191F;
+    }
+
+    body[data-theme="dark"] .section-tab-btn.active,
+    body[data-theme="dark"] .lyric-item.active,
+    body[data-theme="dark"] .bg-status-bar,
+    body[data-theme="dark"] .bg-upload-dropzone,
+    body[data-theme="dark"] .studio-footer,
+    body[data-theme="dark"] .mobile-sync-dock,
+    body[data-theme="dark"] .quick-preset-btn {
+      background: var(--control-bg);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    body[data-theme="dark"] .quick-preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    body[data-theme="dark"] .lyric-text,
+    body[data-theme="dark"] .section-label,
+    body[data-theme="dark"] .footer-label-title,
+    body[data-theme="dark"] .preview-title,
+    body[data-theme="dark"] .studio-title {
+      color: var(--text-primary);
+    }
+
+    body[data-theme="dark"] .welcome-hello,
+    body[data-theme="dark"] .welcome-subtitle {
+      color: #F5F6FA;
+    }
+
+    body[data-theme="dark"] .welcome-screen {
+      background: var(--bg-mesh);
+    }
+
+    body[data-theme="dark"] .kbd-badge {
+      background: var(--control-bg);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    body[data-theme="dark"] .lrc-preview-text {
+      background: #1D212B;
+      color: #E8EBF2;
+      border-color: var(--border-strong);
+    }
+
+    body[data-accent="blue"] { --accent: #8FAEDC; --accent-soft: rgba(143, 174, 220, 0.16); --accent-border: rgba(143, 174, 220, 0.38); }
+    body[data-accent="violet"] { --accent: #B2A1D8; --accent-soft: rgba(178, 161, 216, 0.16); --accent-border: rgba(178, 161, 216, 0.38); }
+    body[data-accent="rose"] { --accent: #D7A6B7; --accent-soft: rgba(215, 166, 183, 0.16); --accent-border: rgba(215, 166, 183, 0.38); }
+    body[data-accent="mint"] { --accent: #93BEAD; --accent-soft: rgba(147, 190, 173, 0.16); --accent-border: rgba(147, 190, 173, 0.38); }
+    body[data-accent="graphite"] { --accent: #A2A9B6; --accent-soft: rgba(162, 169, 182, 0.16); --accent-border: rgba(162, 169, 182, 0.38); }
+
+    .quick-preset-btn:focus-visible,
+    .btn-accent:focus-visible,
+    .topbar-icon-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .mobile-sync-dock {
       display: none;
     }
@@ -1982,9 +2292,22 @@
         cursor: pointer;
       }
     }
+
+    @media (max-width: 480px) {
+      .global-topbar { padding: 0 9px; }
+      .topbar-right { gap: 5px; }
+      .brand-wordmark { padding: 5px 9px; font-size: 13px; }
+      .topbar-theme-controls { gap: 3px; }
+      .topbar-select { height: 29px; padding: 0 6px; font-size: 10px; max-width: 84px; }
+      .extra-field-grid { grid-template-columns: 1fr; }
+      .lrc-modal-card { padding: 16px; }
+    }
   </style>
 </head>
 <body class="layout-split">
+  <!-- ==================================================================== -->
+  <!-- SECTION 2: DESIGN & LAYOUT — APP SHELL, WELCOME SCREEN AND CONTROLS -->
+  <!-- ==================================================================== -->
   <!-- GLOBAL APPLE TOPBAR -->
   <div class="global-topbar">
     <div class="topbar-left">
@@ -2003,6 +2326,20 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
           Stacked Scroll
         </button>
+      </div>
+
+      <div class="topbar-theme-controls" aria-label="Appearance settings">
+        <select id="themeSelector" class="topbar-select" title="Choose Bright or Dark appearance" aria-label="Appearance">
+          <option value="bright">Bright</option>
+          <option value="dark">Dark</option>
+        </select>
+        <select id="accentSelector" class="topbar-select" title="Choose a subtle accent color" aria-label="Accent color">
+          <option value="graphite">Graphite</option>
+          <option value="blue">Blue</option>
+          <option value="violet">Violet</option>
+          <option value="rose">Rose</option>
+          <option value="mint">Mint</option>
+        </select>
       </div>
 
       <button type="button" class="topbar-icon-btn" id="openHelpBtn" title="Shortcuts &amp; Studio Guide">?</button>
@@ -2039,6 +2376,7 @@
             <button type="button" class="section-tab-btn" data-tab="audio-sync">Audio &amp; Sync</button>
             <button type="button" class="section-tab-btn" data-tab="backdrop">Background</button>
             <button type="button" class="section-tab-btn" data-tab="style">Style &amp; Type</button>
+            <button type="button" class="section-tab-btn" data-tab="extras">Additional Features</button>
           </div>
         </div>
         <input
@@ -2349,6 +2687,53 @@
             </div>
           </div>
         </section>
+
+        <!-- SECTION 3: ADDITIONAL FEATURES — QUICK PRESETS, TRACK INFO AND AUDIO PULSE -->
+        <section class="studio-card" data-group="extras" id="additionalFeaturesCard">
+          <div class="card-header" data-collapse-target="additionalFeaturesCard">
+            <div class="card-header-left">
+              <span class="section-label">Additional Features</span>
+              <span class="section-subhint">QUICK WORKFLOWS</span>
+            </div>
+            <div class="card-header-right">
+              <span class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="quick-preset-grid" id="quickPresetGrid">
+              <button type="button" class="quick-preset-btn" data-quick-preset="apple-now-playing">Apple Music Now-Playing</button>
+              <button type="button" class="quick-preset-btn" data-quick-preset="classic-apple-scroll">Classic Apple Scroll</button>
+              <button type="button" class="quick-preset-btn" data-quick-preset="brat-multi-block">Brat Multi-Block</button>
+              <button type="button" class="quick-preset-btn" data-quick-preset="vhs-ghost">VHS Ghost</button>
+              <button type="button" class="quick-preset-btn" data-quick-preset="subtitle-caption">Subtitle Caption</button>
+            </div>
+            <p class="quick-preset-status" id="quickPresetStatus">Choose a vibe, then fine-tune any setting manually.</p>
+
+            <div class="extra-field-grid">
+              <div class="extra-field">
+                <label for="trackArtistInput">Artist Name</label>
+                <input type="text" id="trackArtistInput" maxlength="64" placeholder="Artist name" value="" />
+              </div>
+              <div class="extra-field">
+                <label for="trackAlbumInput">Album / Project</label>
+                <input type="text" id="trackAlbumInput" maxlength="64" placeholder="Album or project name" value="" />
+              </div>
+            </div>
+            <div class="extra-feature-actions">
+              <button type="button" class="btn-ghost" id="coverArtUploadBtn">Upload Cover Artwork</button>
+              <button type="button" class="btn-ghost" id="clearCoverArtBtn">Clear Artwork</button>
+              <input type="file" id="coverArtFileInput" accept=".jpg,.jpeg,.png,.webp,image/*" hidden />
+            </div>
+            <div class="slider-row">
+              <span class="slider-name">Audio Pulse</span>
+              <input type="range" id="audioPulseSlider" class="studio-range" min="0" max="1" step="0.01" value="0.28" />
+              <span class="slider-val" id="audioPulseVal">0.28</span>
+            </div>
+            <p class="extra-feature-note">Audio Pulse uses the analyzed audio amplitude to add a restrained glow and scale response in both preview and video export. It remains subtle at low values.</p>
+          </div>
+        </section>
       </div>
 
       <!-- FOOTER EXPORT & CREDITS -->
@@ -2453,7 +2838,7 @@
     <div class="apple-modal-card">
       <div class="modal-title">lyric-cut Studio Guide</div>
       <div class="modal-sub">
-        Sync lyrics in real time, customize Apple Music, Brat, or custom backdrop styles, and export hardware-accelerated MP4/MOV videos directly in your browser.
+        Sync lyrics in real time, customize Now-Playing, Brat, and backdrop styles, and export MP4/MOV videos directly in your browser.
       </div>
       <div class="shortcut-list">
         <div class="shortcut-row">
@@ -2469,6 +2854,14 @@
           <span class="kbd-badge">↑ Arrow Up</span>
         </div>
         <div class="shortcut-row">
+          <span>Restart Snippet</span>
+          <span class="kbd-badge">R</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Open Shortcuts Overview</span>
+          <span class="kbd-badge">?</span>
+        </div>
+        <div class="shortcut-row">
           <span>Inline Script Accent</span>
           <span class="kbd-badge">*word*</span>
         </div>
@@ -2479,6 +2872,24 @@
       </div>
       <div style="display:flex; justify-content:flex-end;">
         <button type="button" class="btn-next-line" id="closeHelpBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- .LRC IMPORT / EXPORT LIVE PREVIEW -->
+  <div class="modal-backdrop" id="lrcPreviewModal" role="dialog" aria-modal="true" aria-labelledby="lrcPreviewTitle">
+    <div class="lrc-modal-card">
+      <div class="modal-title" id="lrcPreviewTitle">.LRC Preview</div>
+      <div class="modal-sub" id="lrcPreviewDescription">Review formatted lyric timestamps before continuing.</div>
+      <textarea class="lrc-preview-text" id="lrcPreviewText" readonly spellcheck="false" aria-label="LRC file preview"></textarea>
+      <div class="lrc-modal-footer">
+        <span class="modal-sub" id="lrcPreviewStatus">Timestamps use minute:second.hundredths format.</span>
+        <div class="lrc-modal-actions">
+          <button type="button" class="btn-ghost" id="lrcCopyBtn">Copy Text</button>
+          <button type="button" class="btn-accent" id="lrcPrimaryBtn">Import Lyrics</button>
+          <button type="button" class="btn-ghost" id="lrcCloseBtn">Close</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2517,754 +2928,9 @@
 
   <script>
     (() => {
-      // =========================================================================
-      // MODULE 1: EXTENSIBLE REGISTRIES (STYLE_PRESETS & ANIMATION_MODES)
-      // =========================================================================
-      const STYLE_PRESETS = {};
-      const ANIMATION_MODES = {};
-
-      function registerStylePreset(id, definition) {
-        STYLE_PRESETS[id] = { id, ...definition };
-      }
-
-      function registerAnimationMode(id, definition) {
-        ANIMATION_MODES[id] = { id, ...definition };
-      }
-
-      function parseKeywordSegments(rawText) {
-        const segments = [];
-        const regex = /(\*[^*]+\*|\([^)]+\))/g;
-        let lastIndex = 0;
-        let match;
-        while ((match = regex.exec(rawText)) !== null) {
-          if (match.index > lastIndex) {
-            segments.push({ text: rawText.slice(lastIndex, match.index), isAccent: false });
-          }
-          const token = match[0];
-          const inner = token.startsWith('*') ? token.slice(1, -1) : token;
-          segments.push({ text: inner, isAccent: true });
-          lastIndex = regex.lastIndex;
-        }
-        if (lastIndex < rawText.length) {
-          segments.push({ text: rawText.slice(lastIndex), isAccent: false });
-        }
-        return segments.length > 0 ? segments : [{ text: rawText, isAccent: false }];
-      }
-
-      function extractPrimaryKeyword(rawText) {
-        const starMatch = rawText.match(/\*([^*]+)\*/);
-        if (starMatch && starMatch[1].trim()) return starMatch[1].trim();
-        const parenMatch = rawText.match(/\(([^)]+)\)/);
-        if (parenMatch && parenMatch[1].trim()) return parenMatch[1].trim();
-        const words = rawText.replace(/[.,!?;:"']/g, '').trim().split(/\s+/).filter(Boolean);
-        return words.length > 0 ? words[words.length - 1] : '';
-      }
-
-      // --- Style 1: Apple Music ---
-      registerStylePreset('apple-music', {
-        label: 'Apple Music (Glow & Blur)',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'left',
-          blur: 3.5,
-          glow: 0.5,
-          lineHeight: 1.20,
-          fontSize: 76,
-          yPos: 0.46,
-          animationMode: 'apple-scroll'
-        },
-        transformText: (text) => text,
-        getTypography(settings, scale) {
-          return {
-            fontWeight: '700',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: settings.fontFamily,
-            scaleX: 1.0,
-            scaleY: 1.0,
-            letterSpacingPx: 0
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
-          const baseDim = isPast ? 0.19 : 0.35;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          const blurPx = settings.blur * (1 - focus) * scale;
-          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 44 * scale,
-            glowAlpha: glowStrength * 0.85,
-            fillColor: resolvedTextColor
-          };
-        }
-      });
-
-      // --- Style 2: Brat Style (Single Line) ---
-      registerStylePreset('brat-minimal', {
-        label: 'Brat Style (Lowercase & Soft)',
-        defaults: {
-          bgColor: '#FFFFFF',
-          textColorMode: 'auto',
-          align: 'center',
-          blur: 1.8,
-          glow: 0.0,
-          lineHeight: 1.08,
-          fontSize: 82,
-          yPos: 0.48,
-          animationMode: 'single-line'
-        },
-        transformText: (text) => text.toLowerCase(),
-        getTypography(settings, scale) {
-          const bratFont = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
-          const useCustom = settings.fontFamily.includes('(Custom)');
-          return {
-            fontWeight: '500',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: useCustom ? settings.fontFamily : bratFont,
-            scaleX: 0.83,
-            scaleY: 1.0,
-            letterSpacingPx: -2.2 * scale
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
-          const activeSoftBlur = Math.max(0.6, settings.blur * 0.72) * scale;
-          const inactiveBlur = Math.max(2.5, settings.blur * 1.6) * scale;
-          const baseDim = isPast ? 0.16 : 0.28;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          const blurPx = inactiveBlur * (1 - focus) + activeSoftBlur * focus;
-          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 36 * scale,
-            glowAlpha: glowStrength * 0.75,
-            fillColor: resolvedTextColor
-          };
-        }
-      });
-
-      // --- Style 3: Multi-Line Brat Block Style ---
-      registerStylePreset('brat-multiblock', {
-        label: 'Brat Multi-Line Block (Progressive)',
-        defaults: {
-          bgColor: '#FFFFFF',
-          textColorMode: 'auto',
-          align: 'left',
-          blur: 1.8,
-          glow: 0.0,
-          lineHeight: 1.04,
-          fontSize: 78,
-          yPos: 0.48,
-          animationMode: 'none-static'
-        },
-        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings, resolvedTextColor }) {
-          if (activeIdx < 0 || !lyrics[activeIdx]) return;
-          const raw = lyrics[activeIdx].text.trim();
-          if (!raw) return;
-
-          const lineStart = lyrics[activeIdx].time ?? now;
-          let nextStart = MediaEngine.snippetEnd;
-          for (let i = activeIdx + 1; i < lyrics.length; i++) {
-            if (lyrics[i].time !== null && lyrics[i].time > lineStart) {
-              nextStart = lyrics[i].time;
-              break;
-            }
-          }
-          const lineDuration = Math.max(0.35, nextStart - lineStart);
-          const progress = Math.min(1, Math.max(0, (now - lineStart) / lineDuration));
-
-          const bratFont = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
-          const useCustom = settings.fontFamily.includes('(Custom)');
-          const fontFamily = useCustom ? settings.fontFamily : bratFont;
-          const fontSize = Math.round(settings.fontSize * scale);
-          const scaleX = 0.80;
-          const isLandscape = W > H;
-          const blockTargetWidth = isLandscape ? W * 0.44 : W * 0.68;
-          const effectiveWrapWidth = blockTargetWidth / scaleX;
-
-          targetCtx.save();
-          targetCtx.font = `500 ${fontSize}px ${fontFamily}`;
-
-          const cleanLower = raw.replace(/\*/g, '').toLowerCase();
-          const explicitParts = cleanLower
-            .split(/\s*[\/|]\s*/)
-            .map(s => s.trim())
-            .filter(Boolean);
-
-          let allDisplayLines = [];
-          if (explicitParts.length > 1) {
-            explicitParts.forEach(part => {
-              const wrappedPart = LyricRenderer.wrapLines(targetCtx, part, effectiveWrapWidth);
-              allDisplayLines.push(...wrappedPart);
-            });
-          } else {
-            allDisplayLines = LyricRenderer.wrapLines(targetCtx, cleanLower, effectiveWrapWidth);
-          }
-
-          if (allDisplayLines.length === 0) {
-            targetCtx.restore();
-            return;
-          }
-
-          let visibleCount = allDisplayLines.length;
-          if (allDisplayLines.length > 1) {
-            const stepFraction = 0.72 / allDisplayLines.length;
-            visibleCount = Math.min(
-              allDisplayLines.length,
-              Math.max(1, Math.floor(progress / Math.max(0.06, stepFraction)) + 1)
-            );
-          }
-
-          const visibleLines = allDisplayLines.slice(0, visibleCount);
-          const lineHeightPx = fontSize * Math.min(1.16, settings.lineHeight);
-          const totalBlockH = visibleLines.length * lineHeightPx;
-          const centerY = H * settings.yPos;
-          const startY = centerY - totalBlockH * 0.5;
-
-          const softBlur = Math.max(0.75, settings.blur * 0.85) * scale;
-          targetCtx.filter = softBlur > 0.15 ? `blur(${softBlur.toFixed(1)}px)` : 'none';
-          targetCtx.fillStyle = resolvedTextColor;
-          targetCtx.textBaseline = 'top';
-
-          if (settings.glow > 0.05) {
-            const rgb = resolvedTextColor === '#000000' ? '0, 0, 0' : '255, 255, 255';
-            targetCtx.shadowColor = `rgba(${rgb}, ${(settings.glow * 0.75).toFixed(2)})`;
-            targetCtx.shadowBlur = settings.glow * 30 * scale;
-          }
-
-          if (settings.align === 'center') {
-            targetCtx.textAlign = 'center';
-            targetCtx.translate(W * 0.5, startY);
-            targetCtx.scale(scaleX, 1.0);
-            visibleLines.forEach((ln, idx) => {
-              LyricRenderer.drawTextLine(targetCtx, ln, 0, idx * lineHeightPx, -2.0 * scale);
-            });
-          } else {
-            targetCtx.textAlign = 'left';
-            const blockLeftX = (W - blockTargetWidth) * 0.5;
-            targetCtx.translate(blockLeftX, startY);
-            targetCtx.scale(scaleX, 1.0);
-            visibleLines.forEach((ln, idx) => {
-              LyricRenderer.drawTextLine(targetCtx, ln, 0, idx * lineHeightPx, -2.0 * scale);
-            });
-          }
-
-          targetCtx.restore();
-        }
-      });
-
-      // --- Style 4: Single Bar / Minimal Clean ---
-      registerStylePreset('single-bar-clean', {
-        label: 'Single Bar / Minimal Clean',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'center',
-          blur: 0.0,
-          glow: 0.35,
-          lineHeight: 1.15,
-          fontSize: 84,
-          yPos: 0.48,
-          animationMode: 'pop-snap'
-        },
-        transformText: (text) => text,
-        getTypography(settings, scale) {
-          return {
-            fontWeight: '800',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: settings.fontFamily,
-            scaleX: 1.0,
-            scaleY: 1.0,
-            letterSpacingPx: -0.5 * scale
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
-          const baseDim = isPast ? 0.15 : 0.25;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          const blurPx = settings.blur * (1 - focus) * scale;
-          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 40 * scale,
-            glowAlpha: glowStrength * 0.85,
-            fillColor: resolvedTextColor
-          };
-        }
-      });
-
-      // --- Style 5: Subtitle Box (Classic Caption) ---
-      registerStylePreset('subtitle-box', {
-        label: 'Subtitle Box (Classic Caption)',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: '#FFFFFF',
-          align: 'center',
-          blur: 0.0,
-          glow: 0.0,
-          lineHeight: 1.32,
-          fontSize: 64,
-          yPos: 0.72,
-          animationMode: 'single-line'
-        },
-        transformText: (text) => text,
-        getTypography(settings, scale) {
-          return {
-            fontWeight: '700',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: '"Helvetica Neue", "Inter", Arial, sans-serif',
-            scaleX: 1.0,
-            scaleY: 1.0,
-            letterSpacingPx: -0.3 * scale
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale }) {
-          const baseDim = isPast ? 0.18 : 0.28;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          return {
-            alpha,
-            blurPx: settings.blur * (1 - focus) * scale,
-            glowBlur: 0,
-            glowAlpha: 0,
-            fillColor: '#FFFFFF',
-            boxStyle: {
-              fill: '#000000',
-              padX: 24 * scale,
-              padY: 10 * scale,
-              radius: 4 * scale
-            }
-          };
-        }
-      });
-
-      // --- Style 6: Center Title / Flash Word ---
-      registerStylePreset('center-title', {
-        label: 'Center Title / Flash Word',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'center',
-          blur: 0.0,
-          glow: 0.55,
-          lineHeight: 1.10,
-          fontSize: 96,
-          yPos: 0.48,
-          animationMode: 'pop-snap'
-        },
-        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings, resolvedTextColor }) {
-          if (activeIdx < 0 || !lyrics[activeIdx]) return;
-          const raw = lyrics[activeIdx].text.trim();
-          if (!raw) return;
-
-          const lineStart = lyrics[activeIdx].time ?? now;
-          const age = Math.max(0, now - lineStart);
-          const isStatic = settings.animationId === 'none-static';
-          const t = isStatic ? 1 : Math.min(1, age / 0.15);
-          const punchScale = isStatic ? 1 : 0.86 + 0.14 * (1 - Math.pow(1 - t, 3));
-          const alpha = isStatic ? 1 : Math.min(1, age / 0.05);
-
-          let flashWord = raw;
-          let subLine = '';
-          if (raw.includes('|')) {
-            const parts = raw.split('|');
-            flashWord = parts[0].trim();
-            subLine = parts.slice(1).join(' ').trim();
-          } else {
-            const parenMatch = raw.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
-            if (parenMatch) {
-              flashWord = parenMatch[1].trim();
-              subLine = parenMatch[2].trim();
-            }
-          }
-
-          const isShortWord = flashWord.length <= 10;
-          const heroSize = Math.round((isShortWord ? settings.fontSize * 1.55 : settings.fontSize * 1.12) * scale);
-          const useCustom = settings.fontFamily.includes('(Custom)');
-          const heroFont = useCustom ? settings.fontFamily : '"Playfair Display", Georgia, serif';
-
-          targetCtx.save();
-          targetCtx.globalAlpha = alpha;
-          targetCtx.textAlign = 'center';
-          targetCtx.textBaseline = 'middle';
-          targetCtx.translate(W / 2, H * settings.yPos);
-          targetCtx.scale(punchScale, punchScale);
-
-          if (settings.glow > 0) {
-            const rgb = resolvedTextColor === '#000000' ? '0, 0, 0' : '255, 255, 255';
-            targetCtx.shadowColor = `rgba(${rgb}, ${(settings.glow * 0.9).toFixed(2)})`;
-            targetCtx.shadowBlur = settings.glow * 52 * scale;
-          }
-
-          targetCtx.fillStyle = resolvedTextColor;
-          targetCtx.font = `700 ${heroSize}px ${heroFont}`;
-          const wrappedHero = LyricRenderer.wrapLines(targetCtx, flashWord.toUpperCase(), W * 0.84);
-          const heroLH = heroSize * 1.05;
-          const startHeroY = -((wrappedHero.length - 1) * heroLH) / 2;
-          wrappedHero.forEach((ln, idx) => {
-            targetCtx.fillText(ln, 0, startHeroY + idx * heroLH);
-          });
-
-          if (subLine) {
-            const subSize = Math.round(settings.fontSize * 0.56 * scale);
-            targetCtx.shadowBlur = settings.glow * 24 * scale;
-            targetCtx.font = `600 ${subSize}px ${settings.fontFamily}`;
-            const subY = startHeroY + wrappedHero.length * heroLH + 16 * scale;
-            targetCtx.fillText(subLine, 0, subY);
-          }
-
-          targetCtx.restore();
-        }
-      });
-
-      // --- Style 7: Tall Raw Lowercase ---
-      registerStylePreset('tall-raw-lowercase', {
-        label: 'Tall Raw Lowercase (Studio)',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'left',
-          blur: 0.4,
-          glow: 0.25,
-          lineHeight: 1.14,
-          fontSize: 80,
-          yPos: 0.34,
-          animationMode: 'single-line'
-        },
-        transformText: (text) => text.toLowerCase(),
-        getTypography(settings, scale) {
-          const useCustom = settings.fontFamily.includes('(Custom)');
-          return {
-            fontWeight: '600',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: useCustom ? settings.fontFamily : '"Oswald", "Arial Narrow", sans-serif',
-            scaleX: 0.72,
-            scaleY: 1.18,
-            letterSpacingPx: -1.4 * scale
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
-          const baseDim = isPast ? 0.16 : 0.28;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          const blurPx = settings.blur * (1 - focus) * scale;
-          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 34 * scale,
-            glowAlpha: glowStrength * 0.8,
-            fillColor: resolvedTextColor
-          };
-        }
-      });
-
-      // --- Style 8: Script / Cursive Accent Overlay ---
-      registerStylePreset('script-accent', {
-        label: 'Script / Cursive Accent Overlay',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'center',
-          blur: 1.2,
-          glow: 0.65,
-          lineHeight: 1.22,
-          fontSize: 74,
-          yPos: 0.50,
-          animationMode: 'single-line'
-        },
-        transformText: (text) => text,
-        getTypography(settings, scale) {
-          return {
-            fontWeight: '500',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: '"Inter", -apple-system, sans-serif',
-            scriptFontFamily: '"Playfair Display", "Cormorant Garamond", Georgia, serif',
-            scriptScale: 1.24,
-            enableInlineScript: true,
-            scaleX: 1.0,
-            scaleY: 1.0,
-            letterSpacingPx: 0
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
-          const baseDim = isPast ? 0.18 : 0.30;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          const blurPx = settings.blur * (1 - focus) * scale;
-          const glowStrength = focus > 0.15 ? Math.max(0.35, settings.glow) * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 46 * scale,
-            glowAlpha: glowStrength * 0.9,
-            fillColor: resolvedTextColor
-          };
-        }
-      });
-
-      // --- Style 9: Dual-Layer Caption + Keyword Pop ---
-      registerStylePreset('dual-layer-caption', {
-        label: 'Dual-Layer Caption + Keyword Pop',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: '#FFFFFF',
-          align: 'center',
-          blur: 0.0,
-          glow: 0.70,
-          lineHeight: 1.25,
-          fontSize: 66,
-          yPos: 0.76,
-          animationMode: 'pop-snap'
-        },
-        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings }) {
-          if (activeIdx < 0 || !lyrics[activeIdx]) return;
-          const raw = lyrics[activeIdx].text.trim();
-          if (!raw) return;
-
-          const lineStart = lyrics[activeIdx].time ?? now;
-          const age = Math.max(0, now - lineStart);
-          const isStatic = settings.animationId === 'none-static';
-          const alpha = isStatic ? 1 : Math.min(1, age / 0.06);
-          const popT = isStatic ? 1 : Math.min(1, age / 0.16);
-          const keyScale = isStatic ? 1 : 0.82 + 0.18 * (1 - Math.pow(1 - popT, 3));
-
-          const cleanFullLine = raw.replace(/\*/g, '');
-          const keyword = extractPrimaryKeyword(raw);
-
-          targetCtx.save();
-          targetCtx.globalAlpha = alpha;
-
-          if (keyword) {
-            const keySize = Math.round(settings.fontSize * 1.48 * scale);
-            const keyY = H * Math.max(0.26, settings.yPos - 0.30);
-            targetCtx.save();
-            targetCtx.translate(W / 2, keyY);
-            targetCtx.scale(keyScale, keyScale);
-            targetCtx.textAlign = 'center';
-            targetCtx.textBaseline = 'middle';
-            targetCtx.font = `italic 700 ${keySize}px "Playfair Display", Georgia, serif`;
-            if (settings.glow > 0) {
-              targetCtx.shadowColor = `rgba(255, 255, 255, ${(settings.glow * 0.95).toFixed(2)})`;
-              targetCtx.shadowBlur = settings.glow * 54 * scale;
-            }
-            targetCtx.fillStyle = '#FFFFFF';
-            targetCtx.fillText(keyword, 0, 0);
-            targetCtx.restore();
-          }
-
-          const capSize = Math.round(settings.fontSize * 0.86 * scale);
-          const capLH = capSize * 1.32;
-          targetCtx.font = `700 ${capSize}px "Helvetica Neue", "Inter", sans-serif`;
-          targetCtx.textAlign = 'center';
-          targetCtx.textBaseline = 'top';
-
-          const maxW = W * 0.84;
-          const wrapped = LyricRenderer.wrapLines(targetCtx, cleanFullLine, maxW);
-          const baseY = H * settings.yPos;
-
-          wrapped.forEach((lineStr, idx) => {
-            const lineY = baseY + idx * capLH;
-            const metrics = targetCtx.measureText(lineStr);
-            const padX = 24 * scale;
-            const padY = 9 * scale;
-            const boxW = metrics.width + padX * 2;
-            const boxH = capSize + padY * 2;
-
-            targetCtx.save();
-            targetCtx.shadowBlur = 0;
-            targetCtx.fillStyle = 'rgba(0, 0, 0, 0.90)';
-            targetCtx.beginPath();
-            targetCtx.roundRect(W / 2 - boxW / 2, lineY - padY, boxW, boxH, 8 * scale);
-            targetCtx.fill();
-
-            targetCtx.fillStyle = '#FFFFFF';
-            targetCtx.fillText(lineStr, W / 2, lineY);
-            targetCtx.restore();
-          });
-
-          targetCtx.restore();
-        }
-      });
-
-      // --- Style 10: VHS / Lo-Fi Ghost Trail ---
-      registerStylePreset('vhs-ghost', {
-        label: 'VHS / Lo-Fi Ghost Trail',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'center',
-          blur: 1.4,
-          glow: 0.60,
-          lineHeight: 1.20,
-          fontSize: 78,
-          yPos: 0.48,
-          animationMode: 'apple-scroll'
-        },
-        transformText: (text) => text,
-        getTypography(settings, scale) {
-          return {
-            fontWeight: '700',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: settings.fontFamily,
-            scaleX: 0.96,
-            scaleY: 1.0,
-            letterSpacingPx: 0.6 * scale
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor, now }) {
-          const flicker = 0.91 + 0.09 * Math.sin(now * 29.0) * Math.cos(now * 11.3);
-          const baseDim = isPast ? 0.16 : 0.28;
-          const alpha = (baseDim + (1 - baseDim) * focus) * flicker;
-          const softEdge = Math.max(0.7, settings.blur * 0.55) * scale;
-          const blurPx = (settings.blur * 1.4 * (1 - focus) * scale) + softEdge * focus;
-          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 48 * scale,
-            glowAlpha: glowStrength * 0.88,
-            fillColor: resolvedTextColor,
-            ghostTrail: focus > 0.2 ? {
-              offsetX: (7 + 2.5 * Math.sin(now * 17)) * scale * focus,
-              offsetY: 2.5 * scale * focus,
-              alpha: 0.34 * focus,
-              tintA: 'rgba(255, 65, 95, 0.55)',
-              tintB: 'rgba(65, 225, 255, 0.50)'
-            } : null
-          };
-        }
-      });
-
-      // --- Style 11: Minimalist Stencil / Condensed Headline ---
-      registerStylePreset('condensed-stencil', {
-        label: 'Minimalist Stencil / Condensed',
-        defaults: {
-          bgColor: '#000000',
-          textColorMode: 'auto',
-          align: 'center',
-          blur: 0.0,
-          glow: 0.30,
-          lineHeight: 1.08,
-          fontSize: 88,
-          yPos: 0.48,
-          animationMode: 'pop-snap'
-        },
-        transformText: (text) => text.toUpperCase(),
-        getTypography(settings, scale) {
-          const useCustom = settings.fontFamily.includes('(Custom)');
-          return {
-            fontWeight: '700',
-            fontSize: Math.round(settings.fontSize * scale),
-            fontFamily: useCustom ? settings.fontFamily : '"Oswald", Impact, "Arial Narrow", sans-serif',
-            scaleX: 0.70,
-            scaleY: 1.08,
-            letterSpacingPx: -1.8 * scale
-          };
-        },
-        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
-          const baseDim = isPast ? 0.15 : 0.25;
-          const alpha = baseDim + (1 - baseDim) * focus;
-          const blurPx = settings.blur * (1 - focus) * scale;
-          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
-          return {
-            alpha,
-            blurPx,
-            glowBlur: glowStrength * 36 * scale,
-            glowAlpha: glowStrength * 0.82,
-            fillColor: resolvedTextColor
-          };
-        }
-      });
-
-      // --- Animation 1: Apple Scroll ---
-      registerAnimationMode('apple-scroll', {
-        label: 'Apple Scroll (Smooth Glide)',
-        computeLayout({ blocks, activeIdx, dt, resetPhysics, physicsState }) {
-          const targetIdx = activeIdx >= 0 ? activeIdx : 0;
-          const targetScroll = blocks[targetIdx] ? blocks[targetIdx].y : 0;
-
-          if (resetPhysics) {
-            physicsState.scrollY = targetScroll;
-            physicsState.scrollVel = 0;
-          } else {
-            const stiffness = 145;
-            const damping = 17.5;
-            const force = (targetScroll - physicsState.scrollY) * stiffness;
-            physicsState.scrollVel = (physicsState.scrollVel + force * dt) * Math.exp(-damping * dt);
-            physicsState.scrollY += physicsState.scrollVel * dt;
-          }
-
-          return blocks.map((block) => {
-            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
-            const focus = physicsState.focusStates[block.idx] ?? (isActive ? 1 : 0);
-            return {
-              visible: block.wrapped.length > 0,
-              offsetY: block.y - physicsState.scrollY,
-              scale: 0.965 + 0.035 * focus,
-              opacityMultiplier: 1.0
-            };
-          });
-        }
-      });
-
-      // --- Animation 2: Single Line Only ---
-      registerAnimationMode('single-line', {
-        label: 'Single Line Only (Active Bar)',
-        computeLayout({ blocks, activeIdx, physicsState }) {
-          return blocks.map((block) => {
-            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
-            const focus = physicsState.focusStates[block.idx] ?? (isActive ? 1 : 0);
-            return {
-              visible: isActive && focus > 0.02,
-              offsetY: -block.height * 0.35,
-              scale: 0.98 + 0.02 * focus,
-              opacityMultiplier: focus
-            };
-          });
-        }
-      });
-
-      // --- Animation 3: Pop / Snap ---
-      registerAnimationMode('pop-snap', {
-        label: 'Pop / Snap (Dynamic Punch)',
-        computeLayout({ blocks, activeIdx, now, lyrics }) {
-          return blocks.map((block) => {
-            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
-            if (!isActive) {
-              return { visible: false, offsetY: 0, scale: 0.85, opacityMultiplier: 0 };
-            }
-            const lineStart = lyrics[block.idx]?.time ?? now;
-            const age = Math.max(0, now - lineStart);
-            const t = Math.min(1, age / 0.16);
-            const overshoot = 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.35);
-            const popScale = 0.84 + 0.16 * overshoot;
-            const slideY = (1 - Math.min(1, age / 0.12)) * 18;
-            return {
-              visible: true,
-              offsetY: -block.height * 0.35 + slideY,
-              scale: popScale,
-              opacityMultiplier: Math.min(1, age / 0.06)
-            };
-          });
-        }
-      });
-
-      // --- Animation 4: None / Static Cut ---
-      registerAnimationMode('none-static', {
-        label: 'None / Static Cut (Hard Cut)',
-        instantSnap: true,
-        computeLayout({ blocks, activeIdx }) {
-          return blocks.map((block) => {
-            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
-            return {
-              visible: isActive,
-              offsetY: -block.height * 0.35,
-              scale: 1.0,
-              opacityMultiplier: isActive ? 1.0 : 0.0
-            };
-          });
-        }
-      });
-
+      // ======================================================================
+      // SECTION 1: GROUND — CORE MEDIA, SYNC, CANVAS AND VIDEO EXPORT
+      // ======================================================================
       // =========================================================================
       // MODULE 2: SYNC DATA STORE, EMPTY-LINE SANITIZER, UNDO STACK & .LRC
       // =========================================================================
@@ -3529,6 +3195,7 @@
         rawMediaBuffer: null,
         currentObjectUrl: null,
         peaks: [],
+        amplitudeEnvelope: [],
 
         createDemoAudioBlob(durationSec = 18) {
           const sampleRate = 44100;
@@ -3597,20 +3264,31 @@
             const channelData = decoded.getChannelData(0);
             const blockSize = Math.max(1, Math.floor(channelData.length / targetBars));
             const peaks = [];
+            const rmsEnvelope = [];
             let maxPeak = 0.001;
+            let maxRms = 0.000001;
 
             for (let i = 0; i < targetBars; i++) {
               const start = i * blockSize;
-              let sum = 0;
+              let peak = 0;
+              let squareSum = 0;
+              let sampleCount = 0;
               for (let j = 0; j < blockSize; j += 4) {
-                const val = Math.abs(channelData[start + j] || 0);
-                if (val > sum) sum = val;
+                const sample = channelData[start + j] || 0;
+                const val = Math.abs(sample);
+                if (val > peak) peak = val;
+                squareSum += sample * sample;
+                sampleCount++;
               }
-              peaks.push(sum);
-              if (sum > maxPeak) maxPeak = sum;
+              const rms = Math.sqrt(squareSum / Math.max(1, sampleCount));
+              peaks.push(peak);
+              rmsEnvelope.push(rms);
+              if (peak > maxPeak) maxPeak = peak;
+              if (rms > maxRms) maxRms = rms;
             }
 
             this.peaks = peaks.map(p => Math.max(0.06, p / maxPeak));
+            this.amplitudeEnvelope = rmsEnvelope.map(value => Math.pow(value / maxRms, 0.72));
             await tempCtx.close();
           } catch (_) {
             if (isFinite(mediaEl.duration) && mediaEl.duration > 0) {
@@ -3619,7 +3297,21 @@
             this.peaks = Array.from({ length: targetBars }, (_, i) =>
               0.18 + 0.72 * Math.abs(Math.sin(i * 0.23) * Math.cos(i * 0.07))
             );
+            // No synthetic envelope: reactive effects only respond to decoded audio.
+            this.amplitudeEnvelope = [];
           }
+        },
+
+        getAmplitudeAt(timeSec) {
+          if (!this.amplitudeEnvelope.length || !this.duration) return 0;
+          const safeTime = Math.max(0, Math.min(this.duration, Number(timeSec) || 0));
+          const position = (safeTime / Math.max(0.001, this.duration)) * (this.amplitudeEnvelope.length - 1);
+          const left = Math.floor(position);
+          const right = Math.min(this.amplitudeEnvelope.length - 1, left + 1);
+          const blend = position - left;
+          const a = this.amplitudeEnvelope[left] || 0;
+          const b = this.amplitudeEnvelope[right] || 0;
+          return Math.max(0, Math.min(1, a + (b - a) * blend));
         },
 
         async loadMediaBlob(blob, filename = 'Audio Name', isDemo = false) {
@@ -3808,8 +3500,9 @@
             drawH = dstW / srcAspect;
           }
 
-          const sx = AppSettings.bgScale || 1.0;
-          const sy = (AppSettings.bgScale || 1.0) * (AppSettings.bgStretchY || 1.0);
+          const pulseScale = 1 + Math.max(0, AppSettings.currentAudioPulse || 0) * 0.012;
+          const sx = (AppSettings.bgScale || 1.0) * pulseScale;
+          const sy = (AppSettings.bgScale || 1.0) * (AppSettings.bgStretchY || 1.0) * pulseScale;
 
           targetCtx.save();
           targetCtx.translate(dstW * 0.5, dstH * 0.5);
@@ -3818,7 +3511,7 @@
           targetCtx.restore();
         },
 
-        renderBackground(targetCtx, W, H, scale) {
+        renderBackground(targetCtx, W, H, scale, audioPulse = 0) {
           targetCtx.save();
           targetCtx.filter = 'none';
           targetCtx.globalAlpha = 1;
@@ -3878,6 +3571,19 @@
             targetCtx.restore();
           }
 
+          if (audioPulse > 0.005) {
+            const pulseAlpha = Math.min(0.18, audioPulse * 0.18);
+            const pulseRadius = Math.max(W, H) * (0.36 + audioPulse * 0.05);
+            const ambient = targetCtx.createRadialGradient(W * 0.52, H * 0.46, 0, W * 0.52, H * 0.46, pulseRadius);
+            ambient.addColorStop(0, `rgba(255, 255, 255, ${pulseAlpha.toFixed(3)})`);
+            ambient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            targetCtx.save();
+            targetCtx.globalCompositeOperation = 'screen';
+            targetCtx.fillStyle = ambient;
+            targetCtx.fillRect(0, 0, W, H);
+            targetCtx.restore();
+          }
+
           targetCtx.restore();
         }
       };
@@ -3897,6 +3603,9 @@
         bgDim: 0.30,
         bgBrightness: 1.00,
         bgGlow: 0,
+        audioPulseIntensity: 0.28,
+        currentAudioPulse: 0,
+        accentColor: '#8FA6CB',
         textColorMode: 'auto',
         fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif',
         align: 'left',
@@ -3945,7 +3654,8 @@
           scrollY: 0,
           scrollVel: 0,
           focusStates: [],
-          outroAlpha: 0
+          outroAlpha: 0,
+          nowPlayingScroll: 0
         },
 
         wrapLines(context, text, maxWidth) {
@@ -4033,8 +3743,10 @@
           const animMod = ANIMATION_MODES[AppSettings.animationId] || ANIMATION_MODES['apple-scroll'];
           const bgHex = AppSettings.bgColor || '#000000';
           const resolvedTextColor = resolveEffectiveTextColor(bgHex);
+          const audioPulse = AudioReactiveEngine.getPulse(now, dt, resetPhysics);
+          AppSettings.currentAudioPulse = audioPulse;
 
-          BackgroundEngine.renderBackground(targetCtx, W, H, scale);
+          BackgroundEngine.renderBackground(targetCtx, W, H, scale, audioPulse);
 
           const activeIdx = SyncStore.getActiveIndex(now);
 
@@ -4063,7 +3775,8 @@
                 dt,
                 lyrics: SyncStore.lyrics,
                 settings: AppSettings,
-                resolvedTextColor
+                resolvedTextColor,
+                resetPhysics
               });
               targetCtx.restore();
             }
@@ -4787,6 +4500,9 @@
       };
 
       // =========================================================================
+      // ======================================================================
+      // SECTION 2: DESIGN & LAYOUT — THEMES, WORKSPACE AND STUDIO UI
+      // ======================================================================
       // MODULE 7: STUDIO UI CONTROLLER
       // =========================================================================
       const waveformContainer = document.getElementById('waveformContainer');
@@ -4926,6 +4642,55 @@
           }
         },
 
+        applyQuickPreset(presetId) {
+          const preset = QUICK_PRESETS[presetId];
+          if (!preset) return;
+
+          this.applyStylePresetDefaults(preset.styleId);
+          AppSettings.styleId = preset.styleId;
+          AppSettings.animationId = preset.animationId;
+          AppSettings.textColorMode = preset.textColorMode || 'auto';
+          AppSettings.align = preset.align || 'left';
+          AppSettings.fontFamily = preset.fontFamily || AppSettings.fontFamily;
+
+          document.getElementById('stylePresetSelector').value = preset.styleId;
+          document.getElementById('animationModeSelector').value = preset.animationId;
+          document.getElementById('textColorSelector').value = AppSettings.textColorMode;
+          document.getElementById('alignSelector').value = AppSettings.align;
+          document.getElementById('fontSelector').value = AppSettings.fontFamily;
+
+          const assignRange = (key, sliderId, valueId, formatter) => {
+            if (typeof preset[key] !== 'number') return;
+            AppSettings[key] = preset[key];
+            const slider = document.getElementById(sliderId);
+            const label = document.getElementById(valueId);
+            if (slider) slider.value = String(preset[key]);
+            if (label) label.textContent = formatter(preset[key]);
+          };
+
+          if (preset.bgColor) this.setBackgroundColor(preset.bgColor);
+          assignRange('fontSize', 'fontSizeSlider', 'fontSizeVal', v => String(Math.round(v)));
+          assignRange('lineHeight', 'lineHeightSlider', 'lineHeightVal', v => v.toFixed(2));
+          assignRange('blur', 'blurSlider', 'blurVal', v => v.toFixed(1));
+          assignRange('glow', 'glowSlider', 'glowVal', v => v.toFixed(1));
+          assignRange('yPos', 'yPosSlider', 'yPosVal', v => `${Math.round(v * 100)}%`);
+          assignRange('bgBlur', 'bgBlurSlider', 'bgBlurVal', v => `${v.toFixed(v % 1 === 0 ? 0 : 1)}px`);
+          assignRange('bgDim', 'bgDimSlider', 'bgDimVal', v => `${Math.round(v * 100)}%`);
+          assignRange('bgGlow', 'bgGlowSlider', 'bgGlowVal', v => v.toFixed(1));
+          assignRange('bgScale', 'bgScaleSlider', 'bgScaleVal', v => `${v.toFixed(2)}x`);
+          assignRange('bgStretchY', 'bgStretchYSlider', 'bgStretchYVal', v => `${v.toFixed(2)}x`);
+          assignRange('audioPulseIntensity', 'audioPulseSlider', 'audioPulseVal', v => v.toFixed(2));
+          AppSettings.currentAudioPulse = 0;
+          LyricRenderer.physicsState.nowPlayingScroll = 0;
+
+          document.querySelectorAll('.quick-preset-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.quickPreset === presetId);
+          });
+          const status = document.getElementById('quickPresetStatus');
+          if (status) status.textContent = `${preset.label} applied. You can now adjust any setting manually.`;
+          this.applyCanvasResolution();
+        },
+
         setBackgroundColor(hex) {
           let clean = hex.trim();
           if (!clean.startsWith('#')) clean = '#' + clean;
@@ -4988,9 +4753,7 @@
 
           if (/\.lrc$/i.test(name)) {
             const text = await file.text();
-            if (SyncStore.loadFromLrcString(text)) {
-              this.renderLyricsList();
-            }
+            LrcPreview.openImport(text, name);
             return;
           }
 
@@ -5037,9 +4800,7 @@
 
           if (/\.txt$/i.test(name)) {
             const text = await file.text();
-            if (SyncStore.loadFromLrcString(text)) {
-              this.renderLyricsList();
-            }
+            LrcPreview.openImport(text, name);
           }
         },
 
@@ -5379,7 +5140,13 @@
           document.getElementById('layoutSplitBtn').addEventListener('click', () => this.setLayoutMode('split'));
           document.getElementById('layoutStackedBtn').addEventListener('click', () => this.setLayoutMode('stacked'));
 
-          // Section Filter Tabs
+          document.getElementById('themeSelector').addEventListener('change', (e) => {
+            ThemeManager.apply(e.target.value, document.getElementById('accentSelector').value, true);
+          });
+          document.getElementById('accentSelector').addEventListener('change', (e) => {
+            ThemeManager.apply(document.getElementById('themeSelector').value, e.target.value, true);
+          });
+
           document.querySelectorAll('.section-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => this.setActiveSectionTab(btn.dataset.tab));
           });
@@ -5694,7 +5461,7 @@
             this.renderLyricsList();
           });
 
-          // Keyboard Shortcuts
+          // Keyboard Shortcuts — ignore editable controls and form fields.
           window.addEventListener('keydown', (e) => {
             const welcomeEl = document.getElementById('welcomeScreen');
             if (welcomeEl && !welcomeEl.classList.contains('hidden')) {
@@ -5705,14 +5472,19 @@
               return;
             }
 
+            if (document.getElementById('lrcPreviewModal').classList.contains('visible')) {
+              if (e.code === 'Escape') LrcPreview.close();
+              return;
+            }
             if (helpModal.classList.contains('visible')) {
               if (e.code === 'Escape') helpModal.classList.remove('visible');
               return;
             }
 
-            const tag = document.activeElement?.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-            if (VideoExportEngine.isExporting) return;
+            const active = document.activeElement;
+            const tag = active?.tagName;
+            const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active?.isContentEditable;
+            if (isTyping || VideoExportEngine.isExporting || e.repeat) return;
 
             if (e.code === 'ArrowDown') {
               e.preventDefault();
@@ -5723,6 +5495,14 @@
             } else if (e.code === 'Space') {
               e.preventDefault();
               this.togglePlay();
+            } else if (e.key.toLowerCase() === 'r') {
+              e.preventDefault();
+              mediaEl.currentTime = MediaEngine.snippetStart;
+              this.updatePreviewClock();
+              this.drawWaveform();
+            } else if (e.key === '?' || (e.code === 'Slash' && e.shiftKey)) {
+              e.preventDefault();
+              helpModal.classList.add('visible');
             }
           });
 
@@ -5761,18 +5541,14 @@
             this.renderLyricsList();
           });
 
-          // .LRC Import / Export
+          // .LRC Import / Export — inspect timestamps before importing or downloading.
           document.getElementById('exportLrcBtn').addEventListener('click', (e) => {
             e.stopPropagation();
-            const blob = new Blob([SyncStore.toLrcString()], { type: 'text/plain;charset=utf-8' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
             const titleSlug = (document.getElementById('projectSubtitle').value || 'lyrics_sync')
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, '_')
               .replace(/^_|_$/g, '');
-            a.download = `${titleSlug || 'lyrics_sync'}.lrc`;
-            a.click();
+            LrcPreview.openExport(SyncStore.toLrcString(), `${titleSlug || 'lyrics_sync'}.lrc`);
           });
 
           document.getElementById('importLrcBtn').addEventListener('click', (e) => {
@@ -5783,11 +5559,19 @@
           document.getElementById('lrcFileInput').addEventListener('change', async (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
-            const text = await file.text();
-            if (SyncStore.loadFromLrcString(text)) {
-              this.renderLyricsList();
+            try {
+              LrcPreview.openImport(await file.text(), file.name);
+            } catch (_) {
+              alert('Could not read this .lrc file.');
             }
             e.target.value = '';
+          });
+
+          document.getElementById('lrcCopyBtn').addEventListener('click', () => LrcPreview.copy());
+          document.getElementById('lrcPrimaryBtn').addEventListener('click', () => LrcPreview.runPrimaryAction());
+          document.getElementById('lrcCloseBtn').addEventListener('click', () => LrcPreview.close());
+          document.getElementById('lrcPreviewModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lrcPreviewModal') LrcPreview.close();
           });
 
           // Style & Animation Selectors
@@ -5801,6 +5585,34 @@
           animSel.addEventListener('change', () => {
             AppSettings.animationId = animSel.value;
             animSel.blur();
+          });
+
+          // Additional Features: one-click workflows, track details and cover art.
+          document.querySelectorAll('.quick-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.applyQuickPreset(btn.dataset.quickPreset));
+          });
+
+          document.getElementById('coverArtUploadBtn').addEventListener('click', () => {
+            document.getElementById('coverArtFileInput').click();
+          });
+          document.getElementById('coverArtFileInput').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+              await NowPlayingArtworkEngine.loadFile(file);
+              document.getElementById('quickPresetStatus').textContent = `Cover artwork loaded: ${file.name}`;
+            } catch (_) {
+              alert('Could not load this cover image. Please use JPG, PNG, or WebP.');
+            }
+            e.target.value = '';
+          });
+          document.getElementById('clearCoverArtBtn').addEventListener('click', () => {
+            NowPlayingArtworkEngine.clear();
+            document.getElementById('quickPresetStatus').textContent = 'Cover artwork cleared.';
+          });
+          document.getElementById('audioPulseSlider').addEventListener('input', (e) => {
+            AppSettings.audioPulseIntensity = Math.max(0, Math.min(1, parseFloat(e.target.value) || 0));
+            document.getElementById('audioPulseVal').textContent = AppSettings.audioPulseIntensity.toFixed(2);
           });
 
           // Solid Background Color Swatches, Color Picker & Hex Input
@@ -5976,6 +5788,1172 @@
         }
       };
 
+
+
+      // ======================================================================
+      // Theme selection is a layout preference and is persisted independently
+      // from project/audio data.
+      const ThemeManager = {
+        accents: {
+          graphite: '#A2A9B6', blue: '#8FAEDC', violet: '#B2A1D8', rose: '#D7A6B7', mint: '#93BEAD'
+        },
+        apply(theme = 'bright', accent = 'graphite', persist = false) {
+          const safeTheme = theme === 'dark' ? 'dark' : 'bright';
+          const safeAccent = this.accents[accent] ? accent : 'graphite';
+          document.body.dataset.theme = safeTheme;
+          document.body.dataset.accent = safeAccent;
+          AppSettings.accentColor = this.accents[safeAccent];
+          const themeSelect = document.getElementById('themeSelector');
+          const accentSelect = document.getElementById('accentSelector');
+          if (themeSelect) themeSelect.value = safeTheme;
+          if (accentSelect) accentSelect.value = safeAccent;
+          if (persist) {
+            try {
+              localStorage.setItem('lyric-cut-theme', safeTheme);
+              localStorage.setItem('lyric-cut-accent', safeAccent);
+            } catch (_) {}
+          }
+        },
+        init() {
+          let theme = 'bright';
+          let accent = 'graphite';
+          try {
+            theme = localStorage.getItem('lyric-cut-theme') || theme;
+            accent = localStorage.getItem('lyric-cut-accent') || accent;
+          } catch (_) {}
+          this.apply(theme, accent, false);
+        }
+      };
+
+
+      // SECTION 3: ADDITIONAL FEATURES — NOW-PLAYING, QUICK PRESETS AND TOOLS
+      // ======================================================================
+      // The registry is deliberately separate from GROUND. New styles and
+      // animation modes can be registered here without changing media/sync code.
+      const STYLE_PRESETS = {};
+      const ANIMATION_MODES = {};
+
+      function registerStylePreset(id, definition) {
+        STYLE_PRESETS[id] = { id, ...definition };
+      }
+
+      function registerAnimationMode(id, definition) {
+        ANIMATION_MODES[id] = { id, ...definition };
+      }
+
+      function parseKeywordSegments(rawText) {
+        const segments = [];
+        const regex = /(\*[^*]+\*|\([^)]+\))/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = regex.exec(rawText)) !== null) {
+          if (match.index > lastIndex) {
+            segments.push({ text: rawText.slice(lastIndex, match.index), isAccent: false });
+          }
+          const token = match[0];
+          const inner = token.startsWith('*') ? token.slice(1, -1) : token;
+          segments.push({ text: inner, isAccent: true });
+          lastIndex = regex.lastIndex;
+        }
+        if (lastIndex < rawText.length) {
+          segments.push({ text: rawText.slice(lastIndex), isAccent: false });
+        }
+        return segments.length > 0 ? segments : [{ text: rawText, isAccent: false }];
+      }
+
+      function extractPrimaryKeyword(rawText) {
+        const starMatch = rawText.match(/\*([^*]+)\*/);
+        if (starMatch && starMatch[1].trim()) return starMatch[1].trim();
+        const parenMatch = rawText.match(/\(([^)]+)\)/);
+        if (parenMatch && parenMatch[1].trim()) return parenMatch[1].trim();
+        const words = rawText.replace(/[.,!?;:"']/g, '').trim().split(/\s+/).filter(Boolean);
+        return words.length > 0 ? words[words.length - 1] : '';
+      }
+
+      // Existing style presets and animation modes, retained as extension modules.
+      // --- Style 1: Apple Music ---
+      registerStylePreset('apple-music', {
+        label: 'Apple Music (Glow & Blur)',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'left',
+          blur: 3.5,
+          glow: 0.5,
+          lineHeight: 1.20,
+          fontSize: 76,
+          yPos: 0.46,
+          animationMode: 'apple-scroll'
+        },
+        transformText: (text) => text,
+        getTypography(settings, scale) {
+          return {
+            fontWeight: '700',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: settings.fontFamily,
+            scaleX: 1.0,
+            scaleY: 1.0,
+            letterSpacingPx: 0
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
+          const baseDim = isPast ? 0.19 : 0.35;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          const blurPx = settings.blur * (1 - focus) * scale;
+          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 44 * scale,
+            glowAlpha: glowStrength * 0.85,
+            fillColor: resolvedTextColor
+          };
+        }
+      });
+
+      // --- Style 2: Brat Style (Single Line) ---
+      registerStylePreset('brat-minimal', {
+        label: 'Brat Style (Lowercase & Soft)',
+        defaults: {
+          bgColor: '#FFFFFF',
+          textColorMode: 'auto',
+          align: 'center',
+          blur: 1.8,
+          glow: 0.0,
+          lineHeight: 1.08,
+          fontSize: 82,
+          yPos: 0.48,
+          animationMode: 'single-line'
+        },
+        transformText: (text) => text.toLowerCase(),
+        getTypography(settings, scale) {
+          const bratFont = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+          const useCustom = settings.fontFamily.includes('(Custom)');
+          return {
+            fontWeight: '500',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: useCustom ? settings.fontFamily : bratFont,
+            scaleX: 0.83,
+            scaleY: 1.0,
+            letterSpacingPx: -2.2 * scale
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
+          const activeSoftBlur = Math.max(0.6, settings.blur * 0.72) * scale;
+          const inactiveBlur = Math.max(2.5, settings.blur * 1.6) * scale;
+          const baseDim = isPast ? 0.16 : 0.28;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          const blurPx = inactiveBlur * (1 - focus) + activeSoftBlur * focus;
+          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 36 * scale,
+            glowAlpha: glowStrength * 0.75,
+            fillColor: resolvedTextColor
+          };
+        }
+      });
+
+      // --- Style 3: Multi-Line Brat Block Style ---
+      registerStylePreset('brat-multiblock', {
+        label: 'Brat Multi-Line Block (Progressive)',
+        defaults: {
+          bgColor: '#FFFFFF',
+          textColorMode: 'auto',
+          align: 'left',
+          blur: 1.8,
+          glow: 0.0,
+          lineHeight: 1.04,
+          fontSize: 78,
+          yPos: 0.48,
+          animationMode: 'none-static'
+        },
+        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings, resolvedTextColor }) {
+          if (activeIdx < 0 || !lyrics[activeIdx]) return;
+          const raw = lyrics[activeIdx].text.trim();
+          if (!raw) return;
+
+          const lineStart = lyrics[activeIdx].time ?? now;
+          let nextStart = MediaEngine.snippetEnd;
+          for (let i = activeIdx + 1; i < lyrics.length; i++) {
+            if (lyrics[i].time !== null && lyrics[i].time > lineStart) {
+              nextStart = lyrics[i].time;
+              break;
+            }
+          }
+          const lineDuration = Math.max(0.35, nextStart - lineStart);
+          const progress = Math.min(1, Math.max(0, (now - lineStart) / lineDuration));
+
+          const bratFont = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+          const useCustom = settings.fontFamily.includes('(Custom)');
+          const fontFamily = useCustom ? settings.fontFamily : bratFont;
+          const fontSize = Math.round(settings.fontSize * scale);
+          const scaleX = 0.80;
+          const isLandscape = W > H;
+          const blockTargetWidth = isLandscape ? W * 0.44 : W * 0.68;
+          const effectiveWrapWidth = blockTargetWidth / scaleX;
+
+          targetCtx.save();
+          targetCtx.font = `500 ${fontSize}px ${fontFamily}`;
+
+          const cleanLower = raw.replace(/\*/g, '').toLowerCase();
+          const explicitParts = cleanLower
+            .split(/\s*[\/|]\s*/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          let allDisplayLines = [];
+          if (explicitParts.length > 1) {
+            explicitParts.forEach(part => {
+              const wrappedPart = LyricRenderer.wrapLines(targetCtx, part, effectiveWrapWidth);
+              allDisplayLines.push(...wrappedPart);
+            });
+          } else {
+            allDisplayLines = LyricRenderer.wrapLines(targetCtx, cleanLower, effectiveWrapWidth);
+          }
+
+          if (allDisplayLines.length === 0) {
+            targetCtx.restore();
+            return;
+          }
+
+          let visibleCount = allDisplayLines.length;
+          if (allDisplayLines.length > 1) {
+            const stepFraction = 0.72 / allDisplayLines.length;
+            visibleCount = Math.min(
+              allDisplayLines.length,
+              Math.max(1, Math.floor(progress / Math.max(0.06, stepFraction)) + 1)
+            );
+          }
+
+          const visibleLines = allDisplayLines.slice(0, visibleCount);
+          const lineHeightPx = fontSize * Math.min(1.16, settings.lineHeight);
+          const totalBlockH = visibleLines.length * lineHeightPx;
+          const centerY = H * settings.yPos;
+          const startY = centerY - totalBlockH * 0.5;
+
+          const softBlur = Math.max(0.75, settings.blur * 0.85) * scale;
+          targetCtx.filter = softBlur > 0.15 ? `blur(${softBlur.toFixed(1)}px)` : 'none';
+          targetCtx.fillStyle = resolvedTextColor;
+          targetCtx.textBaseline = 'top';
+
+          if (settings.glow > 0.05) {
+            const rgb = resolvedTextColor === '#000000' ? '0, 0, 0' : '255, 255, 255';
+            targetCtx.shadowColor = `rgba(${rgb}, ${(settings.glow * 0.75).toFixed(2)})`;
+            targetCtx.shadowBlur = settings.glow * 30 * scale;
+          }
+
+          if (settings.align === 'center') {
+            targetCtx.textAlign = 'center';
+            targetCtx.translate(W * 0.5, startY);
+            targetCtx.scale(scaleX, 1.0);
+            visibleLines.forEach((ln, idx) => {
+              LyricRenderer.drawTextLine(targetCtx, ln, 0, idx * lineHeightPx, -2.0 * scale);
+            });
+          } else {
+            targetCtx.textAlign = 'left';
+            const blockLeftX = (W - blockTargetWidth) * 0.5;
+            targetCtx.translate(blockLeftX, startY);
+            targetCtx.scale(scaleX, 1.0);
+            visibleLines.forEach((ln, idx) => {
+              LyricRenderer.drawTextLine(targetCtx, ln, 0, idx * lineHeightPx, -2.0 * scale);
+            });
+          }
+
+          targetCtx.restore();
+        }
+      });
+
+      // --- Style 4: Single Bar / Minimal Clean ---
+      registerStylePreset('single-bar-clean', {
+        label: 'Single Bar / Minimal Clean',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'center',
+          blur: 0.0,
+          glow: 0.35,
+          lineHeight: 1.15,
+          fontSize: 84,
+          yPos: 0.48,
+          animationMode: 'pop-snap'
+        },
+        transformText: (text) => text,
+        getTypography(settings, scale) {
+          return {
+            fontWeight: '800',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: settings.fontFamily,
+            scaleX: 1.0,
+            scaleY: 1.0,
+            letterSpacingPx: -0.5 * scale
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
+          const baseDim = isPast ? 0.15 : 0.25;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          const blurPx = settings.blur * (1 - focus) * scale;
+          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 40 * scale,
+            glowAlpha: glowStrength * 0.85,
+            fillColor: resolvedTextColor
+          };
+        }
+      });
+
+      // --- Style 5: Subtitle Box (Classic Caption) ---
+      registerStylePreset('subtitle-box', {
+        label: 'Subtitle Box (Classic Caption)',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: '#FFFFFF',
+          align: 'center',
+          blur: 0.0,
+          glow: 0.0,
+          lineHeight: 1.32,
+          fontSize: 64,
+          yPos: 0.72,
+          animationMode: 'single-line'
+        },
+        transformText: (text) => text,
+        getTypography(settings, scale) {
+          return {
+            fontWeight: '700',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: '"Helvetica Neue", "Inter", Arial, sans-serif',
+            scaleX: 1.0,
+            scaleY: 1.0,
+            letterSpacingPx: -0.3 * scale
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale }) {
+          const baseDim = isPast ? 0.18 : 0.28;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          return {
+            alpha,
+            blurPx: settings.blur * (1 - focus) * scale,
+            glowBlur: 0,
+            glowAlpha: 0,
+            fillColor: '#FFFFFF',
+            boxStyle: {
+              fill: '#000000',
+              padX: 24 * scale,
+              padY: 10 * scale,
+              radius: 4 * scale
+            }
+          };
+        }
+      });
+
+      // --- Style 6: Center Title / Flash Word ---
+      registerStylePreset('center-title', {
+        label: 'Center Title / Flash Word',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'center',
+          blur: 0.0,
+          glow: 0.55,
+          lineHeight: 1.10,
+          fontSize: 96,
+          yPos: 0.48,
+          animationMode: 'pop-snap'
+        },
+        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings, resolvedTextColor }) {
+          if (activeIdx < 0 || !lyrics[activeIdx]) return;
+          const raw = lyrics[activeIdx].text.trim();
+          if (!raw) return;
+
+          const lineStart = lyrics[activeIdx].time ?? now;
+          const age = Math.max(0, now - lineStart);
+          const isStatic = settings.animationId === 'none-static';
+          const t = isStatic ? 1 : Math.min(1, age / 0.15);
+          const punchScale = isStatic ? 1 : 0.86 + 0.14 * (1 - Math.pow(1 - t, 3));
+          const alpha = isStatic ? 1 : Math.min(1, age / 0.05);
+
+          let flashWord = raw;
+          let subLine = '';
+          if (raw.includes('|')) {
+            const parts = raw.split('|');
+            flashWord = parts[0].trim();
+            subLine = parts.slice(1).join(' ').trim();
+          } else {
+            const parenMatch = raw.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+            if (parenMatch) {
+              flashWord = parenMatch[1].trim();
+              subLine = parenMatch[2].trim();
+            }
+          }
+
+          const isShortWord = flashWord.length <= 10;
+          const heroSize = Math.round((isShortWord ? settings.fontSize * 1.55 : settings.fontSize * 1.12) * scale);
+          const useCustom = settings.fontFamily.includes('(Custom)');
+          const heroFont = useCustom ? settings.fontFamily : '"Playfair Display", Georgia, serif';
+
+          targetCtx.save();
+          targetCtx.globalAlpha = alpha;
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.translate(W / 2, H * settings.yPos);
+          targetCtx.scale(punchScale, punchScale);
+
+          if (settings.glow > 0) {
+            const rgb = resolvedTextColor === '#000000' ? '0, 0, 0' : '255, 255, 255';
+            targetCtx.shadowColor = `rgba(${rgb}, ${(settings.glow * 0.9).toFixed(2)})`;
+            targetCtx.shadowBlur = settings.glow * 52 * scale;
+          }
+
+          targetCtx.fillStyle = resolvedTextColor;
+          targetCtx.font = `700 ${heroSize}px ${heroFont}`;
+          const wrappedHero = LyricRenderer.wrapLines(targetCtx, flashWord.toUpperCase(), W * 0.84);
+          const heroLH = heroSize * 1.05;
+          const startHeroY = -((wrappedHero.length - 1) * heroLH) / 2;
+          wrappedHero.forEach((ln, idx) => {
+            targetCtx.fillText(ln, 0, startHeroY + idx * heroLH);
+          });
+
+          if (subLine) {
+            const subSize = Math.round(settings.fontSize * 0.56 * scale);
+            targetCtx.shadowBlur = settings.glow * 24 * scale;
+            targetCtx.font = `600 ${subSize}px ${settings.fontFamily}`;
+            const subY = startHeroY + wrappedHero.length * heroLH + 16 * scale;
+            targetCtx.fillText(subLine, 0, subY);
+          }
+
+          targetCtx.restore();
+        }
+      });
+
+      // --- Style 7: Tall Raw Lowercase ---
+      registerStylePreset('tall-raw-lowercase', {
+        label: 'Tall Raw Lowercase (Studio)',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'left',
+          blur: 0.4,
+          glow: 0.25,
+          lineHeight: 1.14,
+          fontSize: 80,
+          yPos: 0.34,
+          animationMode: 'single-line'
+        },
+        transformText: (text) => text.toLowerCase(),
+        getTypography(settings, scale) {
+          const useCustom = settings.fontFamily.includes('(Custom)');
+          return {
+            fontWeight: '600',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: useCustom ? settings.fontFamily : '"Oswald", "Arial Narrow", sans-serif',
+            scaleX: 0.72,
+            scaleY: 1.18,
+            letterSpacingPx: -1.4 * scale
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
+          const baseDim = isPast ? 0.16 : 0.28;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          const blurPx = settings.blur * (1 - focus) * scale;
+          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 34 * scale,
+            glowAlpha: glowStrength * 0.8,
+            fillColor: resolvedTextColor
+          };
+        }
+      });
+
+      // --- Style 8: Script / Cursive Accent Overlay ---
+      registerStylePreset('script-accent', {
+        label: 'Script / Cursive Accent Overlay',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'center',
+          blur: 1.2,
+          glow: 0.65,
+          lineHeight: 1.22,
+          fontSize: 74,
+          yPos: 0.50,
+          animationMode: 'single-line'
+        },
+        transformText: (text) => text,
+        getTypography(settings, scale) {
+          return {
+            fontWeight: '500',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: '"Inter", -apple-system, sans-serif',
+            scriptFontFamily: '"Playfair Display", "Cormorant Garamond", Georgia, serif',
+            scriptScale: 1.24,
+            enableInlineScript: true,
+            scaleX: 1.0,
+            scaleY: 1.0,
+            letterSpacingPx: 0
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
+          const baseDim = isPast ? 0.18 : 0.30;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          const blurPx = settings.blur * (1 - focus) * scale;
+          const glowStrength = focus > 0.15 ? Math.max(0.35, settings.glow) * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 46 * scale,
+            glowAlpha: glowStrength * 0.9,
+            fillColor: resolvedTextColor
+          };
+        }
+      });
+
+      // --- Style 9: Dual-Layer Caption + Keyword Pop ---
+      registerStylePreset('dual-layer-caption', {
+        label: 'Dual-Layer Caption + Keyword Pop',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: '#FFFFFF',
+          align: 'center',
+          blur: 0.0,
+          glow: 0.70,
+          lineHeight: 1.25,
+          fontSize: 66,
+          yPos: 0.76,
+          animationMode: 'pop-snap'
+        },
+        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings }) {
+          if (activeIdx < 0 || !lyrics[activeIdx]) return;
+          const raw = lyrics[activeIdx].text.trim();
+          if (!raw) return;
+
+          const lineStart = lyrics[activeIdx].time ?? now;
+          const age = Math.max(0, now - lineStart);
+          const isStatic = settings.animationId === 'none-static';
+          const alpha = isStatic ? 1 : Math.min(1, age / 0.06);
+          const popT = isStatic ? 1 : Math.min(1, age / 0.16);
+          const keyScale = isStatic ? 1 : 0.82 + 0.18 * (1 - Math.pow(1 - popT, 3));
+
+          const cleanFullLine = raw.replace(/\*/g, '');
+          const keyword = extractPrimaryKeyword(raw);
+
+          targetCtx.save();
+          targetCtx.globalAlpha = alpha;
+
+          if (keyword) {
+            const keySize = Math.round(settings.fontSize * 1.48 * scale);
+            const keyY = H * Math.max(0.26, settings.yPos - 0.30);
+            targetCtx.save();
+            targetCtx.translate(W / 2, keyY);
+            targetCtx.scale(keyScale, keyScale);
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.font = `italic 700 ${keySize}px "Playfair Display", Georgia, serif`;
+            if (settings.glow > 0) {
+              targetCtx.shadowColor = `rgba(255, 255, 255, ${(settings.glow * 0.95).toFixed(2)})`;
+              targetCtx.shadowBlur = settings.glow * 54 * scale;
+            }
+            targetCtx.fillStyle = '#FFFFFF';
+            targetCtx.fillText(keyword, 0, 0);
+            targetCtx.restore();
+          }
+
+          const capSize = Math.round(settings.fontSize * 0.86 * scale);
+          const capLH = capSize * 1.32;
+          targetCtx.font = `700 ${capSize}px "Helvetica Neue", "Inter", sans-serif`;
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'top';
+
+          const maxW = W * 0.84;
+          const wrapped = LyricRenderer.wrapLines(targetCtx, cleanFullLine, maxW);
+          const baseY = H * settings.yPos;
+
+          wrapped.forEach((lineStr, idx) => {
+            const lineY = baseY + idx * capLH;
+            const metrics = targetCtx.measureText(lineStr);
+            const padX = 24 * scale;
+            const padY = 9 * scale;
+            const boxW = metrics.width + padX * 2;
+            const boxH = capSize + padY * 2;
+
+            targetCtx.save();
+            targetCtx.shadowBlur = 0;
+            targetCtx.fillStyle = 'rgba(0, 0, 0, 0.90)';
+            targetCtx.beginPath();
+            targetCtx.roundRect(W / 2 - boxW / 2, lineY - padY, boxW, boxH, 8 * scale);
+            targetCtx.fill();
+
+            targetCtx.fillStyle = '#FFFFFF';
+            targetCtx.fillText(lineStr, W / 2, lineY);
+            targetCtx.restore();
+          });
+
+          targetCtx.restore();
+        }
+      });
+
+      // --- Style 10: VHS / Lo-Fi Ghost Trail ---
+      registerStylePreset('vhs-ghost', {
+        label: 'VHS / Lo-Fi Ghost Trail',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'center',
+          blur: 1.4,
+          glow: 0.60,
+          lineHeight: 1.20,
+          fontSize: 78,
+          yPos: 0.48,
+          animationMode: 'apple-scroll'
+        },
+        transformText: (text) => text,
+        getTypography(settings, scale) {
+          return {
+            fontWeight: '700',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: settings.fontFamily,
+            scaleX: 0.96,
+            scaleY: 1.0,
+            letterSpacingPx: 0.6 * scale
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor, now }) {
+          const flicker = 0.91 + 0.09 * Math.sin(now * 29.0) * Math.cos(now * 11.3);
+          const baseDim = isPast ? 0.16 : 0.28;
+          const alpha = (baseDim + (1 - baseDim) * focus) * flicker;
+          const softEdge = Math.max(0.7, settings.blur * 0.55) * scale;
+          const blurPx = (settings.blur * 1.4 * (1 - focus) * scale) + softEdge * focus;
+          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 48 * scale,
+            glowAlpha: glowStrength * 0.88,
+            fillColor: resolvedTextColor,
+            ghostTrail: focus > 0.2 ? {
+              offsetX: (7 + 2.5 * Math.sin(now * 17)) * scale * focus,
+              offsetY: 2.5 * scale * focus,
+              alpha: 0.34 * focus,
+              tintA: 'rgba(255, 65, 95, 0.55)',
+              tintB: 'rgba(65, 225, 255, 0.50)'
+            } : null
+          };
+        }
+      });
+
+      // --- Style 11: Minimalist Stencil / Condensed Headline ---
+      registerStylePreset('condensed-stencil', {
+        label: 'Minimalist Stencil / Condensed',
+        defaults: {
+          bgColor: '#000000',
+          textColorMode: 'auto',
+          align: 'center',
+          blur: 0.0,
+          glow: 0.30,
+          lineHeight: 1.08,
+          fontSize: 88,
+          yPos: 0.48,
+          animationMode: 'pop-snap'
+        },
+        transformText: (text) => text.toUpperCase(),
+        getTypography(settings, scale) {
+          const useCustom = settings.fontFamily.includes('(Custom)');
+          return {
+            fontWeight: '700',
+            fontSize: Math.round(settings.fontSize * scale),
+            fontFamily: useCustom ? settings.fontFamily : '"Oswald", Impact, "Arial Narrow", sans-serif',
+            scaleX: 0.70,
+            scaleY: 1.08,
+            letterSpacingPx: -1.8 * scale
+          };
+        },
+        getLineVisuals({ focus, isPast, settings, scale, resolvedTextColor }) {
+          const baseDim = isPast ? 0.15 : 0.25;
+          const alpha = baseDim + (1 - baseDim) * focus;
+          const blurPx = settings.blur * (1 - focus) * scale;
+          const glowStrength = focus > 0.15 ? settings.glow * focus : 0;
+          return {
+            alpha,
+            blurPx,
+            glowBlur: glowStrength * 36 * scale,
+            glowAlpha: glowStrength * 0.82,
+            fillColor: resolvedTextColor
+          };
+        }
+      });
+
+      // --- Animation 1: Apple Scroll ---
+      registerAnimationMode('apple-scroll', {
+        label: 'Apple Scroll (Smooth Glide)',
+        computeLayout({ blocks, activeIdx, dt, resetPhysics, physicsState }) {
+          const targetIdx = activeIdx >= 0 ? activeIdx : 0;
+          const targetScroll = blocks[targetIdx] ? blocks[targetIdx].y : 0;
+
+          if (resetPhysics) {
+            physicsState.scrollY = targetScroll;
+            physicsState.scrollVel = 0;
+          } else {
+            const stiffness = 145;
+            const damping = 17.5;
+            const force = (targetScroll - physicsState.scrollY) * stiffness;
+            physicsState.scrollVel = (physicsState.scrollVel + force * dt) * Math.exp(-damping * dt);
+            physicsState.scrollY += physicsState.scrollVel * dt;
+          }
+
+          return blocks.map((block) => {
+            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
+            const focus = physicsState.focusStates[block.idx] ?? (isActive ? 1 : 0);
+            return {
+              visible: block.wrapped.length > 0,
+              offsetY: block.y - physicsState.scrollY,
+              scale: 0.965 + 0.035 * focus,
+              opacityMultiplier: 1.0
+            };
+          });
+        }
+      });
+
+      // --- Animation 2: Single Line Only ---
+      registerAnimationMode('single-line', {
+        label: 'Single Line Only (Active Bar)',
+        computeLayout({ blocks, activeIdx, physicsState }) {
+          return blocks.map((block) => {
+            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
+            const focus = physicsState.focusStates[block.idx] ?? (isActive ? 1 : 0);
+            return {
+              visible: isActive && focus > 0.02,
+              offsetY: -block.height * 0.35,
+              scale: 0.98 + 0.02 * focus,
+              opacityMultiplier: focus
+            };
+          });
+        }
+      });
+
+      // --- Animation 3: Pop / Snap ---
+      registerAnimationMode('pop-snap', {
+        label: 'Pop / Snap (Dynamic Punch)',
+        computeLayout({ blocks, activeIdx, now, lyrics }) {
+          return blocks.map((block) => {
+            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
+            if (!isActive) {
+              return { visible: false, offsetY: 0, scale: 0.85, opacityMultiplier: 0 };
+            }
+            const lineStart = lyrics[block.idx]?.time ?? now;
+            const age = Math.max(0, now - lineStart);
+            const t = Math.min(1, age / 0.16);
+            const overshoot = 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.35);
+            const popScale = 0.84 + 0.16 * overshoot;
+            const slideY = (1 - Math.min(1, age / 0.12)) * 18;
+            return {
+              visible: true,
+              offsetY: -block.height * 0.35 + slideY,
+              scale: popScale,
+              opacityMultiplier: Math.min(1, age / 0.06)
+            };
+          });
+        }
+      });
+
+      // --- Animation 4: None / Static Cut ---
+      registerAnimationMode('none-static', {
+        label: 'None / Static Cut (Hard Cut)',
+        instantSnap: true,
+        computeLayout({ blocks, activeIdx }) {
+          return blocks.map((block) => {
+            const isActive = block.idx === activeIdx && block.wrapped.length > 0;
+            return {
+              visible: isActive,
+              offsetY: -block.height * 0.35,
+              scale: 1.0,
+              opacityMultiplier: isActive ? 1.0 : 0.0
+            };
+          });
+        }
+      });
+
+
+
+      // Apple Music Now-Playing: artwork and track information on one side,
+      // smoothly scrolling lyrics on the other. The portrait layout stacks
+      // the same two zones while keeping the side-by-side composition in 16:9.
+      registerStylePreset('apple-now-playing', {
+        label: 'Apple Music Now-Playing',
+        defaults: {
+          bgColor: '#080A10',
+          textColorMode: '#FFFFFF',
+          align: 'left',
+          blur: 1.2,
+          glow: 0.48,
+          lineHeight: 1.18,
+          fontSize: 64,
+          yPos: 0.50,
+          animationMode: 'apple-scroll'
+        },
+        customRender({ targetCtx, W, H, scale, activeIdx, now, lyrics, settings, resolvedTextColor, dt, resetPhysics }) {
+          const landscape = W > H;
+          const accent = settings.accentColor || '#8FA6CB';
+          const pulse = Math.max(0, settings.currentAudioPulse || 0);
+          const trackTitle = (document.getElementById('projectSubtitle')?.value || 'Untitled Track').trim() || 'Untitled Track';
+          const artistName = (document.getElementById('trackArtistInput')?.value || 'Unknown Artist').trim() || 'Unknown Artist';
+          const albumName = (document.getElementById('trackAlbumInput')?.value || '').trim();
+          const leftCenterX = landscape ? W * 0.215 : W * 0.5;
+          const leftZoneWidth = landscape ? W * 0.40 : W * 0.88;
+          const artSize = landscape ? Math.min(H * 0.48, leftZoneWidth * 0.70) : Math.min(W * 0.34, H * 0.22);
+          const artX = leftCenterX - artSize * 0.5;
+          const artY = landscape ? H * 0.15 : H * 0.055;
+
+          // A restrained ambient halo is part of the rendered frame, so it is
+          // identical in the live canvas and the exported video.
+          targetCtx.save();
+          const glowRadius = artSize * (0.90 + pulse * 0.10);
+          const halo = targetCtx.createRadialGradient(leftCenterX, artY + artSize * 0.55, artSize * 0.08, leftCenterX, artY + artSize * 0.55, glowRadius);
+          halo.addColorStop(0, `rgba(185, 198, 225, ${(0.105 + pulse * 0.12).toFixed(3)})`);
+          halo.addColorStop(1, 'rgba(185, 198, 225, 0)');
+          targetCtx.fillStyle = halo;
+          targetCtx.fillRect(0, 0, landscape ? W * 0.44 : W, H);
+          targetCtx.restore();
+
+          NowPlayingArtworkEngine.draw(targetCtx, artX, artY, artSize, pulse);
+
+          const metadataY = artY + artSize + (landscape ? 54 : 42) * scale;
+          const metadataWidth = leftZoneWidth * 0.88;
+          targetCtx.save();
+          targetCtx.textAlign = 'left';
+          targetCtx.textBaseline = 'top';
+          targetCtx.fillStyle = '#FFFFFF';
+          targetCtx.shadowColor = 'rgba(0, 0, 0, 0.24)';
+          targetCtx.shadowBlur = 12 * scale;
+          const titleSize = (landscape ? 36 : 34) * scale;
+          targetCtx.font = `700 ${titleSize}px ${settings.fontFamily}`;
+          const titleText = trackTitle.length > 34 ? `${trackTitle.slice(0, 31)}…` : trackTitle;
+          targetCtx.fillText(titleText, leftCenterX - metadataWidth * 0.5, metadataY, metadataWidth);
+          targetCtx.shadowBlur = 0;
+          targetCtx.globalAlpha = 0.72;
+          targetCtx.font = `500 ${22 * scale}px ${settings.fontFamily}`;
+          targetCtx.fillText(artistName.slice(0, 42), leftCenterX - metadataWidth * 0.5, metadataY + titleSize + 10 * scale, metadataWidth);
+          if (albumName) {
+            targetCtx.globalAlpha = 0.48;
+            targetCtx.font = `500 ${16 * scale}px ${settings.fontFamily}`;
+            targetCtx.fillText(albumName.slice(0, 48), leftCenterX - metadataWidth * 0.5, metadataY + titleSize + 40 * scale, metadataWidth);
+          }
+
+          const progressY = metadataY + titleSize + (albumName ? 78 : 58) * scale;
+          const progressW = metadataWidth;
+          const progressH = Math.max(5, 6 * scale);
+          const progress = Math.max(0, Math.min(1, (now - MediaEngine.snippetStart) / Math.max(0.001, MediaEngine.snippetEnd - MediaEngine.snippetStart)));
+          targetCtx.globalAlpha = 0.25;
+          targetCtx.fillStyle = '#FFFFFF';
+          targetCtx.beginPath();
+          targetCtx.roundRect(leftCenterX - progressW * 0.5, progressY, progressW, progressH, progressH * 0.5);
+          targetCtx.fill();
+          targetCtx.globalAlpha = 0.92;
+          targetCtx.fillStyle = accent;
+          targetCtx.beginPath();
+          targetCtx.roundRect(leftCenterX - progressW * 0.5, progressY, Math.max(progressH, progressW * progress), progressH, progressH * 0.5);
+          targetCtx.fill();
+          targetCtx.globalAlpha = 0.55;
+          targetCtx.font = `500 ${13 * scale}px ${settings.fontFamily}`;
+          targetCtx.textAlign = 'left';
+          targetCtx.fillStyle = '#FFFFFF';
+          targetCtx.fillText(StudioUI.formatLrcTime(Math.max(0, now - MediaEngine.snippetStart)), leftCenterX - progressW * 0.5, progressY + 16 * scale);
+          targetCtx.textAlign = 'right';
+          targetCtx.fillText(StudioUI.formatLrcTime(Math.max(0, MediaEngine.snippetEnd - MediaEngine.snippetStart)), leftCenterX + progressW * 0.5, progressY + 16 * scale);
+          targetCtx.restore();
+
+          // Vertical divider for the wide composition; in portrait, the lyric
+          // area begins below the metadata card.
+          const lyricZone = landscape
+            ? { x: W * 0.50, y: H * 0.12, w: W * 0.43, h: H * 0.76 }
+            : { x: W * 0.075, y: H * 0.47, w: W * 0.85, h: H * 0.46 };
+          if (landscape) {
+            targetCtx.save();
+            targetCtx.globalAlpha = 0.16;
+            targetCtx.strokeStyle = '#FFFFFF';
+            targetCtx.lineWidth = Math.max(1, 1.5 * scale);
+            targetCtx.beginPath();
+            targetCtx.moveTo(W * 0.465, H * 0.14);
+            targetCtx.lineTo(W * 0.465, H * 0.86);
+            targetCtx.stroke();
+            targetCtx.restore();
+          }
+
+          const scrollTarget = Math.max(0, activeIdx);
+          if (resetPhysics) {
+            LyricRenderer.physicsState.nowPlayingScroll = scrollTarget;
+          } else {
+            const currentScroll = LyricRenderer.physicsState.nowPlayingScroll || 0;
+            LyricRenderer.physicsState.nowPlayingScroll = currentScroll + (scrollTarget - currentScroll) * Math.min(1, dt * 5.5);
+          }
+          const scrollPosition = LyricRenderer.physicsState.nowPlayingScroll || 0;
+          const centerIndex = Math.round(scrollPosition);
+          const lineStep = (landscape ? 88 : 96) * scale;
+          const centerY = lyricZone.y + lyricZone.h * 0.50;
+          const maxCharsWidth = lyricZone.w;
+          const visibleBefore = landscape ? 2 : 2;
+          const visibleAfter = landscape ? 3 : 3;
+          const startIndex = Math.max(0, centerIndex - visibleBefore);
+          const endIndex = Math.min(lyrics.length - 1, centerIndex + visibleAfter);
+
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.rect(lyricZone.x - 4 * scale, lyricZone.y, lyricZone.w + 8 * scale, lyricZone.h);
+          targetCtx.clip();
+          for (let i = startIndex; i <= endIndex; i++) {
+            const item = lyrics[i];
+            if (!item || !item.text) continue;
+            const active = i === activeIdx;
+            const distance = Math.abs(i - scrollPosition);
+            const opacity = active ? 1 : Math.max(0.20, 0.58 - distance * 0.12);
+            const size = (active ? 48 : 34) * scale;
+            targetCtx.save();
+            targetCtx.globalAlpha = opacity;
+            targetCtx.textAlign = 'left';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.font = `${active ? 750 : 600} ${size}px ${settings.fontFamily}`;
+            targetCtx.fillStyle = active ? '#FFFFFF' : resolvedTextColor;
+            if (active) {
+              targetCtx.shadowColor = `${accent}88`;
+              targetCtx.shadowBlur = (settings.glow * 22 + pulse * 18) * scale;
+            }
+            const y = centerY + (i - scrollPosition) * lineStep;
+            const lines = LyricRenderer.wrapLines(targetCtx, item.text.replace(/\*/g, ''), maxCharsWidth);
+            const blockTop = y - Math.max(1, lines.length) * size * 0.58;
+            lines.slice(0, 2).forEach((line, lineIndex) => {
+              targetCtx.fillText(line, lyricZone.x, blockTop + lineIndex * size * 1.18, maxCharsWidth);
+            });
+            targetCtx.restore();
+          }
+          targetCtx.restore();
+        }
+      });
+
+      // Audio-reactive data is sampled from the decoded amplitude envelope in
+      // MediaEngine. The same source-time lookup runs during preview and export.
+      const AudioReactiveEngine = {
+        current: 0,
+        getPulse(sourceTime, dt, reset = false) {
+          const intensity = Math.max(0, Math.min(1, AppSettings.audioPulseIntensity || 0));
+          const amplitude = intensity > 0 ? MediaEngine.getAmplitudeAt(sourceTime) : 0;
+          const target = Math.max(0, Math.min(1, amplitude * intensity));
+          if (reset) this.current = target;
+          else this.current += (target - this.current) * Math.min(1, Math.max(0.001, dt) * 13);
+          return Math.max(0, Math.min(1, this.current));
+        },
+        reset() { this.current = 0; }
+      };
+
+      // Cover artwork is kept separate from background media so the uploaded
+      // album image remains an optional visual asset for the Now-Playing preset.
+      const NowPlayingArtworkEngine = {
+        image: null,
+        objectUrl: null,
+        fileName: '',
+        async loadFile(file) {
+          this.clear();
+          const url = URL.createObjectURL(file);
+          const image = new Image();
+          await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = reject;
+            image.src = url;
+          });
+          this.image = image;
+          this.objectUrl = url;
+          this.fileName = file.name || 'Cover Artwork';
+        },
+        clear() {
+          this.image = null;
+          this.fileName = '';
+          if (this.objectUrl) {
+            URL.revokeObjectURL(this.objectUrl);
+            this.objectUrl = null;
+          }
+        },
+        draw(targetCtx, x, y, size, pulse = 0) {
+          const radius = Math.max(12, size * 0.055);
+          targetCtx.save();
+          targetCtx.shadowColor = `rgba(0, 0, 0, ${0.34 + pulse * 0.10})`;
+          targetCtx.shadowBlur = size * (0.12 + pulse * 0.035);
+          targetCtx.shadowOffsetY = size * 0.035;
+          targetCtx.beginPath();
+          targetCtx.roundRect(x, y, size, size, radius);
+          targetCtx.clip();
+          if (this.image && this.image.complete && this.image.naturalWidth > 0) {
+            const sw = this.image.naturalWidth;
+            const sh = this.image.naturalHeight;
+            const scale = Math.max(size / sw, size / sh);
+            const dw = sw * scale;
+            const dh = sh * scale;
+            targetCtx.drawImage(this.image, x + (size - dw) * 0.5, y + (size - dh) * 0.5, dw, dh);
+          } else {
+            const gradient = targetCtx.createLinearGradient(x, y, x + size, y + size);
+            gradient.addColorStop(0, '#4D566A');
+            gradient.addColorStop(0.52, '#232A3A');
+            gradient.addColorStop(1, '#10131C');
+            targetCtx.fillStyle = gradient;
+            targetCtx.fillRect(x, y, size, size);
+            targetCtx.globalAlpha = 0.28;
+            targetCtx.fillStyle = '#DCE5F7';
+            targetCtx.beginPath();
+            targetCtx.arc(x + size * 0.68, y + size * 0.32, size * 0.23, 0, Math.PI * 2);
+            targetCtx.fill();
+            targetCtx.globalAlpha = 0.16;
+            targetCtx.fillStyle = '#A9B6CE';
+            targetCtx.beginPath();
+            targetCtx.arc(x + size * 0.27, y + size * 0.73, size * 0.34, 0, Math.PI * 2);
+            targetCtx.fill();
+            targetCtx.globalAlpha = 0.82;
+            targetCtx.fillStyle = '#FFFFFF';
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.font = `700 ${size * 0.14}px ${AppSettings.fontFamily}`;
+            targetCtx.fillText('LYRIC-CUT', x + size * 0.5, y + size * 0.52);
+          }
+          targetCtx.restore();
+          if (pulse > 0.015) {
+            targetCtx.save();
+            targetCtx.globalAlpha = Math.min(0.22, pulse * 0.24);
+            targetCtx.strokeStyle = AppSettings.accentColor || '#AFC2E6';
+            targetCtx.lineWidth = Math.max(2, size * 0.012);
+            targetCtx.shadowColor = targetCtx.strokeStyle;
+            targetCtx.shadowBlur = size * pulse * 0.12;
+            targetCtx.beginPath();
+            targetCtx.roundRect(x - size * 0.006, y - size * 0.006, size * 1.012, size * 1.012, radius);
+            targetCtx.stroke();
+            targetCtx.restore();
+          }
+        }
+      };
+
+      const QUICK_PRESETS = {
+        'apple-now-playing': {
+          label: 'Apple Music Now-Playing', styleId: 'apple-now-playing', animationId: 'apple-scroll',
+          bgColor: '#080A10', textColorMode: '#FFFFFF', align: 'left',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif',
+          fontSize: 64, lineHeight: 1.18, blur: 1.2, glow: 0.48, yPos: 0.50,
+          bgBlur: 7, bgDim: 0.24, bgGlow: 0.42, bgScale: 1, bgStretchY: 1, audioPulseIntensity: 0.34
+        },
+        'classic-apple-scroll': {
+          label: 'Classic Apple Scroll', styleId: 'apple-music', animationId: 'apple-scroll',
+          bgColor: '#000000', textColorMode: 'auto', align: 'left',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif',
+          fontSize: 76, lineHeight: 1.20, blur: 3.5, glow: 0.5, yPos: 0.46,
+          bgBlur: 3, bgDim: 0.30, bgGlow: 0.18, bgScale: 1, bgStretchY: 1, audioPulseIntensity: 0.22
+        },
+        'brat-multi-block': {
+          label: 'Brat Multi-Block', styleId: 'brat-multiblock', animationId: 'none-static',
+          bgColor: '#FFFFFF', textColorMode: '#000000', align: 'left',
+          fontFamily: '"Arial Narrow", "Helvetica Neue", Arial, sans-serif',
+          fontSize: 82, lineHeight: 1.04, blur: 1.8, glow: 0, yPos: 0.48,
+          bgBlur: 0, bgDim: 0, bgGlow: 0, bgScale: 1, bgStretchY: 1, audioPulseIntensity: 0
+        },
+        'vhs-ghost': {
+          label: 'VHS Ghost', styleId: 'vhs-ghost', animationId: 'apple-scroll',
+          bgColor: '#08090D', textColorMode: '#FFFFFF', align: 'center',
+          fontFamily: '"Inter", -apple-system, sans-serif',
+          fontSize: 78, lineHeight: 1.20, blur: 1.4, glow: 0.60, yPos: 0.48,
+          bgBlur: 8, bgDim: 0.24, bgGlow: 0.46, bgScale: 1.04, bgStretchY: 1, audioPulseIntensity: 0.48
+        },
+        'subtitle-caption': {
+          label: 'Subtitle Caption', styleId: 'subtitle-box', animationId: 'single-line',
+          bgColor: '#000000', textColorMode: '#FFFFFF', align: 'center',
+          fontFamily: '"Inter", -apple-system, sans-serif',
+          fontSize: 62, lineHeight: 1.12, blur: 0.2, glow: 0.16, yPos: 0.76,
+          bgBlur: 0, bgDim: 0.22, bgGlow: 0.08, bgScale: 1, bgStretchY: 1, audioPulseIntensity: 0.14
+        }
+      };
+
+      // Modal workflow for inspecting .lrc timestamps before importing and
+      // checking the exact generated content before downloading.
+      const LrcPreview = {
+        mode: 'idle',
+        pendingText: '',
+        fileName: 'lyrics.lrc',
+        openImport(text, fileName = 'lyrics.lrc') {
+          this.mode = 'import';
+          this.pendingText = String(text || '');
+          this.fileName = fileName || 'lyrics.lrc';
+          document.getElementById('lrcPreviewTitle').textContent = 'Import .LRC Preview';
+          document.getElementById('lrcPreviewDescription').textContent = `Review ${this.fileName} before importing. Empty lyric lines are ignored by the sync store.`;
+          document.getElementById('lrcPreviewText').value = this.pendingText;
+          document.getElementById('lrcPreviewStatus').textContent = `${this.pendingText.split(/\r?\n/).filter(line => line.trim()).length} non-empty line(s) detected.`;
+          const button = document.getElementById('lrcPrimaryBtn');
+          button.textContent = 'Import Lyrics';
+          button.disabled = false;
+          document.getElementById('lrcPreviewModal').classList.add('visible');
+        },
+        openExport(text, fileName = 'lyrics.lrc') {
+          this.mode = 'export';
+          this.pendingText = String(text || '');
+          this.fileName = fileName || 'lyrics.lrc';
+          document.getElementById('lrcPreviewTitle').textContent = 'Export .LRC Preview';
+          document.getElementById('lrcPreviewDescription').textContent = `Check the formatted timestamps in ${this.fileName}. You can copy the text or download the file.`;
+          document.getElementById('lrcPreviewText').value = this.pendingText;
+          document.getElementById('lrcPreviewStatus').textContent = `${this.pendingText.split(/\r?\n/).filter(line => line.trim()).length} lyric line(s) ready.`;
+          const button = document.getElementById('lrcPrimaryBtn');
+          button.textContent = 'Download .LRC';
+          button.disabled = false;
+          document.getElementById('lrcPreviewModal').classList.add('visible');
+        },
+        async copy() {
+          const field = document.getElementById('lrcPreviewText');
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(field.value);
+            } else {
+              field.focus();
+              field.select();
+              document.execCommand('copy');
+            }
+            document.getElementById('lrcPreviewStatus').textContent = 'Preview text copied to the clipboard.';
+          } catch (_) {
+            field.focus();
+            field.select();
+            document.getElementById('lrcPreviewStatus').textContent = 'Select the highlighted text and copy it manually.';
+          }
+        },
+        runPrimaryAction() {
+          if (this.mode === 'import') {
+            const ok = SyncStore.loadFromLrcString(this.pendingText);
+            if (ok) {
+              StudioUI.renderLyricsList();
+              document.getElementById('lrcPreviewTitle').textContent = 'Import Complete';
+              document.getElementById('lrcPreviewDescription').textContent = `${SyncStore.lyrics.length} lyric line(s) imported from ${this.fileName}.`;
+              document.getElementById('lrcPreviewStatus').textContent = 'The imported timestamps are now visible in the Lyrics Sync List.';
+              document.getElementById('lrcPrimaryBtn').textContent = 'Imported';
+              document.getElementById('lrcPrimaryBtn').disabled = true;
+              this.mode = 'done';
+            } else {
+              document.getElementById('lrcPreviewStatus').textContent = 'No valid lyric lines were found in this file.';
+            }
+            return;
+          }
+          if (this.mode === 'export') {
+            const blob = new Blob([this.pendingText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = url;
+            anchor.download = this.fileName;
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            document.getElementById('lrcPreviewStatus').textContent = 'The .lrc download has been prepared.';
+          }
+        },
+        close() {
+          document.getElementById('lrcPreviewModal').classList.remove('visible');
+        }
+      };
+
+      // ======================================================================
+      // SECTION 2: DESIGN & LAYOUT — PREVIEW LOOP AND APPLICATION BOOTSTRAP
+      // ======================================================================
       // =========================================================================
       // MODULE 8: REALTIME PREVIEW LOOP & INITIALIZATION
       // =========================================================================
@@ -6017,6 +6995,7 @@
       }
 
       async function bootStudio() {
+        ThemeManager.init();
         StudioUI.initSelectors();
         StudioUI.bindEvents();
         StudioUI.applyCanvasResolution();
