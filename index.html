@@ -1170,6 +1170,165 @@
       box-shadow: 0 0 8px rgba(22, 163, 74, 0.5);
     }
 
+
+    /* Compact background-video trim timeline (shown only for video backgrounds). */
+    .bg-video-timeline[hidden] { display: none !important; }
+    .bg-video-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 11px 13px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 14px;
+      color: rgba(255, 255, 255, 0.92);
+      background: linear-gradient(180deg, #272B35 0%, #1C1F27 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 5px 15px rgba(15, 23, 42, 0.08);
+    }
+    .bg-timeline-heading,
+    .bg-timeline-footer,
+    .bg-timeline-actions,
+    .bg-timeline-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .bg-timeline-heading-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.90);
+    }
+    .bg-timeline-readout,
+    .bg-timeline-duration {
+      color: rgba(255, 255, 255, 0.66);
+      font: 10.5px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .bg-timeline-track {
+      position: relative;
+      height: 28px;
+      min-width: 120px;
+      touch-action: none;
+      user-select: none;
+      cursor: crosshair;
+      outline: none;
+    }
+    .bg-timeline-track::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      top: 50%;
+      height: 5px;
+      transform: translateY(-50%);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    .bg-timeline-selection {
+      position: absolute;
+      top: 50%;
+      height: 8px;
+      min-width: 2px;
+      transform: translateY(-50%);
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent, #8FA6CB), rgba(255, 255, 255, 0.88));
+      box-shadow: 0 0 12px rgba(143, 166, 203, 0.26);
+      pointer-events: none;
+    }
+    .bg-timeline-handle {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      width: 12px;
+      height: 21px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      border-radius: 6px;
+      background: #F7F8FB;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.34);
+      transform: translate(-50%, -50%);
+      cursor: ew-resize;
+      touch-action: none;
+    }
+    .bg-timeline-handle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .bg-timeline-playhead {
+      position: absolute;
+      z-index: 2;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      width: 1px;
+      background: #FFFFFF;
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+    .bg-timeline-times { justify-content: flex-start; }
+    .bg-timeline-time-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, 0.70);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .bg-timeline-time-input {
+      width: 66px;
+      height: 26px;
+      padding: 0 6px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+      text-align: center;
+      font: 10.5px var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      user-select: text;
+      touch-action: manipulation;
+    }
+    .bg-timeline-time-input:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .bg-timeline-actions { justify-content: flex-start; }
+    .bg-timeline-action {
+      min-height: 26px;
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.84);
+      font: 600 10.5px var(--font-ui);
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .bg-timeline-action:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .bg-timeline-action:active { transform: scale(0.97); }
+    .bg-timeline-action.mode-active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: #FFFFFF;
+    }
+    .bg-timeline-action:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    @media (max-width: 480px) {
+      .bg-video-timeline { padding: 10px; }
+      .bg-timeline-heading { align-items: flex-start; }
+      .bg-timeline-readout { width: 100%; }
+      .bg-timeline-time-input { width: 61px; }
+    }
+
     /* =========================================================================
        LYRIC STYLE, MOTION & TYPOGRAPHY CONTROLS
        ========================================================================= */
@@ -2575,6 +2734,35 @@
               </div>
               <input type="file" id="bgMediaFileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.webm,image/*,video/*" hidden />
             </div>
+
+            <div class="bg-video-timeline" id="bgVideoTimeline" hidden>
+              <div class="bg-timeline-heading">
+                <span class="bg-timeline-heading-title">Background Video Timeline</span>
+                <span class="bg-timeline-readout" id="bgTimelineReadout">0:00–0:00 (0.0s)</span>
+              </div>
+              <div class="bg-timeline-track" id="bgTimelineTrack" role="group" aria-label="Background video trim timeline">
+                <div class="bg-timeline-selection" id="bgTimelineSelection"></div>
+                <div class="bg-timeline-playhead" id="bgTimelinePlayhead"></div>
+                <button type="button" class="bg-timeline-handle" id="bgTimelineStartHandle" data-bg-handle="start" aria-label="Adjust background video start" title="Drag to adjust start"></button>
+                <button type="button" class="bg-timeline-handle" id="bgTimelineEndHandle" data-bg-handle="end" aria-label="Adjust background video end" title="Drag to adjust end"></button>
+              </div>
+              <div class="bg-timeline-footer">
+                <div class="bg-timeline-times">
+                  <label class="bg-timeline-time-field" for="bgTimelineStartInput">Start (s)
+                    <input type="number" id="bgTimelineStartInput" class="bg-timeline-time-input" min="0" step="0.05" value="0.00" inputmode="decimal" />
+                  </label>
+                  <label class="bg-timeline-time-field" for="bgTimelineEndInput">End (s)
+                    <input type="number" id="bgTimelineEndInput" class="bg-timeline-time-input" min="0.25" step="0.05" value="0.00" inputmode="decimal" />
+                  </label>
+                </div>
+                <span class="bg-timeline-duration" id="bgTimelineDuration">0.0s selected</span>
+              </div>
+              <div class="bg-timeline-actions">
+                <button type="button" class="bg-timeline-action" id="bgTimelineResetBtn">Reset Trim</button>
+                <button type="button" class="bg-timeline-action" id="bgTimelineMatchBtn">Match Snippet</button>
+                <button type="button" class="bg-timeline-action mode-active" id="bgTimelineLoopBtn" aria-pressed="true" title="Loop the selected video section">Loop</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -3381,6 +3569,150 @@
         objectUrl: null,
         fileName: '',
         userAdjustedDim: false,
+        bgDuration: 0,
+        bgTrimStart: 0,
+        bgTrimEnd: 0,
+        bgTrimOffset: 0,
+        bgLoopMode: 'loop',
+        isPreviewPlaybackActive: false,
+        isPreviewHeldAtEnd: false,
+        _trimInitializedForUrl: null,
+
+        getMinimumTrimSpan() {
+          return Math.min(0.25, Math.max(0, this.bgDuration));
+        },
+
+        clamp(value, min, max) {
+          return Math.min(max, Math.max(min, Number(value) || 0));
+        },
+
+        formatTimelineTime(value) {
+          const safe = Math.max(0, Number(value) || 0);
+          const whole = Math.floor(safe);
+          const minutes = Math.floor(whole / 60);
+          const seconds = whole % 60;
+          return `${minutes}:${String(seconds).padStart(2, '0')}`;
+        },
+
+        initializeTrimFromMetadata() {
+          const duration = Number(bgVideoEl.duration);
+          if (!Number.isFinite(duration) || duration <= 0) return false;
+
+          this.bgDuration = duration;
+          if (this._trimInitializedForUrl !== this.objectUrl) {
+            this.bgTrimStart = 0;
+            this.bgTrimEnd = duration;
+            this.bgTrimOffset = 0;
+            this.bgLoopMode = 'loop';
+            this._trimInitializedForUrl = this.objectUrl;
+          } else {
+            const minSpan = this.getMinimumTrimSpan();
+            this.bgTrimStart = this.clamp(this.bgTrimStart, 0, Math.max(0, duration - minSpan));
+            this.bgTrimEnd = this.clamp(this.bgTrimEnd, this.bgTrimStart + minSpan, duration);
+          }
+          this.updateTimelineUI();
+          return true;
+        },
+
+        setTrimRange(start, end, changedEdge = 'both') {
+          const duration = this.bgDuration || Number(bgVideoEl.duration) || 0;
+          if (!Number.isFinite(duration) || duration <= 0) return;
+          this.bgDuration = duration;
+          const minSpan = Math.min(0.25, duration);
+          let nextStart = this.clamp(start, 0, Math.max(0, duration - minSpan));
+          let nextEnd = this.clamp(end, minSpan, duration);
+
+          if (nextEnd - nextStart < minSpan) {
+            if (changedEdge === 'start') {
+              nextStart = Math.max(0, nextEnd - minSpan);
+            } else {
+              nextEnd = Math.min(duration, nextStart + minSpan);
+            }
+          }
+
+          this.bgTrimStart = nextStart;
+          this.bgTrimEnd = Math.max(nextStart + minSpan, nextEnd);
+          this.bgTrimEnd = Math.min(duration, this.bgTrimEnd);
+          this.bgTrimOffset = this.clamp(this.bgTrimOffset, 0, Math.max(0, this.bgTrimEnd - this.bgTrimStart - 0.001));
+
+          if (bgVideoEl.currentTime < this.bgTrimStart || bgVideoEl.currentTime >= this.bgTrimEnd) {
+            if (this.bgLoopMode === 'loop') {
+              bgVideoEl.currentTime = this.getTrimPlaybackStart();
+              this.isPreviewHeldAtEnd = false;
+            } else {
+              const span = Math.max(0.05, this.bgTrimEnd - this.bgTrimStart);
+              bgVideoEl.currentTime = Math.max(this.bgTrimStart, this.bgTrimEnd - Math.min(0.02, span * 0.1));
+              bgVideoEl.pause();
+              this.isPreviewHeldAtEnd = true;
+            }
+          } else {
+            this.isPreviewHeldAtEnd = false;
+          }
+          this.updateTimelineUI();
+        },
+
+        getTrimPlaybackStart() {
+          const span = Math.max(0.05, this.bgTrimEnd - this.bgTrimStart);
+          const offset = ((Number(this.bgTrimOffset) || 0) % span + span) % span;
+          const safeEnd = Math.max(this.bgTrimStart, this.bgTrimEnd - Math.min(0.02, span * 0.1));
+          return Math.min(safeEnd, this.bgTrimStart + offset);
+        },
+
+        updateTimelinePlayheadUI() {
+          if (this.type !== 'video' || !this.bgDuration) return;
+          const playhead = document.getElementById('bgTimelinePlayhead');
+          if (!playhead) return;
+          const current = this.clamp(bgVideoEl.currentTime, 0, this.bgDuration);
+          playhead.style.left = `${(current / this.bgDuration) * 100}%`;
+        },
+
+        updateTimelineUI() {
+          const timeline = document.getElementById('bgVideoTimeline');
+          if (!timeline) return;
+          const visible = this.type === 'video' && this.bgDuration > 0;
+          timeline.hidden = !visible;
+          if (!visible) return;
+
+          const startPct = (this.bgTrimStart / this.bgDuration) * 100;
+          const endPct = (this.bgTrimEnd / this.bgDuration) * 100;
+          const selection = document.getElementById('bgTimelineSelection');
+          const startHandle = document.getElementById('bgTimelineStartHandle');
+          const endHandle = document.getElementById('bgTimelineEndHandle');
+          const startInput = document.getElementById('bgTimelineStartInput');
+          const endInput = document.getElementById('bgTimelineEndInput');
+          const readout = document.getElementById('bgTimelineReadout');
+          const durationEl = document.getElementById('bgTimelineDuration');
+          const loopButton = document.getElementById('bgTimelineLoopBtn');
+          const minSpan = this.getMinimumTrimSpan();
+
+          selection.style.left = `${startPct}%`;
+          selection.style.width = `${Math.max(0, endPct - startPct)}%`;
+          startHandle.style.left = `${startPct}%`;
+          endHandle.style.left = `${endPct}%`;
+          startHandle.setAttribute('aria-valuenow', this.bgTrimStart.toFixed(2));
+          endHandle.setAttribute('aria-valuenow', this.bgTrimEnd.toFixed(2));
+          startHandle.setAttribute('aria-valuemin', '0');
+          startHandle.setAttribute('aria-valuemax', Math.max(0, this.bgTrimEnd - minSpan).toFixed(2));
+          endHandle.setAttribute('aria-valuemin', (this.bgTrimStart + minSpan).toFixed(2));
+          endHandle.setAttribute('aria-valuemax', this.bgDuration.toFixed(2));
+          startInput.max = Math.max(0, this.bgTrimEnd - minSpan).toFixed(2);
+          endInput.min = (this.bgTrimStart + minSpan).toFixed(2);
+          startInput.value = this.bgTrimStart.toFixed(2);
+          endInput.value = this.bgTrimEnd.toFixed(2);
+
+          const trimDuration = Math.max(0, this.bgTrimEnd - this.bgTrimStart);
+          const trimPercent = this.bgDuration > 0 ? (trimDuration / this.bgDuration) * 100 : 0;
+          const rangeText = `${this.formatTimelineTime(this.bgTrimStart)}–${this.formatTimelineTime(this.bgTrimEnd)} (${trimDuration.toFixed(1)}s · ${trimPercent.toFixed(0)}%)`;
+          readout.textContent = rangeText;
+          durationEl.textContent = `${trimDuration.toFixed(1)}s selected`;
+          loopButton.textContent = this.bgLoopMode === 'loop' ? 'Loop' : 'Hold';
+          loopButton.classList.toggle('mode-active', true);
+          loopButton.setAttribute('aria-pressed', this.bgLoopMode === 'loop' ? 'true' : 'false');
+          loopButton.title = this.bgLoopMode === 'loop'
+            ? 'Loop the selected video section'
+            : 'Hold the final frame of the selected video section';
+          this.updateTimelinePlayheadUI();
+        },
 
         async loadFile(file) {
           this.clear(false);
@@ -3389,24 +3721,56 @@
           this.fileName = file.name;
 
           if (isVideo) {
-            bgVideoEl.src = this.objectUrl;
+            const loadUrl = this.objectUrl;
+            this.type = 'video';
+            this._trimInitializedForUrl = null;
+            bgVideoEl.src = loadUrl;
             bgVideoEl.muted = true;
-            bgVideoEl.loop = true;
+            bgVideoEl.loop = false;
+            bgVideoEl.currentTime = 0;
 
             await new Promise((resolve, reject) => {
-              if (bgVideoEl.readyState >= 2) return resolve();
-              const onLoaded = () => { cleanup(); resolve(); };
-              const onErr = (e) => { cleanup(); reject(e); };
+              let settled = false;
               const cleanup = () => {
-                bgVideoEl.removeEventListener('loadeddata', onLoaded);
-                bgVideoEl.removeEventListener('error', onErr);
+                bgVideoEl.removeEventListener('loadedmetadata', onMeta);
+                bgVideoEl.removeEventListener('loadeddata', onData);
+                bgVideoEl.removeEventListener('error', onError);
+                clearTimeout(timeoutId);
               };
-              bgVideoEl.addEventListener('loadeddata', onLoaded);
-              bgVideoEl.addEventListener('error', onErr);
-              setTimeout(resolve, 1500);
+              const finish = (error) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                if (error) reject(error);
+                else resolve();
+              };
+              const onMeta = () => {
+                if (this.objectUrl !== loadUrl) return finish(new Error('Background video was replaced while loading.'));
+                this.initializeTrimFromMetadata();
+              };
+              const onData = () => {
+                if (this.objectUrl !== loadUrl) return finish(new Error('Background video was replaced while loading.'));
+                this.initializeTrimFromMetadata();
+                if (bgVideoEl.readyState >= 2 && this.bgDuration > 0) finish();
+              };
+              const onError = (event) => finish(event instanceof Error ? event : new Error('Could not decode background video.'));
+              const timeoutId = setTimeout(() => {
+                if (this.bgDuration > 0) finish();
+                else finish(new Error('Background video metadata could not be loaded.'));
+              }, 7000);
+
+              bgVideoEl.addEventListener('loadedmetadata', onMeta);
+              bgVideoEl.addEventListener('loadeddata', onData);
+              bgVideoEl.addEventListener('error', onError);
+              if (bgVideoEl.readyState >= 1) onMeta();
+              if (bgVideoEl.readyState >= 2) onData();
             });
 
-            this.type = 'video';
+            this.initializeTrimFromMetadata();
+            this.isPreviewPlaybackActive = false;
+            this.isPreviewHeldAtEnd = false;
+            bgVideoEl.currentTime = this.getTrimPlaybackStart();
+            // Preserve the existing muted background-video autoplay preview.
             bgVideoEl.play().catch(() => {});
           } else {
             const img = new Image();
@@ -3430,16 +3794,25 @@
 
         clear(updateUi = true) {
           if (!bgVideoEl.paused) bgVideoEl.pause();
+          this.isPreviewPlaybackActive = false;
+          this.isPreviewHeldAtEnd = false;
           bgVideoEl.removeAttribute('src');
           bgVideoEl.load();
           this.imageEl = null;
           this.type = 'none';
           this.fileName = '';
+          this.bgDuration = 0;
+          this.bgTrimStart = 0;
+          this.bgTrimEnd = 0;
+          this.bgTrimOffset = 0;
+          this.bgLoopMode = 'loop';
+          this._trimInitializedForUrl = null;
           if (this.objectUrl) {
             URL.revokeObjectURL(this.objectUrl);
             this.objectUrl = null;
           }
           if (updateUi) this.updateStatusUI();
+          else this.updateTimelineUI();
         },
 
         updateStatusUI() {
@@ -3456,34 +3829,77 @@
             txt.textContent = `${badge}: ${this.fileName}`;
             clearBtn.classList.add('visible');
           }
+          this.updateTimelineUI();
         },
 
         syncPreviewPlayback(isAudioPlaying) {
-          if (this.type !== 'video') return;
-          if (isAudioPlaying && bgVideoEl.paused) {
-            bgVideoEl.play().catch(() => {});
+          if (this.type !== 'video' || !this.bgDuration) return;
+
+          if (!this.isPreviewPlaybackActive) {
+            bgVideoEl.currentTime = this.getTrimPlaybackStart();
+            this.isPreviewHeldAtEnd = false;
+            this.isPreviewPlaybackActive = true;
           }
+
+          if (this.isPreviewHeldAtEnd) {
+            if (this.bgLoopMode === 'loop') {
+              this.isPreviewHeldAtEnd = false;
+              bgVideoEl.currentTime = this.getTrimPlaybackStart();
+            } else {
+              if (!bgVideoEl.paused) bgVideoEl.pause();
+              this.updateTimelinePlayheadUI();
+              return;
+            }
+          }
+
+          if (bgVideoEl.currentTime < this.bgTrimStart || bgVideoEl.currentTime >= this.bgTrimEnd) {
+            if (this.bgLoopMode === 'loop') {
+              bgVideoEl.currentTime = this.getTrimPlaybackStart();
+            } else {
+              const trimSpan = Math.max(0.05, this.bgTrimEnd - this.bgTrimStart);
+              bgVideoEl.currentTime = Math.max(this.bgTrimStart, this.bgTrimEnd - Math.min(0.02, trimSpan * 0.1));
+              if (!bgVideoEl.paused) bgVideoEl.pause();
+              this.isPreviewHeldAtEnd = true;
+              this.updateTimelinePlayheadUI();
+              return;
+            }
+          }
+
+          // The muted visual preview remains animated when the audio is paused,
+          // matching the previous app behavior; audio playback uses this same trim window.
+          if (bgVideoEl.paused) bgVideoEl.play().catch(() => {});
+          this.updateTimelinePlayheadUI();
         },
 
         async seekForExport(elapsedSnippetSec) {
-          if (this.type !== 'video') return;
+          if (this.type !== 'video' || !this.bgDuration) return;
           if (!bgVideoEl.paused) bgVideoEl.pause();
-          const vidDur = isFinite(bgVideoEl.duration) && bgVideoEl.duration > 0.05 ? bgVideoEl.duration : 1;
-          const targetT = Math.min(vidDur - 0.001, Math.max(0, elapsedSnippetSec % vidDur));
+
+          const trimSpan = Math.max(0.05, this.bgTrimEnd - this.bgTrimStart);
+          const elapsed = Math.max(0, Number(elapsedSnippetSec) || 0);
+          const offset = ((Number(this.bgTrimOffset) || 0) % trimSpan + trimSpan) % trimSpan;
+          const position = this.bgLoopMode === 'loop'
+            ? (elapsed + offset) % trimSpan
+            : Math.min(Math.max(0, trimSpan - 0.02), elapsed + offset);
+          const safeEnd = Math.max(this.bgTrimStart, this.bgTrimEnd - Math.min(0.02, trimSpan * 0.1));
+          const targetT = Math.min(safeEnd, Math.max(this.bgTrimStart, this.bgTrimStart + position));
           if (Math.abs(bgVideoEl.currentTime - targetT) < 0.004) return;
 
           await new Promise((resolve) => {
             let done = false;
+            let timeoutId = null;
             const finish = () => {
               if (done) return;
               done = true;
+              if (timeoutId !== null) clearTimeout(timeoutId);
               bgVideoEl.removeEventListener('seeked', finish);
               resolve();
             };
-            bgVideoEl.addEventListener('seeked', finish);
+            bgVideoEl.addEventListener('seeked', finish, { once: true });
+            timeoutId = setTimeout(finish, 2000);
             bgVideoEl.currentTime = targetT;
-            setTimeout(finish, 80);
           });
+          this.updateTimelinePlayheadUI();
         },
 
         drawCoverSource(targetCtx, source, srcW, srcH, dstW, dstH) {
@@ -5127,6 +5543,7 @@
           } else {
             mediaEl.pause();
             MediaEngine.isPlaying = false;
+            BackgroundEngine.syncPreviewPlayback(false);
           }
           this.updatePlayButton();
         },
@@ -5277,6 +5694,7 @@
 
           mediaEl.addEventListener('ended', () => {
             MediaEngine.isPlaying = false;
+            BackgroundEngine.syncPreviewPlayback(false);
             this.updatePlayButton();
           });
 
@@ -5333,6 +5751,120 @@
           document.getElementById('clearBgMediaBtn').addEventListener('click', (e) => {
             e.stopPropagation();
             BackgroundEngine.clear(true);
+          });
+
+          // Background video trim timeline: handles, numeric fields and quick actions.
+          const bgTimelineTrack = document.getElementById('bgTimelineTrack');
+          let bgTimelineDragMode = null;
+          const bgTimelineTimeAt = (clientX) => {
+            const rect = bgTimelineTrack.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+            return ratio * BackgroundEngine.bgDuration;
+          };
+
+          bgTimelineTrack.addEventListener('pointerdown', (e) => {
+            if (BackgroundEngine.type !== 'video' || VideoExportEngine.isExporting) return;
+            const handle = e.target.closest('[data-bg-handle]');
+            bgTimelineDragMode = handle ? handle.dataset.bgHandle : 'playhead';
+            bgTimelineTrack.setPointerCapture(e.pointerId);
+            e.preventDefault();
+
+            const time = bgTimelineTimeAt(e.clientX);
+            if (bgTimelineDragMode === 'playhead') {
+              bgVideoEl.currentTime = BackgroundEngine.clamp(
+                time,
+                BackgroundEngine.bgTrimStart,
+                Math.max(BackgroundEngine.bgTrimStart, BackgroundEngine.bgTrimEnd - Math.min(0.02, (BackgroundEngine.bgTrimEnd - BackgroundEngine.bgTrimStart) * 0.1))
+              );
+              BackgroundEngine.updateTimelinePlayheadUI();
+            } else if (bgTimelineDragMode === 'start') {
+              BackgroundEngine.setTrimRange(time, BackgroundEngine.bgTrimEnd, 'start');
+            } else if (bgTimelineDragMode === 'end') {
+              BackgroundEngine.setTrimRange(BackgroundEngine.bgTrimStart, time, 'end');
+            }
+          });
+
+          bgTimelineTrack.addEventListener('pointermove', (e) => {
+            if (!bgTimelineDragMode || BackgroundEngine.type !== 'video') return;
+            const time = bgTimelineTimeAt(e.clientX);
+            if (bgTimelineDragMode === 'start') {
+              BackgroundEngine.setTrimRange(time, BackgroundEngine.bgTrimEnd, 'start');
+            } else if (bgTimelineDragMode === 'end') {
+              BackgroundEngine.setTrimRange(BackgroundEngine.bgTrimStart, time, 'end');
+            } else if (bgTimelineDragMode === 'playhead') {
+              bgVideoEl.currentTime = BackgroundEngine.clamp(
+                time,
+                BackgroundEngine.bgTrimStart,
+                Math.max(BackgroundEngine.bgTrimStart, BackgroundEngine.bgTrimEnd - Math.min(0.02, (BackgroundEngine.bgTrimEnd - BackgroundEngine.bgTrimStart) * 0.1))
+              );
+              BackgroundEngine.updateTimelinePlayheadUI();
+            }
+          });
+
+          const finishBgTimelineDrag = (e) => {
+            if (!bgTimelineDragMode) return;
+            if (bgTimelineTrack.hasPointerCapture(e.pointerId)) {
+              bgTimelineTrack.releasePointerCapture(e.pointerId);
+            }
+            bgTimelineDragMode = null;
+          };
+          bgTimelineTrack.addEventListener('pointerup', finishBgTimelineDrag);
+          bgTimelineTrack.addEventListener('pointercancel', finishBgTimelineDrag);
+          bgTimelineTrack.addEventListener('lostpointercapture', () => { bgTimelineDragMode = null; });
+
+          document.getElementById('bgTimelineStartInput').addEventListener('change', (e) => {
+            const value = Number.parseFloat(e.target.value);
+            if (Number.isFinite(value)) {
+              BackgroundEngine.setTrimRange(value, BackgroundEngine.bgTrimEnd, 'start');
+            } else {
+              BackgroundEngine.updateTimelineUI();
+            }
+          });
+          document.getElementById('bgTimelineEndInput').addEventListener('change', (e) => {
+            const value = Number.parseFloat(e.target.value);
+            if (Number.isFinite(value)) {
+              BackgroundEngine.setTrimRange(BackgroundEngine.bgTrimStart, value, 'end');
+            } else {
+              BackgroundEngine.updateTimelineUI();
+            }
+          });
+          ['bgTimelineStartInput', 'bgTimelineEndInput'].forEach(id => {
+            const input = document.getElementById(id);
+            input.addEventListener('keydown', (e) => e.stopPropagation());
+          });
+
+          document.getElementById('bgTimelineResetBtn').addEventListener('click', () => {
+            if (BackgroundEngine.type !== 'video') return;
+            BackgroundEngine.bgTrimOffset = 0;
+            BackgroundEngine.setTrimRange(0, BackgroundEngine.bgDuration, 'both');
+            bgVideoEl.currentTime = 0;
+            BackgroundEngine.updateTimelinePlayheadUI();
+          });
+
+          document.getElementById('bgTimelineMatchBtn').addEventListener('click', () => {
+            if (BackgroundEngine.type !== 'video' || !BackgroundEngine.bgDuration) return;
+            const playbackRate = Math.max(0.25, MediaEngine.playbackRate || 1);
+            const snippetOutputDuration = Math.max(0.25, (MediaEngine.snippetEnd - MediaEngine.snippetStart) / playbackRate);
+            const targetSpan = Math.min(BackgroundEngine.bgDuration, snippetOutputDuration);
+            const start = Math.min(BackgroundEngine.bgTrimStart, Math.max(0, BackgroundEngine.bgDuration - targetSpan));
+            BackgroundEngine.bgTrimOffset = 0;
+            BackgroundEngine.setTrimRange(start, start + targetSpan, 'both');
+          });
+
+          document.getElementById('bgTimelineLoopBtn').addEventListener('click', () => {
+            if (BackgroundEngine.type !== 'video') return;
+            BackgroundEngine.bgLoopMode = BackgroundEngine.bgLoopMode === 'loop' ? 'clamp' : 'loop';
+            if (BackgroundEngine.bgLoopMode === 'loop') {
+              BackgroundEngine.isPreviewHeldAtEnd = false;
+              if (bgVideoEl.currentTime < BackgroundEngine.bgTrimStart || bgVideoEl.currentTime >= BackgroundEngine.bgTrimEnd || bgVideoEl.paused) {
+                bgVideoEl.currentTime = BackgroundEngine.getTrimPlaybackStart();
+              }
+            } else if (bgVideoEl.currentTime >= BackgroundEngine.bgTrimEnd) {
+              const span = Math.max(0.05, BackgroundEngine.bgTrimEnd - BackgroundEngine.bgTrimStart);
+              bgVideoEl.currentTime = Math.max(BackgroundEngine.bgTrimStart, BackgroundEngine.bgTrimEnd - Math.min(0.02, span * 0.1));
+            }
+            BackgroundEngine.updateTimelineUI();
+            if (MediaEngine.isPlaying) BackgroundEngine.syncPreviewPlayback(true);
           });
 
           // Waveform Dragging
@@ -6964,8 +7496,9 @@
         lastFrameTs = ts;
 
         if (!VideoExportEngine.isExporting) {
+          BackgroundEngine.syncPreviewPlayback(MediaEngine.isPlaying);
+          BackgroundEngine.updateTimelinePlayheadUI();
           if (MediaEngine.isPlaying) {
-            BackgroundEngine.syncPreviewPlayback(true);
             if (mediaEl.currentTime >= MediaEngine.snippetEnd) {
               mediaEl.currentTime = MediaEngine.snippetStart;
             }
