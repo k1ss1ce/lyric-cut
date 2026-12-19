@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>lyric-cut — Modular Apple, Brat &amp; Visual Backdrop Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+</head>
+<body class="layout-split">
+  <!-- Global Top Bar -->
+  <div class="global-topbar">
+    <div class="topbar-left">
+      <button type="button" class="brand-wordmark" id="returnWelcomeBtn" title="Return to welcome screen">
+        <span class="brand-desktop-prefix">k1ss1ce / <strong>lyric-cut</strong></span>
+        <span class="brand-mobile-only"><strong>lyric-cut</strong></span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="topbar-pill-group" id="layoutSwitcherGroup" title="Switch desktop workspace layout">
+        <button type="button" class="topbar-layout-btn active" id="layoutSplitBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/>
+          </svg>
+          Side-by-Side
+        </button>
+        <button type="button" class="topbar-layout-btn" id="layoutStackedBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+          Stacked Scroll
+        </button>
+      </div>
+      <button type="button" class="topbar-icon-btn" id="openHelpBtn" title="Keyboard shortcuts &amp; guide">?</button>
+    </div>
+  </div>
+
+  <!-- Welcome / Landing Overlay -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="welcome-hello">Hello.</div>
+      <div class="welcome-subtitle">Welcome to lyric-cut.</div>
+      <p class="welcome-caption">
+        Modular Apple, Brat &amp; Visual Backdrop Studio. Sync lyrics, craft backdrops, export in 2K 60FPS.
+      </p>
+      <button type="button" class="btn-enter-studio" id="enterStudioBtn">
+        <span>Enter Studio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="credits-bar welcome-credits">
+      <span>Made by</span>
+      <span class="credit-chip">k1</span>
+      <span>&middot; Inspiration from</span>
+      <span class="credit-chip">Mike Stokes</span>
+      <span>&middot;</span>
+      <a href="https://www.paypal.me/k1ss1ce" target="_blank" rel="noopener noreferrer" class="paypal-pill-link">
+        Donate / PayPal
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="app-shell" id="appShell">
+    <!-- Left Panel: Studio Controls -->
+    <section class="studio-panel" id="studioPanel">
+      <header class="studio-header">
+        <div class="studio-header-top">
+          <div class="studio-title">Studio Controls</div>
+          <input
+            type="text"
+            id="projectSubtitle"
+            class="project-badge"
+            value="Audio Name"
+            title="Current track title (auto-updated on file load)"
+          />
+        </div>
+        <div class="section-tabs" id="sectionTabs">
+          <button type="button" class="section-tab-btn active" data-tab="all">All</button>
+          <button type="button" class="section-tab-btn" data-tab="audio-sync">Audio &amp; Sync</button>
+          <button type="button" class="section-tab-btn" data-tab="backdrop">Background</button>
+          <button type="button" class="section-tab-btn" data-tab="style">Style &amp; Type</button>
+        </div>
+      </header>
+
+      <div class="studio-scroll">
+        <!-- Card 1: Audio / Video Source -->
+        <div class="studio-card" data-group="audio-sync" id="audioSourceCard">
+          <div class="card-header" data-collapse-target="audioSourceCard">
+            <div class="card-header-left">
+              <div class="section-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
+                Audio / Video Source
+              </div>
+              <span class="section-subhint" id="rangeDisplay">0:00—0:18</span>
+            </div>
+            <div class="card-header-right">
+              <div class="pill-group speed-pills" title="Playback Speed &amp; Pitch Shift">
+                <button type="button" class="pill-btn speed-btn" data-speed="0.5">0.5x</button>
+                <button type="button" class="pill-btn speed-btn" data-speed="0.75">0.75x</button>
+                <button type="button" class="pill-btn speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="pill-btn speed-btn" data-speed="1.15">1.15x</button>
+                <button type="button" class="pill-btn speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="pill-btn speed-btn" data-speed="1.5">1.5x</button>
+              </div>
+              <div class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="waveform-module">
+              <div class="waveform-row">
+                <button type="button" class="play-trigger" id="playPauseBtn" title="Play / Pause (Space)">
+                  <svg id="playIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg id="pauseIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                    <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+                  </svg>
+                </button>
+
+                <div class="waveform-box" id="waveformContainer" title="Click to scrub · Drag edges to trim · Shift+Drag to pan">
+                  <canvas id="waveformCanvas"></canvas>
+                </div>
+
+                <button type="button" class="wf-upload-tile" id="uploadMediaBtn" title="Upload Audio or Video (.mp3, .wav, .m4a, .ogg, .mp4, .mov, .webm)">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <input type="file" id="mediaFileInput" accept=".mp3,.wav,.m4a,.ogg,.mp4,.mov,.webm,audio/*,video/*" hidden />
+                </button>
+              </div>
+
+              <div class="time-meta-row">
+                <span class="source-tag" id="sourceFileLabel">Audio Name (Demo)</span>
+                <div class="range-inputs">
+                  <span>Start</span>
+                  <input type="number" id="snippetStartInput" class="mini-num-input" step="0.1" min="0" value="0.00" />
+                  <span>End</span>
+                  <input type="number" id="snippetEndInput" class="mini-num-input" step="0.1" min="0.5" value="18.00" />
+                  <span id="totalDurationDisplay">0:18</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="speed-fine-bar">
+              <span class="speed-tag">Speed / Pitch</span>
+              <input type="range" id="speedSlider" class="studio-range" min="0.50" max="2.00" step="0.01" value="1.00" title="Fine-tune playback speed &amp; pitch" />
+              <span class="slider-val" id="speedSliderVal">1.00x</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Lyrics Sync List -->
+        <div class="studio-card" data-group="audio-sync" id="lyricsSyncCard">
+          <div class="card-header" data-collapse-target="lyricsSyncCard">
+            <div class="card-header-left">
+              <div class="section-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h16M4 18h10"/>
+                </svg>
+                Lyrics Sync List
+              </div>
+            </div>
+            <div class="card-header-right">
+              <div class="control-group">
+                <button type="button" class="btn-ghost" id="toggleEditLyricsBtn" title="Edit raw lyrics text">Edit Text</button>
+                <button type="button" class="btn-ghost" id="importLrcBtn" title="Import .lrc or .txt">.lrc In</button>
+                <button type="button" class="btn-ghost" id="exportLrcBtn" title="Export synced .lrc">.lrc Out</button>
+                <button type="button" class="btn-ghost" id="undoSyncBtn" title="Undo last sync or Reset (↑)">↺ Undo</button>
+                <button type="button" class="btn-ghost" id="resetSyncsBtn" title="Click twice to clear timestamps (Undoable)">Reset</button>
+                <input type="file" id="lrcFileInput" accept=".lrc,.txt" hidden />
+                <button type="button" class="btn-next-line" id="nextLineBtn" title="Stamp timestamp on next line (↓)">↓ Next Line</button>
+              </div>
+              <div class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="lyrics-editor-box" id="lyricsEditorBox">
+              <textarea id="lyricsRawInput" class="lyrics-textarea" placeholder="Paste your lyrics here (1 line = 1 step). Empty lines are automatically removed!"></textarea>
+              <div class="editor-hint">
+                <span>Empty lines stripped automatically &middot; <strong>/</strong> = Multi-line step &middot; <strong>*word*</strong> = Script accent</span>
+                <button type="button" class="btn-next-line" id="applyLyricsBtn">Apply Lyrics</button>
+              </div>
+            </div>
+            <div class="lyrics-list" id="lyricsList"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Background Media (+ Video Duration, Trim & Loop Controls) -->
+        <div class="studio-card" data-group="backdrop" id="bgMediaCard">
+          <div class="card-header" data-collapse-target="bgMediaCard">
+            <div class="card-header-left">
+              <div class="section-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="M21 15l-5-5L5 21"/>
+                </svg>
+                Background Media
+              </div>
+            </div>
+            <div class="card-header-right">
+              <button type="button" class="btn-danger-ghost" id="clearBgMediaBtn" title="Remove background photo or video">Remove</button>
+              <div class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="bg-status-bar">
+              <span class="bg-status-pill" id="bgStatusPill">
+                <span class="bg-status-dot" id="bgStatusDot"></span>
+                <span id="bgStatusText">No Background (Solid Color / Overlay)</span>
+              </span>
+            </div>
+
+            <div class="bg-media-layout">
+              <div class="bg-sliders-stack">
+                <div class="slider-row">
+                  <span class="slider-name">Blur</span>
+                  <input type="range" id="bgBlurSlider" class="studio-range" min="0" max="24" step="0.5" value="0" />
+                  <span class="slider-val" id="bgBlurVal">0px</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-name">Dim</span>
+                  <input type="range" id="bgDimSlider" class="studio-range" min="0" max="0.90" step="0.02" value="0.30" />
+                  <span class="slider-val" id="bgDimVal">30%</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-name">Bright</span>
+                  <input type="range" id="bgBrightSlider" class="studio-range" min="0.30" max="1.60" step="0.05" value="1.00" />
+                  <span class="slider-val" id="bgBrightVal">100%</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-name">BG Glow</span>
+                  <input type="range" id="bgGlowSlider" class="studio-range" min="0" max="1" step="0.05" value="0" />
+                  <span class="slider-val" id="bgGlowVal">0.0</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-name">BG Scale</span>
+                  <input type="range" id="bgScaleSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" />
+                  <span class="slider-val" id="bgScaleVal">1.00x</span>
+                </div>
+                <div class="slider-row">
+                  <span class="slider-name">Stretch Y</span>
+                  <input type="range" id="bgStretchYSlider" class="studio-range" min="0.50" max="2.50" step="0.05" value="1.00" />
+                  <span class="slider-val" id="bgStretchYVal">1.00x</span>
+                </div>
+              </div>
+
+              <button type="button" class="bg-upload-dropzone" id="uploadBgMediaBtn" title="Upload background photo or looping muted video">
+                <img id="bgThumbImg" class="bg-thumb-img" alt="Background preview thumbnail" />
+                <span class="bg-upload-empty-ui">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <span class="bg-upload-dropzone-title">Media Upload</span>
+                  <span class="bg-upload-dropzone-sub">Photo or Video Loop</span>
+                </span>
+                <input type="file" id="bgMediaFileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.webm,image/*,video/*" hidden />
+              </button>
+            </div>
+
+            <!-- Background Video Duration, Trim & Loop Controls (shown only when video bg loaded) -->
+            <div class="bg-video-controls" id="bgVideoControls">
+              <div class="bg-video-head">
+                <span class="bg-video-title">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+                  </svg>
+                  Video Loop &amp; Trim
+                </span>
+                <div class="pill-group" title="Choose trimmed loop window or full clip">
+                  <button type="button" class="pill-btn pill-btn-ui active" id="bgLoopTrimmedBtn">Trimmed Loop</button>
+                  <button type="button" class="pill-btn pill-btn-ui" id="bgLoopFullBtn">Full Video</button>
+                </div>
+              </div>
+
+              <div class="bg-video-bar-track" aria-hidden="true">
+                <div class="bg-video-bar-window" id="bgVideoBarWindow"></div>
+              </div>
+
+              <div class="bg-video-grid">
+                <div class="bg-num-field">
+                  <label for="bgVideoStartInput">Start (s)</label>
+                  <input type="number" id="bgVideoStartInput" class="light-num-input" min="0" step="0.05" value="0.00" />
+                </div>
+                <div class="bg-num-field">
+                  <label for="bgVideoEndInput">End (s)</label>
+                  <input type="number" id="bgVideoEndInput" class="light-num-input" min="0.1" step="0.05" value="10.00" />
+                </div>
+                <div class="bg-num-field">
+                  <label for="bgVideoDurationInput">Duration (s)</label>
+                  <input type="number" id="bgVideoDurationInput" class="light-num-input" min="0.1" step="0.05" value="10.00" />
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <span class="slider-name">Trim Start</span>
+                <input type="range" id="bgVideoStartSlider" class="studio-range" min="0" max="10" step="0.05" value="0" />
+                <span class="slider-name" style="width:auto;margin-left:4px;">End</span>
+                <input type="range" id="bgVideoEndSlider" class="studio-range" min="0.1" max="10" step="0.05" value="10" />
+              </div>
+
+              <div class="slider-row">
+                <span class="slider-name">BG Speed</span>
+                <input type="range" id="bgVideoRateSlider" class="studio-range" min="0.25" max="2.00" step="0.05" value="1.00" />
+                <span class="slider-val" id="bgVideoRateVal">1.00x</span>
+              </div>
+
+              <div class="bg-video-actions">
+                <span class="bg-video-meta" id="bgVideoMeta">0.00s–10.00s · Loop 10.00s @ 1.00x</span>
+                <div class="control-group">
+                  <span class="bg-fit-feedback" id="bgFitFeedback"></span>
+                  <button type="button" class="btn-ghost" id="fitBgToSnippetBtn" title="Match or scale background video loop to audio snippet length">Fit to Snippet</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Style & Typography -->
+        <div class="studio-card" data-group="style" id="styleTypographyCard">
+          <div class="card-header" data-collapse-target="styleTypographyCard">
+            <div class="card-header-left">
+              <div class="section-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="4 7 4 4 20 4 20 7"/>
+                  <line x1="9" y1="20" x2="15" y2="20"/>
+                  <line x1="12" y1="4" x2="12" y2="20"/>
+                </svg>
+                Style &amp; Typography
+              </div>
+            </div>
+            <div class="card-header-right">
+              <div class="collapse-chevron">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="settings-grid">
+              <div class="settings-col">
+                <div class="select-row">
+                  <span class="field-caption">Style</span>
+                  <select id="stylePresetSelector" class="studio-select" title="Choose lyric visual preset"></select>
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">Motion</span>
+                  <select id="animationModeSelector" class="studio-select" title="Choose lyric animation mode"></select>
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">Font</span>
+                  <select id="fontSelector" class="studio-select" title="Choose font family">
+                    <option value='-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif'>San Francisco Pro (Apple)</option>
+                    <option value='"Arial Narrow", "Helvetica Neue", Arial, sans-serif'>Arial Narrow (Brat)</option>
+                    <option value='"Oswald", "Arial Narrow", Impact, sans-serif'>Oswald Condensed</option>
+                    <option value='"Playfair Display", "Cormorant Garamond", Georgia, serif'>Playfair Script / Serif</option>
+                    <option value='"Inter", -apple-system, sans-serif'>Inter Bold</option>
+                    <option value='"Helvetica Neue", Helvetica, Arial, sans-serif'>Helvetica Neue</option>
+                    <option value='"Montserrat", sans-serif'>Montserrat</option>
+                  </select>
+                  <button type="button" class="upload-font-btn" id="uploadFontBtn" title="Upload custom font (.ttf, .otf, .woff2)">+ Font</button>
+                  <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" hidden />
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">BG Color</span>
+                  <div class="color-control-row">
+                    <button type="button" class="swatch-btn active" data-bg="#000000" style="background:#000000;" title="Pure Black #000000"></button>
+                    <button type="button" class="swatch-btn" data-bg="#FFFFFF" style="background:#FFFFFF;" title="Pure White #FFFFFF (Brat)"></button>
+                    <button type="button" class="swatch-btn" data-bg="#1C1C1E" style="background:#1C1C1E;" title="Dark Slate #1C1C1E"></button>
+                    <div class="color-picker-wrap" title="Custom background color">
+                      <input type="color" id="bgColorPicker" value="#000000" />
+                    </div>
+                    <input type="text" id="bgHexInput" class="hex-input" value="#000000" maxlength="7" />
+                  </div>
+                </div>
+
+                <div class="select-row">
+                  <span class="field-caption">Align / Tag</span>
+                  <select id="alignSelector" class="studio-select" title="Text alignment">
+                    <option value="left">Align: Left</option>
+                    <option value="center">Align: Center</option>
+                  </select>
+                  <input type="text" id="outroTagInput" class="studio-input" placeholder="Outro (#4ever)" maxlength="28" title="Displayed in the final 1.5s of the export" />
+                </div>
+              </div>
+
+              <div class="settings-col">
+                <div class="select-row">
+                  <span class="field-caption">Text Color</span>
+                  <select id="textColorSelector" class="studio-select" title="Text color mode">
+                    <option value="auto">Auto (Contrast Match)</option>
+                    <option value="#FFFFFF">Pure White (#FFFFFF)</option>
+                    <option value="#000000">Pure Black (#000000)</option>
+                  </select>
+                </div>
+
+                <div class="slider-row">
+                  <span class="slider-name">Size</span>
+                  <input type="range" id="fontSizeSlider" class="studio-range" min="48" max="115" step="1" value="76" />
+                  <span class="slider-val" id="fontSizeVal">76</span>
+                </div>
+
+                <div class="slider-row">
+                  <span class="slider-name">Spacing</span>
+                  <input type="range" id="lineHeightSlider" class="studio-range" min="0.95" max="1.60" step="0.05" value="1.20" />
+                  <span class="slider-val" id="lineHeightVal">1.20</span>
+                </div>
+
+                <div class="slider-row">
+                  <span class="slider-name">Text Blur</span>
+                  <input type="range" id="blurSlider" class="studio-range" min="0" max="8" step="0.1" value="3.5" />
+                  <span class="slider-val" id="blurVal">3.5</span>
+                </div>
+
+                <div class="slider-row">
+                  <span class="slider-name">Text Glow</span>
+                  <input type="range" id="glowSlider" class="studio-range" min="0" max="1" step="0.05" value="0.5" />
+                  <span class="slider-val" id="glowVal">0.50</span>
+                </div>
+
+                <div class="slider-row">
+                  <span class="slider-name">Y-Position</span>
+                  <input type="range" id="yPosSlider" class="studio-range" min="0.22" max="0.78" step="0.01" value="0.46" />
+                  <span class="slider-val" id="yPosVal">46%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export & Output Footer -->
+      <footer class="studio-footer">
+        <div class="studio-footer-main">
+          <span class="footer-label-title">Export &amp; Output</span>
+          <div class="footer-right-controls">
+            <div class="pill-group" title="Output Container Format">
+              <button type="button" class="pill-btn format-btn active" data-format="mp4">.MP4</button>
+              <button type="button" class="pill-btn format-btn" data-format="mov">.MOV</button>
+            </div>
+            <select id="outputProfileSelect" class="profile-select" title="Resolution &amp; Frame Rate">
+              <option value="2k60">2K 60FPS</option>
+              <option value="2k30">2K 30FPS</option>
+              <option value="1080p60">1080p 60FPS</option>
+              <option value="1080p30">1080p 30FPS</option>
+            </select>
+            <button type="button" class="btn-export-primary" id="exportVideoBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="exportBtnLabel">Export 2K 60FPS MP4</span>
+            </button>
+          </div>
+        </div>
+        <div class="credits-bar">
+          <span>Made by</span>
+          <span class="credit-chip">k1</span>
+          <span>&middot; Inspiration from</span>
+          <span class="credit-chip">Mike Stokes</span>
+          <span>&middot;</span>
+          <a href="https://www.paypal.me/k1ss1ce" target="_blank" rel="noopener noreferrer" class="paypal-pill-link">
+            Donate / PayPal
+          </a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Draggable Split Resizer -->
+    <div class="split-resizer" id="splitResizer" title="Drag to resize panels · Double-click for 50/50"></div>
+
+    <!-- Right Panel: Video Preview -->
+    <section class="preview-panel" id="previewPanel">
+      <div class="preview-header">
+        <div class="preview-title">Video Preview</div>
+        <div class="preview-controls-right">
+          <div class="pill-group" title="Aspect Ratio">
+            <button type="button" class="pill-btn aspect-btn active" data-aspect="9:16">9:16</button>
+            <button type="button" class="pill-btn aspect-btn" data-aspect="16:9">16:9</button>
+          </div>
+          <div class="preview-spec-tag" id="canvasSpecTag">1440×2560 · 60 FPS · MP4</div>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="preview-frame mode-9-16" id="previewFrame">
+          <div class="preview-screen" id="previewScreen">
+            <div class="dynamic-island" id="dynamicIsland"></div>
+            <canvas id="lyricCanvas" width="1440" height="2560"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-transport-bar">
+        <button type="button" class="transport-mini-btn" id="previewRestartBtn" title="Jump to snippet start">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button type="button" class="transport-mini-btn" id="previewPlayBtn" title="Play / Pause (Space)">
+          <svg id="prevPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="prevPauseIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+          </svg>
+        </button>
+        <span class="transport-time-pill" id="previewClockLabel">0:00 / 0:18</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Global Drag & Drop Overlay -->
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-overlay-box">
+      <div class="drop-overlay-title">Drop Media into lyric-cut</div>
+      <div class="drop-overlay-sub">
+        Audio, images, <strong>.lrc/.txt</strong> lyrics, and fonts auto-detect. For videos, drop Left for Soundtrack or Right for Background Loop.
+      </div>
+      <div class="drop-targets-row">
+        <div class="drop-slot-zone" id="dropZoneAudio">
+          <div class="drop-slot-title">Audio / Soundtrack</div>
+          <div class="drop-slot-desc">.mp3 · .wav · .m4a · .ogg · video</div>
+        </div>
+        <div class="drop-slot-zone" id="dropZoneBg">
+          <div class="drop-slot-title">Background Visual</div>
+          <div class="drop-slot-desc">.jpg · .png · .webp · looping video</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & Shortcuts Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="apple-modal-card">
+      <div class="modal-title">lyric-cut Studio Guide</div>
+      <div class="modal-sub">
+        Sync lyrics in real time, customize Apple Music, Brat, or custom backdrop styles, trim looping background videos, and export hardware-accelerated MP4/MOV directly in your browser.
+      </div>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>Play / Pause Playback</span><span class="kbd-badge">Space</span></div>
+        <div class="shortcut-row"><span>Sync Next Lyric Line</span><span class="kbd-badge">↓ Arrow Down</span></div>
+        <div class="shortcut-row"><span>Undo Last Sync / Reset</span><span class="kbd-badge">↑ Arrow Up</span></div>
+        <div class="shortcut-row"><span>Inline Script Accent</span><span class="kbd-badge">*word*</span></div>
+        <div class="shortcut-row"><span>Multi-line Step Break</span><span class="kbd-badge">/</span></div>
+        <div class="shortcut-row"><span>Drag &amp; Drop Video</span><span class="kbd-badge">Left = Audio · Right = BG</span></div>
+        <div class="shortcut-row"><span>Reset Split Divider</span><span class="kbd-badge">Double-click</span></div>
+      </div>
+      <button type="button" class="btn-export-primary" id="closeHelpBtn" style="align-self:flex-end;">Got it</button>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Touch Sync Dock -->
+  <div class="mobile-sync-dock" id="mobileSyncDock">
+    <button type="button" class="mobile-dock-btn" id="mobPlayBtn" aria-label="Play or pause">▶/❚❚</button>
+    <button type="button" class="mobile-dock-btn" id="mobUndoBtn">↺ Undo</button>
+    <button type="button" class="mobile-dock-btn" id="mobNudgeMinusBtn">-0.05s</button>
+    <button type="button" class="mobile-dock-btn" id="mobNudgePlusBtn">+0.05s</button>
+    <button type="button" class="mobile-dock-next" id="mobNextLineBtn">↓ Next Line</button>
+  </div>
+
+  <!-- Export Progress / Download Modal -->
+  <div class="modal-backdrop" id="exportOverlay">
+    <div class="apple-modal-card">
+      <div class="modal-title" id="exportOverlayTitle">Exporting Video</div>
+      <div class="modal-sub" id="exportOverlaySub">Frame-accurate H.264 / AAC encoding in progress...</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="exportProgressFill"></div>
+      </div>
+      <div class="export-card-bottom">
+        <span id="exportProgressText">0%</span>
+        <div class="export-modal-actions">
+          <button type="button" class="btn-download-ready" id="downloadReadyBtn">
+            <span id="downloadReadyLabel">Download MP4</span>
+          </button>
+          <button type="button" class="btn-ghost" id="cancelExportBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
